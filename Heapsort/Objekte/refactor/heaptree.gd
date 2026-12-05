@@ -1,117 +1,121 @@
 class_name HeapTree
 extends Node2D
 
-signal swapRequested(a: int, b: int)
+signal swap_requested(a: int, b: int)
 
-@export var levelHeight: float = 110.0
-@export var leafSpacing: float = 70.0
-@export var nodeRadius: float = 26.0
+@export var level_height: float = 110.0
+@export var leaf_spacing: float = 80.0
+@export var node_radius: float = 26.0
+@export var min_radius: float = 16.0
+@export var max_radius: float = 32.0
+@export var font_size: int = 20
+@export var show_total: bool = false
+@export var color_palette: Array[Color] = []
+@export var normal_color := Color(0.2, 0.45, 0.85)
+@export var sorted_color := Color(0.4, 0.4, 0.45)
+@export var highlight_color := Color(0.95, 0.65, 0.15)
+@export var outline_color := Color(1, 1, 1)
+@export var text_color := Color(1, 1, 1)
+@export var normal_texture: Texture2D
+@export var sorted_texture: Texture2D
+@export var highlight_texture: Texture2D
+@export var texture_scale: float = 1.0
+@export var texture_offset := Vector2.ZERO
+@export var edge_frames: SpriteFrames
+@export var edge_thickness: float = 6.0
 
-@export_category("Lichterketten")
-@export var edgeFrames: SpriteFrames
-@export var edgeThickness: float = 6.0
-
-@export_category("Kugeln")
-@export var fontSize: int = 20
-@export var normalColor := Color(0.2, 0.45, 0.85)
-@export var sortedColor := Color(0.4, 0.4, 0.45)
-@export var highlightColor := Color(0.95, 0.65, 0.15)
-@export var outlineColor := Color(1, 1, 1)
-@export var textColor := Color(1, 1, 1)
-@export var normalTexture: Texture2D
-@export var sortedTexture: Texture2D
-@export var highlightTexture: Texture2D
-@export var textureScale: float = 1.0
-@export var textureOffset := Vector2.ZERO
-
-var treeNodes: Array[HeapTreeNode] = []
+var tree_nodes: Array[HeapTreeNode] = []
 var edges: Array[HeapEdge] = []
 
 
 func _ready() -> void:
-	buildEdges()
-	buildNodes()
+	build_edges()
+	build_nodes()
 
 
-func slotPosition(index: int) -> Vector2:
+func slot_position(index: int) -> Vector2:
 	var level := int(floor(log(index + 1) / log(2.0)))
-	var levelStart := (1 << level) - 1
-	var slotsInLevel := 1 << level
-	var totalWidth := leafSpacing * (1 << 3)
-	var x := ((index - levelStart + 0.5) / slotsInLevel - 0.5) * totalWidth
-	return Vector2(x, level * levelHeight)
+	var level_start := (1 << level) - 1
+	var slots_in_level := 1 << level
+	var total_width := leaf_spacing * (1 << 3)
+	var x := ((index - level_start + 0.5) / slots_in_level - 0.5) * total_width
+	return Vector2(x, level * level_height)
 
 
-func buildEdges() -> void:
-	for index in range(1, HeapSort.MAXNODES):
+func build_edges() -> void:
+	for index in range(1, HeapSort.MAX_NODES):
 		var edge := HeapEdge.new()
-		edge.customFrames = edgeFrames
-		edge.thickness = edgeThickness
+		edge.custom_frames = edge_frames
+		edge.thickness = edge_thickness
 		add_child(edge)
-		edge.connectPoints(slotPosition((index - 1) >> 1), slotPosition(index))
+		edge.connect_points(slot_position((index - 1) >> 1), slot_position(index))
 		edges.append(edge)
 
 
-func buildNodes() -> void:
-	for index in HeapSort.MAXNODES:
+func build_nodes() -> void:
+	var palette := color_palette if color_palette.size() >= HeapSort.MAX_RANK else HeapItem.default_palette()
+	for index in HeapSort.MAX_NODES:
 		var node := HeapTreeNode.new()
 		node.index = index
-		node.radius = nodeRadius
-		node.fontSize = fontSize
-		node.normalColor = normalColor
-		node.sortedColor = sortedColor
-		node.highlightColor = highlightColor
-		node.outlineColor = outlineColor
-		node.textColor = textColor
-		node.normalTexture = normalTexture
-		node.sortedTexture = sortedTexture
-		node.highlightTexture = highlightTexture
-		node.textureScale = textureScale
-		node.textureOffset = textureOffset
+		node.base_radius = node_radius
+		node.min_radius = min_radius
+		node.max_radius = max_radius
+		node.font_size = font_size
+		node.color_palette = palette
+		node.normal_color = normal_color
+		node.sorted_color = sorted_color
+		node.highlight_color = highlight_color
+		node.outline_color = outline_color
+		node.text_color = text_color
+		node.normal_texture = normal_texture
+		node.sorted_texture = sorted_texture
+		node.highlight_texture = highlight_texture
+		node.texture_scale = texture_scale
+		node.texture_offset = texture_offset
 		add_child(node)
-		node.setHome(slotPosition(index))
-		node.dragFinished.connect(onDragFinished)
-		treeNodes.append(node)
+		node.set_home(slot_position(index))
+		node.drag_finished.connect(on_drag_finished)
+		tree_nodes.append(node)
 
 
-func showValues(values: Array[int], sortedCount: int, currentIndex: int = -1) -> void:
-	var count := values.size()
-	var heapSize := count - sortedCount
-	for index in treeNodes.size():
-		var node := treeNodes[index]
+func show_items(items: Array[HeapItem], sorted_count: int, current_index: int, attributes: int) -> void:
+	var count := items.size()
+	var heap_size := count - sorted_count
+	for index in tree_nodes.size():
+		var node := tree_nodes[index]
 		node.visible = index < count
 		if index < count:
-			node.setValue(values[index])
-			node.applyState(index >= heapSize, index == currentIndex, index < heapSize)
-	for index in range(1, treeNodes.size()):
+			node.show_total = show_total
+			node.set_item(items[index], attributes, index >= heap_size, index == current_index, index < heap_size)
+	for index in range(1, tree_nodes.size()):
 		var edge := edges[index - 1]
 		edge.visible = index < count
 		if index >= count:
 			continue
-		var parentIndex := (index - 1) >> 1
-		if index >= heapSize:
-			edge.setState(HeapEdge.State.SORTED)
-		elif values[parentIndex] >= values[index]:
-			edge.setState(HeapEdge.State.VALID)
+		var parent_index := (index - 1) >> 1
+		if index >= heap_size:
+			edge.set_state(HeapEdge.State.SORTED)
+		elif items[parent_index].key(attributes) >= items[index].key(attributes):
+			edge.set_state(HeapEdge.State.VALID)
 		else:
-			edge.setState(HeapEdge.State.INVALID)
+			edge.set_state(HeapEdge.State.INVALID)
 
 
 func flash(a: int, b: int, color: Color) -> void:
-	if a >= 0 and a < treeNodes.size():
-		treeNodes[a].flash(color)
-	if b >= 0 and b < treeNodes.size():
-		treeNodes[b].flash(color)
+	if a >= 0 and a < tree_nodes.size():
+		tree_nodes[a].flash(color)
+	if b >= 0 and b < tree_nodes.size():
+		tree_nodes[b].flash(color)
 
 
-func nodeAt(point: Vector2, ignore: int) -> int:
-	for node in treeNodes:
-		if node.index != ignore and node.visible and node.isInside(point):
+func node_at(point: Vector2, ignore: int) -> int:
+	for node in tree_nodes:
+		if node.index != ignore and node.visible and node.is_inside(point):
 			return node.index
 	return -1
 
 
-func onDragFinished(index: int, dropPoint: Vector2) -> void:
-	var target := nodeAt(dropPoint, index)
+func on_drag_finished(index: int, drop_point: Vector2) -> void:
+	var target := node_at(drop_point, index)
 	if target >= 0:
-		swapRequested.emit(index, target)
+		swap_requested.emit(index, target)

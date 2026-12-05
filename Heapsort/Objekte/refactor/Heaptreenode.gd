@@ -1,114 +1,137 @@
 class_name HeapTreeNode
 extends Node2D
 
-signal dragStarted(index: int)
-signal dragFinished(index: int, dropPoint: Vector2)
+signal drag_started(index: int)
+signal drag_finished(index: int, drop_point: Vector2)
 
-@export var radius: float = 26.0
-@export var fontSize: int = 20
-@export var normalColor := Color(0.2, 0.45, 0.85)
-@export var sortedColor := Color(0.4, 0.4, 0.45)
-@export var highlightColor := Color(0.95, 0.65, 0.15)
-@export var outlineColor := Color(1, 1, 1)
-@export var textColor := Color(1, 1, 1)
-
-@export var normalTexture: Texture2D
-@export var sortedTexture: Texture2D
-@export var highlightTexture: Texture2D
-@export var textureScale: float = 1.0
-@export var textureOffset := Vector2.ZERO
+@export var base_radius: float = 26.0
+@export var min_radius: float = 16.0
+@export var max_radius: float = 32.0
+@export var font_size: int = 20
+@export var normal_color := Color(0.2, 0.45, 0.85)
+@export var sorted_color := Color(0.4, 0.4, 0.45)
+@export var highlight_color := Color(0.95, 0.65, 0.15)
+@export var outline_color := Color(1, 1, 1)
+@export var text_color := Color(1, 1, 1)
+@export var normal_texture: Texture2D
+@export var sorted_texture: Texture2D
+@export var highlight_texture: Texture2D
+@export var texture_scale: float = 1.0
+@export var texture_offset := Vector2.ZERO
 
 var index: int = 0
-var value: int = 0
+var item: HeapItem
+var attributes: int = HeapItem.Attribute.NUMBER
+var show_total: bool = false
+var color_palette: Array[Color] = []
 var sorted: bool = false
 var highlighted: bool = false
 var draggable: bool = true
 var dragging: bool = false
-var homePosition := Vector2.ZERO
-var dragOffset := Vector2.ZERO
-var popTween: Tween
-var flashTween: Tween
+var home_position := Vector2.ZERO
+var drag_offset := Vector2.ZERO
+var pop_tween: Tween
+var flash_tween: Tween
 
 
-func setHome(point: Vector2) -> void:
-	homePosition = point
+func set_home(point: Vector2) -> void:
+	home_position = point
 	position = point
 
 
-func setValue(newValue: int) -> void:
-	var changed := newValue != value
-	value = newValue
+func set_item(new_item: HeapItem, new_attributes: int, new_sorted: bool, new_highlighted: bool, new_draggable: bool) -> void:
+	var changed := new_item != item
+	item = new_item
+	attributes = new_attributes
+	sorted = new_sorted
+	highlighted = new_highlighted
+	draggable = new_draggable
 	if changed:
-		playPop()
+		play_pop()
 	queue_redraw()
 
 
-func applyState(newSorted: bool, newHighlighted: bool, newDraggable: bool) -> void:
-	sorted = newSorted
-	highlighted = newHighlighted
-	draggable = newDraggable
-	queue_redraw()
+func get_current_radius() -> float:
+	if item != null and HeapItem.has_attribute(attributes, HeapItem.Attribute.SIZE):
+		return lerpf(min_radius, max_radius, (item.size_rank - 1) / 14.0)
+	return base_radius
 
 
-func isInside(globalPoint: Vector2) -> bool:
-	return to_local(globalPoint).length() <= radius
+func get_item_color() -> Color:
+	if item != null and HeapItem.has_attribute(attributes, HeapItem.Attribute.COLOR) and color_palette.size() >= item.color_rank:
+		return color_palette[item.color_rank - 1]
+	return normal_color
+
+
+func is_inside(global_point: Vector2) -> bool:
+	return to_local(global_point).length() <= get_current_radius()
 
 
 func flash(color: Color) -> void:
-	if flashTween:
-		flashTween.kill()
+	if flash_tween:
+		flash_tween.kill()
 	modulate = color
-	flashTween = create_tween()
-	flashTween.tween_property(self, "modulate", Color.WHITE, 0.6)
+	flash_tween = create_tween()
+	flash_tween.tween_property(self, "modulate", Color.WHITE, 0.6)
 
 
-func playPop() -> void:
-	if popTween:
-		popTween.kill()
+func play_pop() -> void:
+	if pop_tween:
+		pop_tween.kill()
 	scale = Vector2(1.25, 1.25)
-	popTween = create_tween()
-	popTween.tween_property(self, "scale", Vector2.ONE, 0.2)
+	pop_tween = create_tween()
+	pop_tween.tween_property(self, "scale", Vector2.ONE, 0.2)
 
 
 func _input(event: InputEvent) -> void:
 	var button := event as InputEventMouseButton
 	if button != null and button.button_index == MOUSE_BUTTON_LEFT:
 		if button.pressed:
-			if not dragging and draggable and visible and isInside(get_global_mouse_position()):
+			if not dragging and draggable and visible and is_inside(get_global_mouse_position()):
 				dragging = true
-				dragOffset = global_position - get_global_mouse_position()
+				drag_offset = global_position - get_global_mouse_position()
 				z_index = 10
-				dragStarted.emit(index)
+				drag_started.emit(index)
 				get_viewport().set_input_as_handled()
 		elif dragging:
 			dragging = false
 			z_index = 0
-			position = homePosition
-			dragFinished.emit(index, get_global_mouse_position())
+			position = home_position
+			drag_finished.emit(index, get_global_mouse_position())
 		return
 	if dragging and event is InputEventMouseMotion:
-		global_position = get_global_mouse_position() + dragOffset
+		global_position = get_global_mouse_position() + drag_offset
 
 
 func _draw() -> void:
-	var fill := normalColor
-	var texture := normalTexture
+	if item == null:
+		return
+	var radius := get_current_radius()
+	var uses_color := HeapItem.has_attribute(attributes, HeapItem.Attribute.COLOR)
+	var fill := get_item_color()
+	var texture := normal_texture
 	if sorted:
-		fill = sortedColor
-		texture = sortedTexture
+		texture = sorted_texture
+		fill = fill.darkened(0.5) if uses_color else sorted_color
 	elif highlighted:
-		fill = highlightColor
-		texture = highlightTexture
+		texture = highlight_texture
+		if not uses_color:
+			fill = highlight_color
 	if texture == null:
-		texture = normalTexture
+		texture = normal_texture
 	if texture != null:
-		var imageSize := Vector2(radius, radius) * 2.0 * textureScale
-		draw_texture_rect(texture, Rect2(-imageSize / 2.0 + textureOffset, imageSize), false)
+		var image_size := Vector2(radius, radius) * 2.0 * texture_scale
+		var tint := fill if uses_color else Color.WHITE
+		draw_texture_rect(texture, Rect2(-image_size / 2.0 + texture_offset, image_size), false, tint)
 	else:
 		draw_circle(Vector2.ZERO, radius, fill)
-		draw_arc(Vector2.ZERO, radius, 0.0, TAU, 32, outlineColor, 3.0, true)
+		draw_arc(Vector2.ZERO, radius, 0.0, TAU, 32, outline_color, 3.0, true)
+	if highlighted and uses_color:
+		draw_arc(Vector2.ZERO, radius + 3.0, 0.0, TAU, 32, highlight_color, 4.0, true)
+	var text := item.display_text(attributes, show_total)
+	if text.is_empty():
+		return
 	var font := ThemeDB.fallback_font
-	var text := str(value)
-	var textSize := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fontSize)
-	var baseline := (font.get_ascent(fontSize) - font.get_descent(fontSize)) / 2.0
-	draw_string(font, Vector2(-textSize.x / 2.0, baseline), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fontSize, textColor)
+	var text_size := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size)
+	var baseline := (font.get_ascent(font_size) - font.get_descent(font_size)) / 2.0
+	draw_string(font, Vector2(-text_size.x / 2.0, baseline), text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, text_color)

@@ -1,38 +1,48 @@
 extends Node2D
 
-@export var startCount: int = 7
-
-@onready var heapSort: HeapSort = $HeapSort
-@onready var heapTree: HeapTree = $HeapTree
-@onready var arrayView: ArrayView = $ArrayView
+@onready var heap_sort: HeapSort = $HeapSort
+@onready var heap_tree: HeapTree = $HeapTree
+@onready var array_view: ArrayView = $ArrayView
 
 
 func _ready() -> void:
-	heapSort.arrayChanged.connect(onArrayChanged)
-	heapTree.swapRequested.connect(onSwapRequested)
-	heapSort.setNodeCount(startCount)
+	heap_sort.array_changed.connect(on_array_changed)
+	heap_tree.swap_requested.connect(on_swap_requested)
 
 
-func onArrayChanged(values: Array[int], sortedCount: int) -> void:
-	heapTree.showValues(values, sortedCount, heapSort.getCurrentIndex())
-	arrayView.showValues(values, sortedCount)
+func on_array_changed(items: Array[HeapItem], sorted_count: int) -> void:
+	heap_tree.show_items(items, sorted_count, heap_sort.get_current_index(), heap_sort.attributes)
+	array_view.show_items(items, sorted_count, heap_sort.attributes)
 
 
-func onSwapRequested(a: int, b: int) -> void:
-	var result := heapSort.manualSwap(a, b)
+func on_swap_requested(a: int, b: int) -> void:
+	var result := heap_sort.manual_swap(a, b)
 	match result:
 		HeapSort.SwapResult.CORRECT:
-			heapTree.flash(a, b, Color(0.4, 1.0, 0.4))
+			heap_tree.flash(a, b, Color(0.4, 1.0, 0.4))
 		HeapSort.SwapResult.WRONG:
-			heapTree.flash(a, b, Color(1.0, 0.4, 0.4))
+			heap_tree.flash(a, b, Color(1.0, 0.4, 0.4))
 		HeapSort.SwapResult.REJECTED:
-			heapTree.flash(a, b, Color(1.0, 0.8, 0.3))
+			heap_tree.flash(a, b, Color(1.0, 0.8, 0.3))
+
+
+func toggle_attribute(attribute: int) -> void:
+	heap_sort.set_attribute_enabled(attribute, not heap_sort.is_attribute_enabled(attribute))
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_right"):
-		heapSort.stepForward()
+		heap_sort.step_forward()
 	elif event.is_action_pressed("ui_left"):
-		heapSort.stepBackward()
+		heap_sort.step_backward()
 	elif event.is_action_pressed("ui_accept"):
-		heapSort.toggleAuto()
+		heap_sort.toggle_auto()
+	var key := event as InputEventKey
+	if key != null and key.pressed and not key.echo:
+		match key.keycode:
+			KEY_1:
+				toggle_attribute(HeapItem.Attribute.NUMBER)
+			KEY_2:
+				toggle_attribute(HeapItem.Attribute.SIZE)
+			KEY_3:
+				toggle_attribute(HeapItem.Attribute.COLOR)
