@@ -42,6 +42,12 @@ value = 1.0
 layout_mode = 2
 placeholder_text = "Beispiel: 1,2,3"
 
+[node name="MovesLabel" type="Label" parent="VBoxContainer" unique_id=744152252]
+layout_mode = 2
+
+[node name="ErrorsLabel" type="Label" parent="VBoxContainer" unique_id=789685226]
+layout_mode = 2
+
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/Backward" to="." method="on_backward_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/Forward" to="." method="on_forward_pressed"]
 [connection signal="toggled" from="VBoxContainer/AutoAlgo" to="." method="on_auto_algo_toggled"]

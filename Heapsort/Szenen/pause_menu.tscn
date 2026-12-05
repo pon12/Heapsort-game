@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://ywpog2tdjyyk" path="res://Assets/UI/base/Quit.png" id="9_jplsy"]
 [ext_resource type="Texture2D" uid="uid://djwsv6wfqo5by" path="res://Assets/UI/clicked/Quit_clicked.png" id="10_8d6hx"]
 [ext_resource type="Texture2D" uid="uid://cpsebpfic1oxj" path="res://Assets/UI/hover/Quit_hover.png" id="11_ufep0"]
+[ext_resource type="Texture2D" uid="uid://bbd5vhhu2m4u6" path="res://Assets/Ui_Guide.png" id="17_57hc3"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5qyby"]
 texture = ExtResource("3_55rjw")
@@ -204,6 +205,79 @@ visible = false
 [node name="HeapsortGuide" parent="." unique_id=1490730865 instance=ExtResource("3_w5hpk")]
 process_mode = 3
 visible = false
+
+[node name="LimitPopup" type="Control" parent="." unique_id=1369390044]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DimBackground" type="ColorRect" parent="LimitPopup" unique_id=1335077943]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5019608)
+
+[node name="Background" type="TextureRect" parent="LimitPopup" unique_id=126639062]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -114.0
+offset_top = -89.0
+offset_right = -114.0
+offset_bottom = -89.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.2, 1.2)
+mouse_filter = 2
+texture = ExtResource("17_57hc3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LimitPopup" unique_id=1616141968]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -56.5
+offset_right = 20.0
+offset_bottom = 56.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="LimitPopup/VBoxContainer" unique_id=755877318]
+layout_mode = 2
+text = "Fehlerlimit überschritten!"
+
+[node name="MessageLabel" type="Label" parent="LimitPopup/VBoxContainer" unique_id=817278498]
+layout_mode = 2
+text = "Möchtest du es erbeut versuchen?"
+
+[node name="CounterLabel" type="Label" parent="LimitPopup/VBoxContainer" unique_id=1235462992]
+layout_mode = 2
+text = "4/3 Fehler"
+
+[node name="RetryButton" type="Button" parent="LimitPopup/VBoxContainer" unique_id=1410420487]
+layout_mode = 2
+text = "Erneut Versuchen"
+
+[node name="RandomButton" type="Button" parent="LimitPopup/VBoxContainer" unique_id=1398755075]
+layout_mode = 2
+text = "Neue Verteilung"
+
+[node name="MainMenuButton" type="Button" parent="LimitPopup/VBoxContainer" unique_id=732677373]
+layout_mode = 2
+text = "Zum Hauptmenü"
 
 [connection signal="pressed" from="Overlay/GridContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
 [connection signal="pressed" from="Overlay/GridContainer/GuideButton" to="." method="_on_guide_button_pressed"]

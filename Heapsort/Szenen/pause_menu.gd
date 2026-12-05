@@ -4,8 +4,21 @@ extends CanvasLayer
 @onready var overlay: Control = $Overlay
 @onready var guide: Control = $HeapsortGuide
 @onready var heap_sort: HeapSort = $"../HeapSort"
+
 @onready var phase_label: Label = $Overlay/InfoContainer/PhaseLabel
 @onready var hint_label: Label = $Overlay/InfoContainer/HintLabel
+
+# Knoten des Limit-Popups
+@onready var limit_popup: Control = $LimitPopup
+
+@onready var limit_title: Label = $LimitPopup/VBoxContainer/Title
+@onready var limit_message: Label = $LimitPopup/VBoxContainer/MessageLabel
+@onready var limit_counter: Label = $LimitPopup/VBoxContainer/CounterLabel
+
+@onready var retry_button: Button = $LimitPopup/VBoxContainer/RetryButton
+@onready var random_button: Button = $LimitPopup/VBoxContainer/RandomButton
+@onready var limit_main_menu_button: Button = $LimitPopup/VBoxContainer/MainMenuButton
+
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -14,15 +27,32 @@ func _ready() -> void:
 	overlay.hide()
 	guide.hide()
 	settings.hide()
+	limit_popup.hide()
 
+	# Bisherige Signalverbindungen
 	settings.visibility_changed.connect(_on_settings_visibility_changed)
 	guide.get_node("VBoxContainer/BackButton").pressed.connect(_on_guide_back_button_pressed)
+
 	heap_sort.phaseChanged.connect(_on_phase_changed)
 	heap_sort.hintChanged.connect(_on_hint_changed)
+
+	# Signal fuer das Limit-Popup
+	heap_sort.limitReached.connect(_on_limit_reached)
+
+	# Buttons des Limit-Popups verbinden
+	retry_button.pressed.connect(_on_retry_pressed)
+	random_button.pressed.connect(_on_random_pressed)
+	limit_main_menu_button.pressed.connect(_on_main_menu_button_pressed)
 
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
+
+		# ESC darf das Limit-Popup nicht schliessen.
+		if limit_popup.visible or heap_sort.limitLocked:
+			get_viewport().set_input_as_handled()
+			return
+
 		if not get_tree().paused:
 			pausieren()
 		elif MenuManager.get_current_menu() == overlay:
@@ -34,6 +64,9 @@ func _input(event: InputEvent) -> void:
 
 
 func pausieren() -> void:
+	if heap_sort.limitLocked:
+		return
+
 	_on_phase_changed(heap_sort.state.phase)
 	_on_hint_changed(heap_sort.getCurrentHint())
 
@@ -42,6 +75,9 @@ func pausieren() -> void:
 
 
 func fortsetzen() -> void:
+	if heap_sort.limitLocked:
+		return
+
 	MenuManager.clear_menus()
 	get_tree().paused = false
 
@@ -51,6 +87,8 @@ func _on_resume_button_pressed() -> void:
 
 
 func _on_main_menu_button_pressed() -> void:
+	heap_sort.pauseAuto()
+
 	MenuManager.clear_menus()
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://Szenen/main_menu.tscn")
@@ -72,7 +110,8 @@ func _on_guide_button_pressed() -> void:
 
 func _on_guide_back_button_pressed() -> void:
 	MenuManager.go_back()
-	
+
+
 func _on_phase_changed(phase: int) -> void:
 	match phase:
 		HeapSortState.Phase.BUILD:
@@ -87,3 +126,54 @@ func _on_phase_changed(phase: int) -> void:
 
 func _on_hint_changed(hint: String) -> void:
 	hint_label.text = "Algorithmus-Hinweis:\n" + hint
+
+
+# Limit-Popup oeffnen
+func _on_limit_reached(reason: String) -> void:
+	match reason:
+		"errors":
+			limit_title.text = "Fehlerlimit überschritten!"
+
+			limit_message.text = "Du hast zu viele falsche Züge gemacht."
+
+			limit_counter.text = "%d / %d Fehler" % [
+				heap_sort.errorsUsed,
+				heap_sort.errorLimit
+			]
+
+		"moves":
+			limit_title.text = "Zuglimit erreicht!"
+
+			limit_message.text = "Du hast alle verfügbaren Züge verbraucht."
+
+			limit_counter.text = "%d / %d Züge" % [
+				heap_sort.movesUsed,
+				heap_sort.moveLimit
+			]
+
+		_:
+			return
+
+	heap_sort.pauseAuto()
+	get_tree().paused = true
+
+	MenuManager.clear_menus()
+	MenuManager.open_menu(limit_popup)
+
+
+# Neustart mit gleicher urspruenglicher Kugelverteilung
+func _on_retry_pressed() -> void:
+	heap_sort.reset()
+
+	MenuManager.clear_menus()
+	get_tree().paused = false
+
+
+# Neustart mit neuer zufaelliger Kugelverteilung
+func _on_random_pressed() -> void:
+	var count: int = heap_sort.initialValues.size()
+
+	heap_sort.setNodeCount(count)
+
+	MenuManager.clear_menus()
+	get_tree().paused = false
