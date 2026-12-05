@@ -8,6 +8,7 @@ signal swap_requested(a: int, b: int)
 @export var node_radius: float = 26.0
 @export var min_radius: float = 16.0
 @export var max_radius: float = 32.0
+@export_category("Kugeln")
 @export var font_size: int = 20
 @export var show_total: bool = false
 @export var color_palette: Array[Color] = []
@@ -21,6 +22,7 @@ signal swap_requested(a: int, b: int)
 @export var highlight_texture: Texture2D
 @export var texture_scale: float = 1.0
 @export var texture_offset := Vector2.ZERO
+@export_category("Lichterkette")
 @export var edge_frames: SpriteFrames
 @export var edge_thickness: float = 6.0
 
