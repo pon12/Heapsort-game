@@ -47,8 +47,6 @@ script = ExtResource("1_0tcyg")
 
 [node name="HeapSort" type="Node" parent="." unique_id=2133388298]
 script = ExtResource("2_m66yo")
-use_sizes = true
-use_colors = true
 node_count = 15
 
 [node name="HeapTree" type="Node2D" parent="." unique_id=1171801073]

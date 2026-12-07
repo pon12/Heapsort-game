@@ -33,11 +33,11 @@ func _ready() -> void:
 	settings.visibility_changed.connect(_on_settings_visibility_changed)
 	guide.get_node("VBoxContainer/BackButton").pressed.connect(_on_guide_back_button_pressed)
 
-	heap_sort.phaseChanged.connect(_on_phase_changed)
-	heap_sort.hintChanged.connect(_on_hint_changed)
+	heap_sort.phase_changed.connect(_on_phase_changed)
+	heap_sort.hint_changed.connect(_on_hint_changed)
 
 	# Signal fuer das Limit-Popup
-	heap_sort.limitReached.connect(_on_limit_reached)
+	heap_sort.limit_reached.connect(_on_limit_reached)
 
 	# Buttons des Limit-Popups verbinden
 	retry_button.pressed.connect(_on_retry_pressed)
@@ -49,7 +49,7 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 
 		# ESC darf das Limit-Popup nicht schliessen.
-		if limit_popup.visible or heap_sort.limitLocked:
+		if limit_popup.visible or heap_sort.limit_locked:
 			get_viewport().set_input_as_handled()
 			return
 
@@ -64,18 +64,18 @@ func _input(event: InputEvent) -> void:
 
 
 func pausieren() -> void:
-	if heap_sort.limitLocked:
+	if heap_sort.limit_locked:
 		return
 
 	_on_phase_changed(heap_sort.state.phase)
-	_on_hint_changed(heap_sort.getCurrentHint())
+	_on_hint_changed(heap_sort.get_current_hint())
 
 	get_tree().paused = true
 	MenuManager.open_menu(overlay)
 
 
 func fortsetzen() -> void:
-	if heap_sort.limitLocked:
+	if heap_sort.limit_locked:
 		return
 
 	MenuManager.clear_menus()
@@ -87,7 +87,7 @@ func _on_resume_button_pressed() -> void:
 
 
 func _on_main_menu_button_pressed() -> void:
-	heap_sort.pauseAuto()
+	heap_sort.pause_auto()
 
 	MenuManager.clear_menus()
 	get_tree().paused = false
@@ -137,8 +137,8 @@ func _on_limit_reached(reason: String) -> void:
 			limit_message.text = "Du hast zu viele falsche Züge gemacht."
 
 			limit_counter.text = "%d / %d Fehler" % [
-				heap_sort.errorsUsed,
-				heap_sort.errorLimit
+				heap_sort.errors_used,
+				heap_sort.error_limit
 			]
 
 		"moves":
@@ -147,14 +147,14 @@ func _on_limit_reached(reason: String) -> void:
 			limit_message.text = "Du hast alle verfügbaren Züge verbraucht."
 
 			limit_counter.text = "%d / %d Züge" % [
-				heap_sort.movesUsed,
-				heap_sort.moveLimit
+				heap_sort.moves_used,
+				heap_sort.move_limit
 			]
 
 		_:
 			return
 
-	heap_sort.pauseAuto()
+	heap_sort.pause_auto()
 	get_tree().paused = true
 
 	MenuManager.clear_menus()
@@ -171,9 +171,9 @@ func _on_retry_pressed() -> void:
 
 # Neustart mit neuer zufaelliger Kugelverteilung
 func _on_random_pressed() -> void:
-	var count: int = heap_sort.initialValues.size()
+	var count: int = heap_sort.initial_items.size()
 
-	heap_sort.setNodeCount(count)
+	heap_sort.set_node_count(count)
 
 	MenuManager.clear_menus()
 	get_tree().paused = false
