@@ -15,7 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://ch32tsiqr17qo" path="res://Assets/Socke_Voll.png" id="6_e8t2e"]
 [ext_resource type="PackedScene" uid="uid://bcfcj5k8jsxfj" path="res://Szenen/pause_menu.tscn" id="14_11r03"]
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_oxgjd"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_nuh55"]
 animations = [{
 "frames": [{
 "duration": 1.0,
@@ -47,25 +47,29 @@ script = ExtResource("1_0tcyg")
 
 [node name="HeapSort" type="Node" parent="." unique_id=2133388298]
 script = ExtResource("2_m66yo")
+use_sizes = true
+use_colors = true
+node_count = 15
 
 [node name="HeapTree" type="Node2D" parent="." unique_id=1171801073]
 position = Vector2(0, -123)
 script = ExtResource("3_m66yo")
-edgeFrames = SubResource("SpriteFrames_oxgjd")
-edgeThickness = 80.0
-fontSize = 25
-normalTexture = ExtResource("4_oxgjd")
-sortedTexture = ExtResource("5_ktes0")
-highlightTexture = ExtResource("6_8hhcy")
-textureScale = 2.0
+normal_texture = ExtResource("4_oxgjd")
+sorted_texture = ExtResource("5_ktes0")
+highlight_texture = ExtResource("6_8hhcy")
+texture_scale = 2.0
+edge_frames = SubResource("SpriteFrames_nuh55")
+edge_thickness = 100.0
 
 [node name="ArrayView" type="Node2D" parent="." unique_id=813461971]
 position = Vector2(1, -283)
 script = ExtResource("4_hxg46")
-cellTexture = ExtResource("5_u5qf6")
-sortedTexture = ExtResource("6_e8t2e")
-textureScale = 2.0
-textureOffset = Vector2(5, -10)
+font_size = 26
+outline_color = Color(1, 1, 1, 0)
+cell_texture = ExtResource("5_u5qf6")
+sorted_texture = ExtResource("6_e8t2e")
+texture_scale = 2.0
+texture_offset = Vector2(5, -10)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1478873313]
 

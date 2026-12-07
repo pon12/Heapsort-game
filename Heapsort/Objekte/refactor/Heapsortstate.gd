@@ -3,60 +3,67 @@ extends RefCounted
 
 enum Phase { BUILD, SORT, DONE }
 
-const NOSWAP := Vector2i(-1, -1)
+const NO_SWAP := Vector2i(-1, -1)
 
-var values: Array[int] = []
+var items: Array[HeapItem] = []
+var attributes: int = HeapItem.Attribute.NUMBER
 var phase: Phase = Phase.BUILD
-var buildIndex: int = -1
+var build_index: int = -1
 var current: int = -1
-var heapSize: int = 0
+var heap_size: int = 0
 
 
-static func create(source: Array[int]) -> HeapSortState:
+static func create(source: Array[HeapItem], active_attributes: int) -> HeapSortState:
 	var state := HeapSortState.new()
-	state.values.assign(source)
-	state.heapSize = source.size()
-	state.restartHeapify()
+	state.items.assign(source)
+	state.attributes = active_attributes
+	state.heap_size = source.size()
+	state.restart_heapify()
 	return state
 
 
 func copy() -> HeapSortState:
 	var state := HeapSortState.new()
-	state.values.assign(values)
+	state.items.assign(items)
+	state.attributes = attributes
 	state.phase = phase
-	state.buildIndex = buildIndex
+	state.build_index = build_index
 	state.current = current
-	state.heapSize = heapSize
+	state.heap_size = heap_size
 	return state
 
 
-func restartHeapify() -> void:
+func restart_heapify() -> void:
 	current = -1
-	if heapSize <= 1:
-		heapSize = 0
+	if heap_size <= 1:
+		heap_size = 0
 		phase = Phase.DONE
 		return
 	phase = Phase.BUILD
-	buildIndex = (heapSize >> 1) - 1
+	build_index = (heap_size >> 1) - 1
 
 
-func getSortedCount() -> int:
-	return values.size() - heapSize
+func get_sorted_count() -> int:
+	return items.size() - heap_size
 
 
-func swapValues(a: int, b: int) -> void:
-	var temp := values[a]
-	values[a] = values[b]
-	values[b] = temp
+func key_at(index: int) -> int:
+	return items[index].key(attributes)
 
 
-func siftTarget(index: int) -> int:
+func swap_items(a: int, b: int) -> void:
+	var temp := items[a]
+	items[a] = items[b]
+	items[b] = temp
+
+
+func sift_target(index: int) -> int:
 	var largest := index
 	var left := index * 2 + 1
 	var right := left + 1
-	if left < heapSize and values[left] > values[largest]:
+	if left < heap_size and key_at(left) > key_at(largest):
 		largest = left
-	if right < heapSize and values[right] > values[largest]:
+	if right < heap_size and key_at(right) > key_at(largest):
 		largest = right
 	return largest
 
@@ -64,30 +71,30 @@ func siftTarget(index: int) -> int:
 func advance() -> Vector2i:
 	while phase != Phase.DONE:
 		if current >= 0:
-			var target := siftTarget(current)
+			var target := sift_target(current)
 			if target == current:
 				current = -1
 				if phase == Phase.BUILD:
-					buildIndex -= 1
+					build_index -= 1
 				continue
-			var siftPair := Vector2i(current, target)
-			swapValues(current, target)
+			var sift_pair := Vector2i(current, target)
+			swap_items(current, target)
 			current = target
-			return siftPair
+			return sift_pair
 		if phase == Phase.BUILD:
-			if buildIndex < 0:
+			if build_index < 0:
 				phase = Phase.SORT
 			else:
-				current = buildIndex
+				current = build_index
 			continue
-		var last := heapSize - 1
-		var extractPair := Vector2i(0, last)
-		swapValues(0, last)
-		heapSize = last
-		if heapSize <= 1:
-			heapSize = 0
+		var last := heap_size - 1
+		var extract_pair := Vector2i(0, last)
+		swap_items(0, last)
+		heap_size = last
+		if heap_size <= 1:
+			heap_size = 0
 			phase = Phase.DONE
 		else:
 			current = 0
-		return extractPair
-	return NOSWAP
+		return extract_pair
+	return NO_SWAP
