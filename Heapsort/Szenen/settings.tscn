@@ -2,11 +2,19 @@
 
 [ext_resource type="Script" uid="uid://0do7d8omt8lh" path="res://Scripte/settings.gd" id="1_gb0th"]
 [ext_resource type="Texture2D" uid="uid://cqomihly7iu1x" path="res://Assets/UI/Hintergrund.png" id="2_y5ll0"]
+[ext_resource type="Theme" path="res://Assets/UI/Menue/menue_theme.tres" id="menue_theme"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_0h2ro"]
 font_size = 30
+font_color = Color(0.98, 0.949, 0.91, 1)
+outline_size = 8
+outline_color = Color(0.11, 0.078, 0.047, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_yux83"]
+font_size = 19
+font_color = Color(0.98, 0.949, 0.91, 1)
+outline_size = 6
+outline_color = Color(0.11, 0.078, 0.047, 1)
 
 [node name="Settings" type="Window" unique_id=253413779 node_paths=PackedStringArray("screen_mode_button", "mute_button", "song_button", "music_slider", "music_spinbox", "sfx_slider", "sfx_spinbox")]
 oversampling_override = 1.0
@@ -27,6 +35,7 @@ music_slider = NodePath("Control/CenterContainer/VBoxContainer/ScrollContainer/V
 music_spinbox = NodePath("Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Music_Strength/HBoxContainer/SpinBox")
 sfx_slider = NodePath("Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Effect_Strength/HBoxContainer/HSlider")
 sfx_spinbox = NodePath("Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Effect_Strength/HBoxContainer/SpinBox")
+theme = ExtResource("menue_theme")
 
 [node name="Control" type="TextureRect" parent="." unique_id=653456100]
 anchors_preset = 15

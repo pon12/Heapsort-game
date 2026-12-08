@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://d11jyp2y3aeva"]
 
 [ext_resource type="Script" uid="uid://m3ame2vsmbsd" path="res://Scripte/refactor/heapsort_main_ui.gd" id="1_iyoqn"]
+[ext_resource type="Theme" path="res://Assets/UI/HUD/hud_theme.tres" id="hud_theme"]
 
 [node name="HeapsortMainUI" type="Control" unique_id=1254715391]
 layout_mode = 3
@@ -10,37 +11,50 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_iyoqn")
+theme = ExtResource("hud_theme")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1227982092]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+offset_left = 10.0
+offset_top = 10.0
 
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=439012218]
 layout_mode = 2
 
 [node name="Backward" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=453191614]
 layout_mode = 2
+tooltip_text = "Schritt zurück (Pfeil links)"
 text = "Zurück"
 
 [node name="Forward" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=771150337]
 layout_mode = 2
+tooltip_text = "Schritt vor (Pfeil rechts)"
 text = "Weiter"
 
 [node name="AutoAlgo" type="Button" parent="VBoxContainer" unique_id=98197699]
 layout_mode = 2
 toggle_mode = true
 text = "Start"
+size_flags_horizontal = 0
+tooltip_text = "Automatisch sortieren / anhalten"
+custom_minimum_size = Vector2(150, 0)
 
 [node name="AutoAlgoSpeed" type="HSlider" parent="VBoxContainer" unique_id=1111575505]
 layout_mode = 2
 min_value = 1.0
 max_value = 5.0
 value = 1.0
+custom_minimum_size = Vector2(150, 30)
+size_flags_horizontal = 0
+tooltip_text = "Geschwindigkeit"
 
 [node name="Numbers" type="LineEdit" parent="VBoxContainer" unique_id=1966533418]
 layout_mode = 2
 placeholder_text = "Beispiel: 1,2,3"
+custom_minimum_size = Vector2(150, 0)
+size_flags_horizontal = 0
 
 [node name="MovesLabel" type="Label" parent="VBoxContainer" unique_id=744152252]
 layout_mode = 2

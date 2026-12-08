@@ -249,35 +249,63 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -20.0
-offset_top = -56.5
 offset_right = 20.0
-offset_bottom = 56.5
 grow_horizontal = 2
-grow_vertical = 2
+theme_override_constants/separation = 10
+offset_top = -105.0
+offset_bottom = -95.0
+grow_vertical = 1
 
 [node name="Title" type="Label" parent="LimitPopup/VBoxContainer" unique_id=755877318]
 layout_mode = 2
 text = "Fehlerlimit überschritten!"
+theme_override_colors/font_color = Color(0.23137255, 0.14117648, 0.09411765, 1)
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
 
 [node name="MessageLabel" type="Label" parent="LimitPopup/VBoxContainer" unique_id=817278498]
 layout_mode = 2
-text = "Möchtest du es erbeut versuchen?"
+theme_override_colors/font_color = Color(0.23137255, 0.14117648, 0.09411765, 1)
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+text = "Möchtest du es erneut versuchen?"
 
 [node name="CounterLabel" type="Label" parent="LimitPopup/VBoxContainer" unique_id=1235462992]
 layout_mode = 2
 text = "4/3 Fehler"
+theme_override_colors/font_color = Color(0.23137255, 0.14117648, 0.09411765, 1)
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
 
 [node name="RetryButton" type="Button" parent="LimitPopup/VBoxContainer" unique_id=1410420487]
 layout_mode = 2
-text = "Erneut Versuchen"
+custom_minimum_size = Vector2(230, 55)
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxTexture_5qyby")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_2ltgk")
+theme_override_styles/hover = SubResource("StyleBoxTexture_x22qq")
+text = "    Erneut versuchen"
 
 [node name="RandomButton" type="Button" parent="LimitPopup/VBoxContainer" unique_id=1398755075]
 layout_mode = 2
-text = "Neue Verteilung"
+custom_minimum_size = Vector2(230, 55)
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxTexture_yydui")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_4uryn")
+theme_override_styles/hover = SubResource("StyleBoxTexture_57hc3")
+text = "    Neue Verteilung"
 
 [node name="MainMenuButton" type="Button" parent="LimitPopup/VBoxContainer" unique_id=732677373]
 layout_mode = 2
-text = "Zum Hauptmenü"
+custom_minimum_size = Vector2(230, 55)
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxTexture_b6w4c")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_wccvr")
+theme_override_styles/hover = SubResource("StyleBoxTexture_v1xl7")
+text = "    Zum Hauptmenü"
 
 [connection signal="pressed" from="Overlay/GridContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
 [connection signal="pressed" from="Overlay/GridContainer/GuideButton" to="." method="_on_guide_button_pressed"]

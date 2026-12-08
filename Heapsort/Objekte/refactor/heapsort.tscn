@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://cvip6owhhn0s5" path="res://Assets/Lichterkette/knoten sortiert_rotated.png" id="6_11r03"]
 [ext_resource type="Texture2D" uid="uid://ch32tsiqr17qo" path="res://Assets/Socke_Voll.png" id="6_e8t2e"]
 [ext_resource type="PackedScene" uid="uid://bcfcj5k8jsxfj" path="res://Szenen/pause_menu.tscn" id="14_11r03"]
+[ext_resource type="Script" uid="uid://iv4v2yn08eqs" path="res://Scripte/refactor/hint_label.gd" id="14_dbq7l"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_nuh55"]
 animations = [{
@@ -78,4 +79,14 @@ offset_right = -575.0
 offset_bottom = -323.0
 heapsort = NodePath("../HeapSort")
 
+[node name="HintLabel" type="Label" parent="HeapsortMainUI/VBoxContainer" unique_id=529117272 node_paths=PackedStringArray("heap_sort", "heap_tree")]
+layout_mode = 2
+script = ExtResource("14_dbq7l")
+heap_sort = NodePath("../../../HeapSort")
+heap_tree = NodePath("../../../HeapTree")
+theme_type_variation = &"HinweisLabel"
+custom_minimum_size = Vector2(330, 0)
+
 [node name="PauseMenu" parent="." unique_id=715388355 instance=ExtResource("14_11r03")]
+
+[editable path="HeapsortMainUI"]
