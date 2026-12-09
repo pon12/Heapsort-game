@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bht2kgjf2tkj6"]
+
+[ext_resource type="PackedScene" uid="uid://dotqstm7li6l" path="res://Objekte/refactor/heapsort.tscn" id="1_soitq"]
+
+[node name="Main" unique_id=748724598 instance=ExtResource("1_soitq")]
+
+[node name="HeapSort" parent="." index="0" unique_id=2133388298]
+use_colors = true
+custom_numbers = "8,1,6,3,10,2,5,9,4,7,1,8,3,6,2"
+custom_colors = "1,12,7,4,1,7,12,4,12,1,4,7,1,12,7"
+level_mode = true
+level_number = 8
+level_name = "The Eighth One"
+max_moves = 49
+max_errors = 3

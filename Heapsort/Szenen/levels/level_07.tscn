@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bn0rs7s3h0bg1"]
+
+[ext_resource type="PackedScene" uid="uid://dotqstm7li6l" path="res://Objekte/refactor/heapsort.tscn" id="1_roxka"]
+
+[node name="Main" unique_id=748724598 instance=ExtResource("1_roxka")]
+
+[node name="HeapSort" parent="." index="0" unique_id=2133388298]
+use_colors = true
+node_count = 10
+custom_numbers = "6,7,6,7,7,6,7,6,7,6"
+custom_colors = "12,1,15,12,1,15,1,12,15,1"
+level_mode = true
+level_number = 7
+level_name = "Six"
+max_moves = 26
+max_errors = 4

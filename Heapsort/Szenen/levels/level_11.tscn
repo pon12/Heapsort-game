@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://boindf18s3hsh"]
+
+[ext_resource type="PackedScene" uid="uid://dotqstm7li6l" path="res://Objekte/refactor/heapsort.tscn" id="1_p10uv"]
+
+[node name="Main" unique_id=748724598 instance=ExtResource("1_p10uv")]
+
+[node name="HeapSort" parent="." index="0" unique_id=2133388298]
+use_sizes = true
+use_colors = true
+node_count = 12
+custom_numbers = "4,1,8,3,9,2,7,5,10,6,2,8"
+custom_sizes = "8,1,15,8,1,15,1,15,8,15,8,1"
+custom_colors = "1,7,12,1,7,12,1,7,12,1,7,12"
+level_mode = true
+level_number = 11
+level_name = "Triple Trouble"
+max_moves = 33
+max_errors = 3

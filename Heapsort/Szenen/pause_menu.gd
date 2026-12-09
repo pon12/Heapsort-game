@@ -153,7 +153,7 @@ func _on_limit_reached(reason: String) -> void:
 
 		_:
 			return
-
+	random_button.visible = not heap_sort.level_mode
 	heap_sort.pause_auto()
 	get_tree().paused = true
 
@@ -171,6 +171,8 @@ func _on_retry_pressed() -> void:
 
 # Neustart mit neuer zufaelliger Kugelverteilung
 func _on_random_pressed() -> void:
+	if heap_sort.level_mode:
+		return
 	var count: int = heap_sort.initial_items.size()
 
 	heap_sort.set_node_count(count)
