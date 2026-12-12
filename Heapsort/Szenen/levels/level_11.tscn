@@ -4,7 +4,7 @@
 
 [node name="Main" unique_id=748724598 instance=ExtResource("1_p10uv")]
 
-[node name="HeapSort" parent="." index="0" unique_id=2133388298]
+[node name="HeapSort" parent="." index="2" unique_id=2133388298]
 use_sizes = true
 use_colors = true
 node_count = 12

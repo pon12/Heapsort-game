@@ -4,7 +4,7 @@
 
 [node name="Main" unique_id=748724598 instance=ExtResource("1_00dn8")]
 
-[node name="HeapSort" parent="." index="0" unique_id=2133388298]
+[node name="HeapSort" parent="." index="2" unique_id=2133388298]
 node_count = 5
 custom_numbers = "2,5,1,4,3"
 level_mode = true
