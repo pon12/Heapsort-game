@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://dotqstm7li6l"]
 
 [ext_resource type="Script" uid="uid://ixpnw6lucilc" path="res://Scripte/refactor/heapsort_szene.gd" id="1_0tcyg"]
+[ext_resource type="Texture2D" uid="uid://dfcnlsociiu5o" path="res://Assets/Christmastree_Heapsort_Game.png" id="2_dbq7l"]
 [ext_resource type="Script" uid="uid://bw67fy0t34c5b" path="res://Scripte/refactor/heapsort.gd" id="2_m66yo"]
+[ext_resource type="Texture2D" uid="uid://cg4upmtapvyly" path="res://Assets/hintergrund_zimmer.png" id="2_u5ajo"]
 [ext_resource type="Script" uid="uid://c6f8sewcr3q24" path="res://Objekte/refactor/heaptree.gd" id="3_m66yo"]
 [ext_resource type="Texture2D" uid="uid://ulmnavjowyie" path="res://Assets/Shader/Kugel_1.png" id="4_11r03"]
 [ext_resource type="Script" uid="uid://brnxye72tnhkw" path="res://Objekte/refactor/arrayview.gd" id="4_hxg46"]
@@ -44,15 +46,30 @@ animations = [{
 [node name="Main" type="Node2D" unique_id=748724598]
 script = ExtResource("1_0tcyg")
 
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1773748257]
+z_index = -2
+texture = ExtResource("2_u5ajo")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=674250135]
+z_index = -1
+position = Vector2(-327, 54.999992)
+scale = Vector2(0.69, 0.69)
+texture = ExtResource("2_dbq7l")
+
 [node name="HeapSort" type="Node" parent="." unique_id=2133388298]
 script = ExtResource("2_m66yo")
-use_numbers = false
-use_colors = true
 node_count = 15
 
 [node name="HeapTree" type="Node2D" parent="." unique_id=1171801073]
-position = Vector2(0, -123)
+position = Vector2(-327, -192)
 script = ExtResource("3_m66yo")
+leaf_spacing = 52.0
+level_2_width = 0.6
+level_3_width = 0.78
+level_4_width = 1.06
+node_radius = 21.0
+max_radius = 24.0
+font_size = 24
 normal_color = Color(0.6156863, 0.078431375, 0.043137256, 1)
 sorted_color = Color(0.38851732, 0.028289353, 0.0055100564, 1)
 normal_texture = ExtResource("4_11r03")
@@ -83,3 +100,4 @@ offset_bottom = -323.0
 heapsort = NodePath("../HeapSort")
 
 [node name="PauseMenu" parent="." unique_id=715388355 instance=ExtResource("14_11r03")]
+level_selection_path = "uid://dv5rajqbrad12"

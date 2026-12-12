@@ -1,5 +1,6 @@
 extends CanvasLayer
 
+@export_file("*.tscn") var level_selection_path: String
 @onready var settings: Window = $Settings
 @onready var overlay: Control = $Overlay
 @onready var guide: Control = $HeapsortGuide
@@ -44,6 +45,13 @@ func _ready() -> void:
 	random_button.pressed.connect(_on_random_pressed)
 	limit_main_menu_button.pressed.connect(_on_main_menu_button_pressed)
 
+	if heap_sort.level_mode:
+		var menu_button := overlay.find_child("MainMenuButton", true, false) as Button
+
+		if menu_button != null:
+			menu_button.text = "   Levelauswahl"
+
+		limit_main_menu_button.text = "   Levelauswahl"
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
@@ -87,11 +95,20 @@ func _on_resume_button_pressed() -> void:
 
 
 func _on_main_menu_button_pressed() -> void:
+	var target_scene := "res://Szenen/main_menu.tscn"
+
+	if heap_sort.level_mode:
+		if level_selection_path.is_empty():
+			push_error("Pfad zur Levelauswahl fehlt.")
+			return
+
+		target_scene = level_selection_path
+
 	heap_sort.pause_auto()
 
 	MenuManager.clear_menus()
 	get_tree().paused = false
-	get_tree().change_scene_to_file("res://Szenen/main_menu.tscn")
+	get_tree().change_scene_to_file(target_scene)
 
 
 func _on_settings_button_pressed() -> void:

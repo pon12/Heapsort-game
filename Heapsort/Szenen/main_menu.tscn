@@ -80,6 +80,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_0mtuo")
+level_selection_path = "uid://dv5rajqbrad12"
 settings = NodePath("Settings")
 credits = NodePath("Credits")
 
@@ -116,7 +117,13 @@ layout_mode = 2
 custom_minimum_size = Vector2(0, 70)
 layout_mode = 2
 theme = SubResource("Theme_jxcua")
-text = "Spielen"
+text = "Freies Spiel"
+
+[node name="level_selection_button" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1446904852]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+theme = SubResource("Theme_jxcua")
+text = "Zur Levelauswahl"
 
 [node name="HSeparator2" type="HSeparator" parent="CenterContainer/VBoxContainer" unique_id=1661526741]
 custom_minimum_size = Vector2(0, 5)
@@ -145,6 +152,7 @@ theme = SubResource("Theme_h1aly")
 text = "Spiel Beenden"
 
 [connection signal="pressed" from="CenterContainer/VBoxContainer/button_play_yourself" to="." method="on_button_play_yourself_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/level_selection_button" to="." method="_on_level_selection_button_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/button_settings" to="." method="on_button_settings_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/button_credits" to="." method="on_button_credits_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/button_end_game" to="." method="on_button_end_game_pressed"]

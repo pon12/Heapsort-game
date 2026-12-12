@@ -5,6 +5,9 @@ signal swap_requested(a: int, b: int)
 
 @export var level_height: float = 110.0
 @export var leaf_spacing: float = 80.0
+@export_range(0.3, 1.5, 0.01) var level_2_width: float = 1.0
+@export_range(0.3, 1.5, 0.01) var level_3_width: float = 1.0
+@export_range(0.3, 1.5, 0.01) var level_4_width: float = 1.0
 @export var node_radius: float = 26.0
 @export var min_radius: float = 16.0
 @export var max_radius: float = 32.0
@@ -29,7 +32,7 @@ signal swap_requested(a: int, b: int)
 
 var tree_nodes: Array[HeapTreeNode] = []
 var edges: Array[HeapEdge] = []
-
+var layout_node_count: int = HeapSort.MAX_NODES
 
 func _ready() -> void:
 	build_edges()
@@ -40,9 +43,50 @@ func slot_position(index: int) -> Vector2:
 	var level := int(floor(log(index + 1) / log(2.0)))
 	var level_start := (1 << level) - 1
 	var slots_in_level := 1 << level
-	var total_width := leaf_spacing * (1 << 3)
-	var x := ((index - level_start + 0.5) / slots_in_level - 0.5) * total_width
-	return Vector2(x, level * level_height)
+
+	var last_level := int(floor(
+		log(maxi(layout_node_count, 1)) / log(2.0)
+	))
+
+	if last_level == 0:
+		return Vector2(0, level_height * 1.5)
+
+	var visual_level: float
+
+	match last_level:
+		1:
+			visual_level = 0.6 + float(level) * 1.6
+		2:
+			visual_level = 0.3 + float(level) * 1.35
+		_:
+			visual_level = float(level)
+
+	var widths: Array[float] = [
+		0.0,
+		4.0 * leaf_spacing * level_2_width,
+		6.0 * leaf_spacing * level_3_width,
+		7.0 * leaf_spacing * level_4_width
+	]
+
+	var lower := floori(visual_level)
+	var upper := mini(lower + 1, 3)
+
+	var width := lerpf(
+		widths[lower],
+		widths[upper],
+		visual_level - lower
+	)
+
+	var x: float = 0.0
+
+	if slots_in_level > 1:
+		x = (
+			float(index - level_start)
+			/ float(slots_in_level - 1)
+			- 0.5
+		) * width
+
+	return Vector2(x, visual_level * level_height)
 
 
 func build_edges() -> void:
@@ -85,6 +129,7 @@ func build_nodes() -> void:
 func show_items(items: Array[HeapItem], sorted_count: int, current_index: int, attributes: int) -> void:
 	var count := items.size()
 	var heap_size := count - sorted_count
+	update_layout(count)
 	for index in tree_nodes.size():
 		var node := tree_nodes[index]
 		node.visible = index < count
@@ -123,3 +168,18 @@ func on_drag_finished(index: int, drop_point: Vector2) -> void:
 	var target := node_at(drop_point, index)
 	if target >= 0:
 		swap_requested.emit(index, target)
+
+func update_layout(count: int) -> void:
+	if count <= 0 or count == layout_node_count:
+		return
+
+	layout_node_count = count
+
+	for index in count:
+		tree_nodes[index].set_home(slot_position(index))
+
+	for index in range(1, count):
+		edges[index - 1].connect_points(
+			slot_position((index - 1) >> 1),
+			slot_position(index)
+		)

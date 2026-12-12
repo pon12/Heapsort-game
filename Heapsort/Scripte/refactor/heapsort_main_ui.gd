@@ -1,15 +1,48 @@
 extends Control
 
 @export var heapsort: HeapSort
+
 @onready var auto_algo: Button = $VBoxContainer/AutoAlgo
 @onready var moves_label: Label = $VBoxContainer/MovesLabel
 @onready var errors_label: Label = $VBoxContainer/ErrorsLabel
+@onready var level_label: Label = $VBoxContainer/LevelLabel
 
 
 func _ready() -> void:
+	if heapsort == null:
+		heapsort = get_node_or_null("../HeapSort") as HeapSort
+
+	if heapsort == null:
+		push_error("HeapSort wurde nicht gefunden.")
+		return
+
 	heapsort.limits_changed.connect(on_limits_changed)
-	on_limits_changed(heapsort.moves_used, heapsort.move_limit, heapsort.errors_used, heapsort.error_limit)
 	heapsort.auto_play_changed.connect(on_auto_play_changed)
+
+	on_limits_changed(
+		heapsort.moves_used,
+		heapsort.move_limit,
+		heapsort.errors_used,
+		heapsort.error_limit
+	)
+
+	level_label.visible = heapsort.level_mode
+
+	if heapsort.level_mode:
+		level_label.text = "Level %d\n%s" % [
+			heapsort.level_number,
+			heapsort.level_name
+		]
+
+		hide_level_controls()
+
+
+func hide_level_controls() -> void:
+	$VBoxContainer/HBoxContainer.hide()
+	$VBoxContainer/AutoAlgo.hide()
+	$VBoxContainer/AutoAlgoSpeed.hide()
+	$VBoxContainer/Numbers.hide()
+
 
 func on_forward_pressed() -> void:
 	heapsort.step_forward()
@@ -26,6 +59,7 @@ func on_auto_algo_toggled(toggled_on: bool) -> void:
 		heapsort.pause_auto()
 
 	on_auto_play_changed(heapsort.is_auto_running())
+
 
 func on_auto_play_changed(running: bool) -> void:
 	auto_algo.set_pressed_no_signal(running)
@@ -51,8 +85,8 @@ func on_numbers_text_submitted(new_text: String) -> void:
 
 
 func on_limits_changed(moves: int, max_moves: int, errors: int, max_errors: int) -> void:
-	moves_label.visible = heapsort.challenge_mode
-	errors_label.visible = heapsort.challenge_mode
+	moves_label.visible = heapsort.challenge_mode or heapsort.level_mode
+	errors_label.visible = heapsort.challenge_mode or heapsort.level_mode
 
 	moves_label.text = "Züge: %d / %s" % [
 		moves,
