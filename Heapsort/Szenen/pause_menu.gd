@@ -49,9 +49,9 @@ func _ready() -> void:
 		var menu_button := overlay.find_child("MainMenuButton", true, false) as Button
 
 		if menu_button != null:
-			menu_button.text = "Levelauswahl"
+			menu_button.text = "   Levelauswahl"
 
-		limit_main_menu_button.text = "Levelauswahl"
+		limit_main_menu_button.text = "   Levelauswahl"
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
