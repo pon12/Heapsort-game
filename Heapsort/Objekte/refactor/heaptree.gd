@@ -22,6 +22,7 @@ signal swap_requested(a: int, b: int)
 @export var highlight_texture: Texture2D
 @export var texture_scale: float = 1.0
 @export var texture_offset := Vector2.ZERO
+@export var recolor_material: Material
 @export_category("Lichterkette")
 @export var edge_frames: SpriteFrames
 @export var edge_thickness: float = 6.0
@@ -74,6 +75,7 @@ func build_nodes() -> void:
 		node.highlight_texture = highlight_texture
 		node.texture_scale = texture_scale
 		node.texture_offset = texture_offset
+		node.recolor_material = recolor_material
 		add_child(node)
 		node.set_home(slot_position(index))
 		node.drag_finished.connect(on_drag_finished)
