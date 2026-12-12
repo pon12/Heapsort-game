@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cvojxysqq32gd"]
+
+[ext_resource type="PackedScene" uid="uid://dotqstm7li6l" path="res://Objekte/refactor/heapsort.tscn" id="1_00dn8"]
+
+[node name="Main" unique_id=748724598 instance=ExtResource("1_00dn8")]
+
+[node name="HeapSort" parent="." index="0" unique_id=2133388298]
+node_count = 5
+custom_numbers = "2,5,1,4,3"
+level_mode = true
+level_name = "Simple Numbers"

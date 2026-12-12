@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c4pcujvt1ph00"]
+
+[ext_resource type="PackedScene" uid="uid://dotqstm7li6l" path="res://Objekte/refactor/heapsort.tscn" id="1_n2rrm"]
+
+[node name="Main" unique_id=748724598 instance=ExtResource("1_n2rrm")]
+
+[node name="HeapSort" parent="." index="0" unique_id=2133388298]
+use_colors = true
+node_count = 8
+custom_numbers = "8,1,6,3,7,2,5,4"
+custom_colors = "1,12,1,12,1,12,1,12"
+level_number = 4
+level_name = "Double Trouble"
+max_moves = 22
+max_errors = 5

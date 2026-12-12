@@ -45,6 +45,14 @@ const MAX_NUMBER := 99
 @export_group("Challenge")
 @export var challenge_mode: bool = true
 
+@export_group("Level")
+@export var level_mode: bool = false
+@export_range(1, 12) var level_number: int = 1
+@export var level_name: String = ""
+@export var max_moves: int = -1
+@export var max_errors: int = -1
+@export var allow_auto_play: bool = false
+
 @export_group("")
 
 var attributes: int = HeapItem.Attribute.NUMBER
@@ -78,11 +86,16 @@ func _ready() -> void:
 
 
 func set_node_count(count: int) -> void:
+	if level_mode:
+		return
 	var amount := clampi(count, 1, MAX_NODES)
 	build_items(random_unique(amount, MAX_NUMBER), random_unique(amount, MAX_RANK), random_unique(amount, MAX_RANK))
 
 
 func load_from_inspector() -> void:
+	if level_mode:
+		load_fixed_level()
+		return
 	var numbers := parse_field(custom_numbers, "custom_numbers", false)
 	var sizes := parse_field(custom_sizes, "custom_sizes", true)
 	var colors := parse_field(custom_colors, "custom_colors", true)
@@ -121,6 +134,8 @@ func fit_or_random(values: Array[int], amount: int, maximum: int, field_name: St
 
 
 func set_custom_numbers(text: String) -> bool:
+	if level_mode:
+		return false
 	var parsed := parse_ints(text)
 	if parsed.is_empty() or parsed.size() > MAX_NODES:
 		return false
@@ -137,6 +152,8 @@ func set_custom_colors(text: String) -> bool:
 
 
 func set_attribute_enabled(attribute: int, enabled: bool) -> bool:
+	if level_mode:
+		return false
 	var updated := attributes | attribute if enabled else attributes & ~attribute
 	if updated == 0:
 		return false
@@ -237,6 +254,8 @@ func get_next_swap() -> Vector2i:
 
 
 func step_forward() -> bool:
+	if level_mode and not allow_auto_play:
+		return false
 	if limit_locked or is_finished():
 		return false
 	var before := state.copy()
@@ -269,16 +288,32 @@ func step_backward() -> bool:
 func manual_swap(a: int, b: int) -> SwapResult:
 	if limit_locked or is_finished():
 		return SwapResult.REJECTED
+
 	if a == b or a < 0 or b < 0:
 		return SwapResult.REJECTED
+
 	if a >= state.items.size() or b >= state.items.size():
 		return SwapResult.REJECTED
-	var expected := get_next_swap()
-	var matches := (expected.x == a and expected.y == b) or (expected.x == b and expected.y == a)
+
+	var preferred := Vector2i(a, b) if level_mode else HeapSortState.NO_SWAP
+
+	var preview := state.copy()
+	var expected := preview.advance(preferred)
+
+	var matches := (
+		(expected.x == a and expected.y == b)
+		or
+		(expected.x == b and expected.y == a)
+	)
+	# Manuelles Rueckgaengigmachen
 	if not history.is_empty():
 		var last_entry: Dictionary = history.back()
 		var last_pair: Vector2i = last_entry["pair"]
-		var same_pair := (last_pair.x == a and last_pair.y == b) or (last_pair.x == b and last_pair.y == a)
+		var same_pair := (
+			(last_pair.x == a and last_pair.y == b)
+			or
+			(last_pair.x == b and last_pair.y == a)
+		)
 		var last_was_wrong: bool = last_entry.get("wrong", false)
 		if same_pair and (last_was_wrong or not matches):
 			if step_backward():
@@ -288,7 +323,7 @@ func manual_swap(a: int, b: int) -> SwapResult:
 	pause_auto()
 	var before := state.copy()
 	if matches:
-		state.advance()
+		state.advance(preferred)
 	else:
 		state.swap_items(a, b)
 		state.restart_heapify()
@@ -296,20 +331,26 @@ func manual_swap(a: int, b: int) -> SwapResult:
 		moves_used += 1
 		if not matches:
 			errors_used += 1
-	history.append({"state": before, "pair": Vector2i(a, b), "wrong": not matches})
+	history.append({
+		"state": before,
+		"pair": Vector2i(a, b),
+		"wrong": not matches
+	})
 	swap_performed.emit(a, b, true)
 	after_change()
 	check_limits()
+
 	return SwapResult.CORRECT if matches else SwapResult.WRONG
 
 
 func start_auto() -> void:
+	if level_mode and not allow_auto_play:
+		return
 	if limit_locked or auto_running or is_finished():
 		return
 	auto_running = true
 	timer.start(step_interval)
 	auto_play_changed.emit(true)
-
 
 func pause_auto() -> void:
 	if not auto_running:
@@ -341,6 +382,8 @@ func build_items(numbers: Array[int], sizes: Array[int], colors: Array[int]) -> 
 
 
 func replace_ranks(text: String, is_size: bool) -> bool:
+	if level_mode:
+		return false
 	var parsed := parse_ints(text)
 	if parsed.is_empty() or parsed.size() != initial_items.size():
 		return false
@@ -423,19 +466,101 @@ func reset_limits() -> void:
 	moves_used = 0
 	errors_used = 0
 	limit_locked = false
-	required_moves = calculate_required_moves()
-	move_limit = required_moves
-	error_limit = maxi(0, int(SettingsStartup.get_setting("gameplay", "error_limit", 3)))
 
+	required_moves = calculate_required_moves()
+
+	if level_mode:
+		move_limit = max_moves
+		error_limit = max_errors
+	else:
+		move_limit = required_moves
+		error_limit = maxi(0, int(
+			SettingsStartup.get_setting("gameplay", "error_limit", 3)
+		))
 
 func check_limits() -> void:
 	if not challenge_mode or limit_locked or is_finished():
 		return
-	if errors_used > error_limit:
+
+	if error_limit >= 0 and errors_used > error_limit:
 		limit_locked = true
 		pause_auto()
 		limit_reached.emit("errors")
-	elif moves_used >= move_limit:
+
+	elif move_limit >= 0 and moves_used >= move_limit:
 		limit_locked = true
 		pause_auto()
 		limit_reached.emit("moves")
+
+func load_fixed_level() -> void:
+	var amount := clampi(node_count, 1, MAX_NODES)
+
+	if not use_numbers and not use_sizes and not use_colors:
+		push_error("Level: Kein Sortierattribut aktiviert.")
+		limit_locked = true
+		return
+
+	var numbers := parse_level_field(
+		custom_numbers,
+		amount,
+		use_numbers,
+		false,
+		0
+	)
+
+	var sizes := parse_level_field(
+		custom_sizes,
+		amount,
+		use_sizes,
+		true,
+		1
+	)
+
+	var colors := parse_level_field(
+		custom_colors,
+		amount,
+		use_colors,
+		true,
+		1
+	)
+
+	if numbers.is_empty() or sizes.is_empty() or colors.is_empty():
+		push_error("Level %d: Ungueltige Startkonfiguration." % level_number)
+		limit_locked = true
+		return
+
+	build_items(numbers, sizes, colors)
+
+
+func parse_level_field(
+	text: String,
+	amount: int,
+	enabled: bool,
+	is_rank: bool,
+	default_value: int
+) -> Array[int]:
+
+	var result: Array[int] = []
+
+	if not enabled:
+		result.resize(amount)
+		result.fill(default_value)
+		return result
+
+	for part in text.split(",", true):
+		var cleaned := part.strip_edges()
+
+		if not cleaned.is_valid_int():
+			return []
+
+		var value := cleaned.to_int()
+
+		if is_rank and (value < 1 or value > MAX_RANK):
+			return []
+
+		result.append(value)
+
+	if result.size() != amount:
+		return []
+
+	return result

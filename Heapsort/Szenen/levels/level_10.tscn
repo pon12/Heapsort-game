@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://df8l4qc4jd4qy"]
+
+[ext_resource type="PackedScene" uid="uid://dotqstm7li6l" path="res://Objekte/refactor/heapsort.tscn" id="1_3lubu"]
+
+[node name="Main" unique_id=748724598 instance=ExtResource("1_3lubu")]
+
+[node name="HeapSort" parent="." index="0" unique_id=2133388298]
+use_sizes = true
+node_count = 10
+custom_numbers = "5,1,9,3,7,2,10,4,8,6"
+custom_sizes = "1,15,8,1,8,15,1,8,15,1"
+level_mode = true
+level_number = 10
+level_name = "Size Matters"
+max_moves = 25
+max_errors = 3

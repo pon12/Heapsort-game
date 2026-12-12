@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dcntiukopu4nc"]
+
+[ext_resource type="PackedScene" uid="uid://dotqstm7li6l" path="res://Objekte/refactor/heapsort.tscn" id="1_spdn3"]
+
+[node name="Main" unique_id=748724598 instance=ExtResource("1_spdn3")]
+
+[node name="HeapSort" parent="." index="0" unique_id=2133388298]
+use_colors = true
+node_count = 10
+custom_numbers = "0,1,0,1,1,0,1,0,1,0"
+custom_colors = "1,12,1,12,1,12,1,12,12,1"
+level_mode = true
+level_number = 6
+level_name = "Oops All Binary"
+max_moves = 24
+max_errors = 4
