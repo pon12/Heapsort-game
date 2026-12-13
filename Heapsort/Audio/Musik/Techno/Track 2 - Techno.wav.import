@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dbqgb8prkje78"
+path="res://.godot/imported/Track 2 - Techno.wav-a36b5a25af8243c86819f03794295e7d.sample"
+
+[deps]
+
+source_file="res://Audio/Musik/Techno/Track 2 - Techno.wav"
+dest_files=["res://.godot/imported/Track 2 - Techno.wav-a36b5a25af8243c86819f03794295e7d.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
