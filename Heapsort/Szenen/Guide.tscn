@@ -15,7 +15,7 @@ offset_bottom = 40.0
 [node name="Rahmen" type="PanelContainer" parent="." unique_id=948557084]
 layout_mode = 0
 offset_right = 40.0
-offset_bottom = 40.0
+offset_bottom = 54.0
 
 [node name="Inhalt" type="MarginContainer" parent="Rahmen" unique_id=889687303]
 layout_mode = 2
@@ -39,6 +39,7 @@ layout_mode = 2
 [node name="ZurueckButton" type="Button" parent="Rahmen/Inhalt/VBox/Leiste" unique_id=336549328]
 unique_name_in_owner = true
 layout_mode = 2
+text = "Zurück"
 
 [node name="SeitenLabel" type="Label" parent="Rahmen/Inhalt/VBox/Leiste" unique_id=1967048772]
 unique_name_in_owner = true
@@ -52,3 +53,4 @@ layout_mode = 2
 [node name="UeberspringenButton" type="Button" parent="Rahmen/Inhalt/VBox/Leiste" unique_id=760294528]
 unique_name_in_owner = true
 layout_mode = 2
+text = "Überspringen"
