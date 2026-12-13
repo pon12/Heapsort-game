@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://bmm8n3qmuekj7"]
 
+[ext_resource type="Script" uid="uid://dx4tqtruamch" path="res://Scripte/guide.gd" id="1_nrffq"]
+
 [node name="Guide" type="Control" unique_id=2070286209]
 layout_mode = 3
 anchors_preset = 0
+script = ExtResource("1_nrffq")
 
 [node name="Hintergrund" type="TextureRect" parent="." unique_id=410490764]
 layout_mode = 0
