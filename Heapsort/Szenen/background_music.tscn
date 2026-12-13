@@ -13,6 +13,10 @@
 [ext_resource type="AudioStream" uid="uid://f0pkew8ji0rp" path="res://Audio/Musik/Hip-hop/Track 2 - hip-hop.wav" id="11_qlqeo"]
 [ext_resource type="AudioStream" uid="uid://dnqq7eoi0vbj0" path="res://Audio/Musik/Hip-hop/Track 3 - hip-hop.wav" id="12_f5ikm"]
 [ext_resource type="AudioStream" uid="uid://b1qy5cmac7qgw" path="res://Audio/Musik/Hip-hop/Track 4 - hip-hop.wav" id="13_7n74d"]
+[ext_resource type="AudioStream" uid="uid://vsyo34feqkky" path="res://Audio/Musik/Techno/Track 1 - Techno.wav" id="14_ro18w"]
+[ext_resource type="AudioStream" uid="uid://dbqgb8prkje78" path="res://Audio/Musik/Techno/Track 2 - Techno.wav" id="15_ar1fc"]
+[ext_resource type="AudioStream" uid="uid://e6lt7umh3wdj" path="res://Audio/Musik/Techno/Track 3 - Techno.wav" id="16_wskpp"]
+[ext_resource type="AudioStream" uid="uid://hpiovar3uqs1" path="res://Audio/Musik/Techno/Track 4 - Techno.wav" id="17_crhw8"]
 
 [node name="BackgroundMusic" type="AudioStreamPlayer" unique_id=316331339]
 stream = ExtResource("1_rrncv")
@@ -20,4 +24,4 @@ volume_db = -10.947
 autoplay = true
 bus = &"Music"
 script = ExtResource("2_d7vc2")
-songs = Array[AudioStream]([ExtResource("1_rrncv"), ExtResource("3_qvv8t"), ExtResource("4_phjlv"), ExtResource("5_ick76"), ExtResource("6_bulnh"), ExtResource("7_qlqeo"), ExtResource("8_f5ikm"), ExtResource("9_7n74d"), ExtResource("10_bulnh"), ExtResource("11_qlqeo"), ExtResource("12_f5ikm"), ExtResource("13_7n74d")])
+songs = Array[AudioStream]([ExtResource("1_rrncv"), ExtResource("3_qvv8t"), ExtResource("4_phjlv"), ExtResource("5_ick76"), ExtResource("6_bulnh"), ExtResource("7_qlqeo"), ExtResource("8_f5ikm"), ExtResource("9_7n74d"), ExtResource("10_bulnh"), ExtResource("11_qlqeo"), ExtResource("12_f5ikm"), ExtResource("13_7n74d"), ExtResource("14_ro18w"), ExtResource("15_ar1fc"), ExtResource("16_wskpp"), ExtResource("17_crhw8")])
