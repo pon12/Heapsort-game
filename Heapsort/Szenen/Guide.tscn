@@ -4,33 +4,67 @@
 
 [node name="Guide" type="Control" unique_id=2070286209]
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1152.0
+offset_bottom = -648.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_nrffq")
 
 [node name="Hintergrund" type="TextureRect" parent="." unique_id=410490764]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 6
 
 [node name="Rahmen" type="PanelContainer" parent="." unique_id=948557084]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 54.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Inhalt" type="MarginContainer" parent="Rahmen" unique_id=889687303]
 layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
 
 [node name="VBox" type="VBoxContainer" parent="Rahmen/Inhalt" unique_id=489815]
 layout_mode = 2
 
 [node name="Titel" type="Label" parent="Rahmen/Inhalt/VBox" unique_id=1856196258]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="VBoxBild" type="VBoxContainer" parent="Rahmen/Inhalt/VBox" unique_id=1903639466]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+
+[node name="Bild" type="TextureRect" parent="Rahmen/Inhalt/VBox/VBoxBild" unique_id=1606606152]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Text" type="RichTextLabel" parent="Rahmen/Inhalt/VBox" unique_id=400156801]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_vertical = 2
+size_flags_vertical = 3
 bbcode_enabled = true
 
 [node name="Leiste" type="HBoxContainer" parent="Rahmen/Inhalt/VBox" unique_id=417570916]

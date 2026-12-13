@@ -1,18 +1,23 @@
 extends Control
-
+@onready var bild_box: Control = %VBoxBild
 signal guide_beendet
+
+const BILD_ORDNER: String = "res://Assets/Guide/"
 
 const SEITEN: Array[Dictionary] = [
 	{
 		"titel": "WILLKOMMEN IM HEAPSORT-WEIHNACHTSZIMMER!",
+		"bild": "",
 		"text": "Hier lernst du den Heapsort-Algorithmus auf eine spielerische Art und Weise kennen."
 	},
 	{
 		"titel": "DAS WEIHNACHTSZIMMER",
+		"bild": "seite_2_zimmer.jpg",
 		"text": "Der Weihnachtsbaum auf der linken Seite zeigt dir die Zahlen als Kugeln an, welche zu sortieren sind. Am Kamin hängen die Socken, die das Array abbilden. Sie dienen nur der Anschauung und sind kein Bedienelement. Gewerkelt wird einzig und allein am Baum."
 	},
 	{
 		"titel": "WAS IST HEAPSORT",
+		"bild": "",
 		"text": """Heapsort ist ein Sortieralgorithmus, der eine spezielle Baumstruktur verwendet: den sogenannten Heap.
 
 In unserem Spiel sind die Zahlen Kugeln in einem Binärbaum. Ziel ist es, sie mithilfe des Heap-Prinzips in aufsteigender Reihenfolge zu sortieren.
@@ -23,6 +28,7 @@ Heapsort besteht aus zwei Phasen:
 	},
 	{
 		"titel": "WAS IST EIN MAX-HEAP?",
+		"bild": "seite_4_heap_bedingung.png",
 		"text": """Ein Max-Heap ist ein Binärbaum, in dem jeder Elternknoten mindestens so groß ist wie seine Kinder.
 
 • Elternknoten ≥ linkes Kind
@@ -33,6 +39,7 @@ Heapsort besteht aus zwei Phasen:
 	},
 	{
 		"titel": "BAUM UND ARRAY",
+		"bild": "seite_5_baum_array.png",
 		"text": """Der Baum und die Socken am Kamin zeigen dieselben Zahlen. Die Socken sind das Array, der Baum ist nur eine andere Sicht darauf.
 
 Der Baum wird Ebene für Ebene von links nach rechts in das Array gelesen: erst die Wurzel, dann die zweite Ebene, dann die dritte und so weiter.
@@ -48,6 +55,7 @@ Für den Knoten an Position [b]i[/b] gilt:
 	},
 	{
 		"titel": "MAX-HEAP AUFBAUEN",
+		"bild": "seite_6_heap_aufbauen.png",
 		"text": """Bevor sortiert wird, muss aus den Zahlen ein gültiger Max-Heap entstehen. Dazu prüfst du den Baum von unten nach oben, beginnend beim letzten Elternknoten.
 
 [b]So funktioniert es (Sift-Down):[/b] Ein Knoten sinkt im Baum nach unten, bis er passt.
@@ -61,6 +69,7 @@ Für den Knoten an Position [b]i[/b] gilt:
 	},
 	{
 		"titel": "SORTIEREN",
+		"bild": "seite_7_sortieren.png",
 		"text": """Die größte Zahl steht an der Wurzel. Sie wandert jetzt an ihren endgültigen Platz.
 
 [b]Entnehmen:[/b]
@@ -74,6 +83,7 @@ Für den Knoten an Position [b]i[/b] gilt:
 	},
 	{
 		"titel": "DIE SPIELMODI",
+		"bild": "seite_8_modi.png",
 		"text": """[b]Freier Modus[/b]
 • Hier gibst du die Zahlen selbst ein, bis zu 15 Stück.
 • Du sortierst sie mit Heapsort, so oft du willst, ohne feste Vorgaben und ohne Zuglimit.
@@ -94,6 +104,7 @@ Für den Knoten an Position [b]i[/b] gilt:
 	},
 	{
 		"titel": "DIE EINSTELLUNGEN",
+		"bild": "seite_9_einstellungen.png",
 		"text": """• [b]Bildschirm Modus:[/b] Wähle, ob das Spiel im Fenster oder im Vollbild läuft.
 • [b]Hintergrundmusik:[/b] Wähle den Song, der im Hintergrund läuft.
 • [b]Musik-Lautstärke:[/b] Stelle ein, wie laut die Musik ist. Nutze den Regler oder gib einen Wert ein.
@@ -103,6 +114,7 @@ Für den Knoten an Position [b]i[/b] gilt:
 	},
 	{
 		"titel": "BEREIT?",
+		"bild": "",
 		"text": "Dann viel Spaß beim Sortieren!"
 	},
 ]
@@ -110,6 +122,7 @@ Für den Knoten an Position [b]i[/b] gilt:
 var seite: int = 0
 
 @onready var titel: Label = %Titel
+@onready var bild: TextureRect = %Bild
 @onready var text: RichTextLabel = %Text
 @onready var seiten_label: Label = %SeitenLabel
 @onready var zurueck_button: Button = %ZurueckButton
@@ -118,6 +131,7 @@ var seite: int = 0
 
 
 func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	zurueck_button.pressed.connect(zurueck)
 	weiter_button.pressed.connect(weiter)
 	ueberspringen_button.pressed.connect(beenden)
@@ -129,10 +143,24 @@ func zeige_seite() -> void:
 	var ist_letzte: bool = seite == SEITEN.size() - 1
 	titel.text = daten["titel"]
 	text.text = daten["text"]
+	zeige_bild(daten["bild"])
 	seiten_label.text = "%d / %d" % [seite + 1, SEITEN.size()]
 	zurueck_button.disabled = seite == 0
 	weiter_button.text = "Los geht's" if ist_letzte else "Weiter"
 	ueberspringen_button.visible = not ist_letzte
+
+
+func zeige_bild(dateiname: String) -> void:
+	var pfad: String = BILD_ORDNER + dateiname
+	if dateiname == "":
+		bild_box.visible = false
+		return
+	if not ResourceLoader.exists(pfad):
+		push_warning("Guide-Bild nicht gefunden: " + pfad)
+		bild_box.visible = false
+		return
+	bild.texture = load(pfad)
+	bild_box.visible = true
 
 
 func weiter() -> void:
