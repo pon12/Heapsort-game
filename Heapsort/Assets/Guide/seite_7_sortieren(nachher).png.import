@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dpt8xlueoswjv"
-path="res://.godot/imported/seite_2_zimmer.jpg-5d47350edcacaff2be900fa9e4913af4.ctex"
+uid="uid://ns8mtbx1ic46"
+path="res://.godot/imported/seite_7_sortieren(nachher).png-17ae4428fdd9672282e27ebd13664c0c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Guide/seite_2_zimmer.jpg"
-dest_files=["res://.godot/imported/seite_2_zimmer.jpg-5d47350edcacaff2be900fa9e4913af4.ctex"]
+source_file="res://Assets/Guide/seite_7_sortieren(nachher).png"
+dest_files=["res://.godot/imported/seite_7_sortieren(nachher).png-17ae4428fdd9672282e27ebd13664c0c.ctex"]
 
 [params]
 

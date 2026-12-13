@@ -12,7 +12,7 @@ const SEITEN: Array[Dictionary] = [
 	},
 	{
 		"titel": "DAS WEIHNACHTSZIMMER",
-		"bild": "seite_2_zimmer.jpg",
+		"bild": "seite_2_zimmer.png",
 		"text": "Der Weihnachtsbaum auf der linken Seite zeigt dir die Zahlen als Kugeln an, welche zu sortieren sind. Am Kamin hängen die Socken, die das Array abbilden. Sie dienen nur der Anschauung und sind kein Bedienelement. Gewerkelt wird einzig und allein am Baum."
 	},
 	{
