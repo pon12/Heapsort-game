@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cpd3ynb3vp8hq" path="res://Szenen/LevelAuswahl.gd" id="1_jhes1"]
 [ext_resource type="Texture2D" uid="uid://cwwqf4hdn71h6" path="res://Assets/hintergrund_LevelAuswahl.png" id="2_xd06x"]
-[ext_resource type="Texture2D" uid="uid://chiyxmtdrocql" path="res://Assets/UI/Pfeil_zurück.png" id="3_4q7gv"]
+[ext_resource type="Texture2D" uid="uid://chiyxmtdrocql" path="res://Assets/UI/base/Pfeil_zurück.png" id="3_4q7gv"]
 [ext_resource type="Texture2D" uid="uid://btxqym0yj7g8f" path="res://Assets/sack zu.png" id="3_g1p8o"]
 [ext_resource type="Texture2D" uid="uid://bvu1nnpveuyrj" path="res://Assets/sack_offen_hover.png" id="3_hgunq"]
 [ext_resource type="Texture2D" uid="uid://bdcmkxhc48jsa" path="res://Assets/level gesperrt.png" id="4_4q7gv"]

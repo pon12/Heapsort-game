@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://chiyxmtdrocql"
-path="res://.godot/imported/Pfeil_zurück.png-7972f22d431174d0839197088dd46afb.ctex"
+uid="uid://bbrua7wgk0n10"
+path="res://.godot/imported/algo play hover.png-083609d9d425ba9bd47c5373c0c386cf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/UI/Pfeil_zurück.png"
-dest_files=["res://.godot/imported/Pfeil_zurück.png-7972f22d431174d0839197088dd46afb.ctex"]
+source_file="res://Assets/UI/hover/algo play hover.png"
+dest_files=["res://.godot/imported/algo play hover.png-083609d9d425ba9bd47c5373c0c386cf.ctex"]
 
 [params]
 
