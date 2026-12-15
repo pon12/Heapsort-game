@@ -209,6 +209,7 @@ visible = false
 
 [node name="LimitPopup" type="Control" parent="." unique_id=1369390044]
 process_mode = 3
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -281,6 +282,7 @@ layout_mode = 2
 text = "Zum Hauptmenü"
 
 [node name="WinPopup" type="Control" parent="." unique_id=1016811204]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

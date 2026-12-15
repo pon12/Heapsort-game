@@ -6,8 +6,8 @@ extends Control
 @onready var moves_label: Label = $VBoxContainer/MovesLabel
 @onready var errors_label: Label = $VBoxContainer/ErrorsLabel
 @onready var level_label: Label = $VBoxContainer/LevelLabel
-@onready var restart_button: Button = $VBoxContainer/RestartButton
-@onready var pause_hint_label: Label = $VBoxContainer/PauseHintLabel
+@onready var restart_button: Button = $RestartButton
+@onready var pause_hint_label: Label = $PauseHintLabel
 
 func _ready() -> void:
 	if heapsort == null:
