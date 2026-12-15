@@ -1,5 +1,14 @@
 extends Control
-@onready var bild_box: Control = %VBoxBild
+@onready var bilder_box: Control = %BilderBox
+@onready var bild_vor: TextureRect = %BildVor
+@onready var pfeil: Control = %Pfeil
+@onready var bild_nach: TextureRect = %BildNach
+@onready var titel: Label = %Titel
+@onready var text: RichTextLabel = %Text
+@onready var seiten_label: Label = %SeitenLabel
+@onready var zurueck_button: Button = %ZurueckButton
+@onready var weiter_button: Button = %WeiterButton
+@onready var ueberspringen_button: Button = %UeberspringenButton
 signal guide_beendet
 
 const BILD_ORDNER: String = "res://Assets/Guide/"
@@ -99,8 +108,7 @@ Für den Knoten an Position [b]i[/b] gilt:
 • Jedes Level hat feste Vorgaben. Je nach Level baust du nur den Heap auf oder sortierst den ganzen Baum.
 • Die Kugeln unterscheiden sich in Zahl, Farbe und später auch in der Größe. Welche Farbe mehr zählt, steht direkt am Baum. Die Farbe geht immer vor der Zahl.
 • Jede Farbe hat ein Symbol (wie bei Spielkarten), damit du die Kugeln auch ohne Farbsehen unterscheiden kannst.
-• Das Tauschen zweier Kugeln ist ein Zug. Der letzte Tausch jeder Phase zählt nicht mit. In schweren Leveln sind die Züge begrenzt. Sind sie aufgebraucht, musst du das Level wiederholen.
-• Geschafft? Dann gibt es eine kleine Überraschung."""
+• Das Tauschen zweier Kugeln ist ein Zug. Der letzte Tausch jeder Phase zählt nicht mit. In schweren Leveln sind die Züge begrenzt. Sind sie aufgebraucht, musst du das Level wiederholen."""
 	},
 	{
 		"titel": "DIE EINSTELLUNGEN",
@@ -121,15 +129,6 @@ Für den Knoten an Position [b]i[/b] gilt:
 
 var seite: int = 0
 
-@onready var titel: Label = %Titel
-@onready var bild: TextureRect = %Bild
-@onready var text: RichTextLabel = %Text
-@onready var seiten_label: Label = %SeitenLabel
-@onready var zurueck_button: Button = %ZurueckButton
-@onready var weiter_button: Button = %WeiterButton
-@onready var ueberspringen_button: Button = %UeberspringenButton
-
-
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	zurueck_button.pressed.connect(zurueck)
@@ -143,24 +142,32 @@ func zeige_seite() -> void:
 	var ist_letzte: bool = seite == SEITEN.size() - 1
 	titel.text = daten["titel"]
 	text.text = daten["text"]
-	zeige_bild(daten["bild"])
+	zeige_bilder(daten["bild"], daten.get("bild_nachher", ""))
 	seiten_label.text = "%d / %d" % [seite + 1, SEITEN.size()]
 	zurueck_button.disabled = seite == 0
 	weiter_button.text = "Los geht's" if ist_letzte else "Weiter"
 	ueberspringen_button.visible = not ist_letzte
 
 
-func zeige_bild(dateiname: String) -> void:
-	var pfad: String = BILD_ORDNER + dateiname
+func zeige_bilder(vorher: String, nachher: String) -> void:
+	var vor: Texture2D = lade_bild(vorher)
+	var nach: Texture2D = lade_bild(nachher)
+	bild_vor.texture = vor
+	bild_nach.texture = nach
+	bild_vor.visible = vor != null
+	bild_nach.visible = nach != null
+	pfeil.visible = vor != null and nach != null
+	bilder_box.visible = vor != null
+
+
+func lade_bild(dateiname: String) -> Texture2D:
 	if dateiname == "":
-		bild_box.visible = false
-		return
+		return null
+	var pfad: String = BILD_ORDNER + dateiname
 	if not ResourceLoader.exists(pfad):
 		push_warning("Guide-Bild nicht gefunden: " + pfad)
-		bild_box.visible = false
-		return
-	bild.texture = load(pfad)
-	bild_box.visible = true
+		return null
+	return load(pfad) as Texture2D
 
 
 func weiter() -> void:

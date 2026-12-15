@@ -48,18 +48,32 @@ layout_mode = 2
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="VBoxBild" type="VBoxContainer" parent="Rahmen/Inhalt/VBox" unique_id=1903639466]
+[node name="BilderBox" type="HBoxContainer" parent="Rahmen/Inhalt/VBox" unique_id=459950320]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 2.0
 
-[node name="Bild" type="TextureRect" parent="Rahmen/Inhalt/VBox/VBoxBild" unique_id=1606606152]
+[node name="BildVor" type="TextureRect" parent="Rahmen/Inhalt/VBox/BilderBox" unique_id=1606606152]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
 size_flags_vertical = 3
 expand_mode = 1
 stretch_mode = 5
+
+[node name="Pfeil" type="Label" parent="Rahmen/Inhalt/VBox/BilderBox" unique_id=567778669]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 80
+text = "→"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BildNach" type="TextureRect" parent="Rahmen/Inhalt/VBox/BilderBox" unique_id=2098815114]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="Text" type="RichTextLabel" parent="Rahmen/Inhalt/VBox" unique_id=400156801]
 unique_name_in_owner = true
