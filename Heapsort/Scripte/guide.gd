@@ -22,73 +22,165 @@ const SEITEN: Array[Dictionary] = [
 	{
 		"titel": "DAS WEIHNACHTSZIMMER",
 		"bild": "seite_2_zimmer.png",
-		"text": "Der Weihnachtsbaum auf der linken Seite zeigt dir die Zahlen als Kugeln an, welche zu sortieren sind. Am Kamin hängen die Socken, die das Array abbilden. Sie dienen nur der Anschauung und sind kein Bedienelement. Gewerkelt wird einzig und allein am Baum."
+		"text": "Der Weihnachtsbaum auf der linken Seite zeigt dir die Zahlen als Kugeln an, welche zu sortieren sind. Oben an der Wand hängen die Socken, die das Array abbilden. Sie dienen nur der Anschauung und sind kein Bedienelement. Gewerkelt wird einzig und allein am Baum."
 	},
 	{
-		"titel": "WAS IST HEAPSORT",
-		"bild": "",
-		"text": """Heapsort ist ein Sortieralgorithmus, der eine spezielle Baumstruktur verwendet: den sogenannten Heap.
+		"titel": "WAS IST HEAPSORT?",
+		"bild": "idee_vorher.png",
+		"bild_nachher": "idee_nachher.png",
+		"text": """Heapsort sortiert Zahlen von klein nach groß.
 
-In unserem Spiel sind die Zahlen Kugeln in einem Binärbaum. Ziel ist es, sie mithilfe des Heap-Prinzips in aufsteigender Reihenfolge zu sortieren.
+Der Trick: Du holst immer die [b]größte[/b] Zahl und legst sie hinten ab. Dann die nächstgrößte, und so weiter.
 
-Heapsort besteht aus zwei Phasen:
-1. [b]Max-Heap aufbauen:[/b] Die größte Zahl wird an die Spitze des Baumes gebracht.
-2. [b]Sortieren:[/b] Die größte Zahl wird schrittweise aus dem Heap entfernt und im sortierten Bereich abgelegt."""
+Unser Beispiel:
+4, 7, 2, 3, 9, 8, 13, 5, 6, 14, 12, 11, 15, 10, 1"""
 	},
 	{
-		"titel": "WAS IST EIN MAX-HEAP?",
-		"bild": "seite_4_heap_bedingung.png",
-		"text": """Ein Max-Heap ist ein Binärbaum, in dem jeder Elternknoten mindestens so groß ist wie seine Kinder.
+		"titel": "DER BAUM",
+		"bild": "baum_begriffe.png",
+		"text": """Die Zahlen sitzen als Kugeln in einem Baum.
 
-• Elternknoten ≥ linkes Kind
-• Elternknoten ≥ rechtes Kind
-• Die größte Zahl steht immer an der Wurzel (ganz oben)
+• [b]Wurzel:[/b] die Kugel ganz oben
+• [b]Kinder:[/b] die zwei Kugeln direkt darunter
+• [b]Elternkugel:[/b] die Kugel direkt darüber
 
-[b]Merke:[/b] Der Baum muss nicht vollständig sortiert sein. Es zählt nur, dass die Bedingung an jedem Knoten erfüllt ist."""
+Jede Kugel hat höchstens zwei Kinder."""
 	},
 	{
 		"titel": "BAUM UND ARRAY",
-		"bild": "seite_5_baum_array.png",
-		"text": """Der Baum und die Socken am Kamin zeigen dieselben Zahlen. Die Socken sind das Array, der Baum ist nur eine andere Sicht darauf.
+		"bild": "baum_array.png",
+		"text": """Die Socken zeigen dieselben Zahlen in einer Reihe.
 
-Der Baum wird Ebene für Ebene von links nach rechts in das Array gelesen: erst die Wurzel, dann die zweite Ebene, dann die dritte und so weiter.
+Der Baum wird Ebene für Ebene von links nach rechts in die Socken gelesen. Gezählt wird ab 1.
 
-Für den Knoten an Position [b]i[/b] gilt:
+[b]Merke:[/b] Tauschst du Kugeln im Baum, tauschen auch die Socken."""
+	},
+	{
+		"titel": "KINDER FINDEN",
+		"bild": "kinder.png",
+		"text": """Für die Position [b]i[/b] gilt:
 • linkes Kind: [b]2i[/b]
 • rechtes Kind: [b]2i + 1[/b]
-• Elternknoten: [b]i ÷ 2[/b] (abgerundet)
+• Elternkugel: [b]i ÷ 2[/b] (abgerundet)
 
-[b]Beispiel:[/b] Der Knoten auf Socke 3 hat die Kinder auf Socke 6 und 7. Sein Elternknoten ist Socke 1.
-
-[b]Merke:[/b] Wenn du einen Knoten im Baum tauschst, tauschen auch die Socken ihre Plätze."""
+[b]Beispiel:[/b] Die 2 liegt auf Position 3. Ihre Kinder liegen auf Position 6 (die 8) und Position 7 (die 13)."""
 	},
 	{
-		"titel": "MAX-HEAP AUFBAUEN",
-		"bild": "seite_6_heap_aufbauen.png",
-		"text": """Bevor sortiert wird, muss aus den Zahlen ein gültiger Max-Heap entstehen. Dazu prüfst du den Baum von unten nach oben, beginnend beim letzten Elternknoten.
+		"titel": "WAS IST EIN MAX-HEAP?",
+		"bild": "maxheap_nein.png",
+		"bild_nachher": "maxheap_ja.png",
+		"text": """Ein Max-Heap hat nur eine Regel:
 
-[b]So funktioniert es (Sift-Down):[/b] Ein Knoten sinkt im Baum nach unten, bis er passt.
-1. Wähle einen Elternknoten
-2. Vergleiche ihn mit seinen Kindern
-3. Ist ein Kind größer, tausche mit dem größeren Kind
-4. Wiederhole das an der neuen Position, bis die Bedingung erfüllt ist
-5. Gehe zum nächsten Elternknoten in Richtung Wurzel
+[b]Jede Kugel ist mindestens so groß wie ihre Kinder.[/b]
 
-[b]Ziel:[/b] Jeder Elternknoten ist größer oder gleich seinen Kindern, die größte Zahl steht an der Wurzel."""
+Darum sitzt die größte Zahl immer ganz oben.
+
+Links: Die 4 ist kleiner als ihr Kind 7. Kein Max-Heap.
+Rechts: Die 13 ist größer als ihre Kinder 10 und 1. Dieses Stück ist ein Max-Heap."""
 	},
 	{
-		"titel": "SORTIEREN",
-		"bild": "seite_7_sortieren.png",
-		"text": """Die größte Zahl steht an der Wurzel. Sie wandert jetzt an ihren endgültigen Platz.
+		"titel": "DIE KUGEL SINKT",
+		"bild": "",
+		"text": """Ist eine Kugel zu klein, sinkt sie nach unten (Sift-Down):
 
-[b]Entnehmen:[/b]
-1. Tausche die Wurzel mit dem letzten Element des unsortierten Bereichs.
-2. Dieses Element gehört nun zum sortierten Bereich und wird nicht mehr beachtet.
-3. Der aktive Heap wird um ein Element kleiner.
+1. Vergleiche sie mit ihren zwei Kindern.
+2. Ist ein Kind größer, tausche mit dem [b]größeren[/b] Kind.
+3. Wiederhole das, bis sie passt oder unten ankommt."""
+	},
+	{
+		"titel": "SINKEN: EIN BEISPIEL",
+		"bild": "sinken_vorher.png",
+		"bild_nachher": "sinken_nachher.png",
+		"text": """Die 8 hat die Kinder 11 und 15.
 
-[b]Reparieren:[/b] Durch den Tausch kann die Heap-Bedingung an der Wurzel verletzt sein. Mache an der Wurzel Sift-Down, bis die Bedingung wieder erfüllt ist.
+• Die 15 ist größer, also tauschen 8 und 15.
+• Die 8 sitzt jetzt ganz unten. Fertig.
 
-[b]Wiederhole[/b] Entnehmen und Reparieren, bis nur noch ein Element im Heap übrig ist."""
+[b]Warum das größere Kind?[/b] Sonst wäre das andere Kind größer als seine neue Elternkugel."""
+	},
+	{
+		"titel": "SCHRITT 1: HEAP AUFBAUEN",
+		"bild": "aufbauen_vorher.png",
+		"bild_nachher": "aufbauen_nachher.png",
+		"text": """Zuerst machst du aus den Zahlen einen Max-Heap:
+
+1. Starte bei der letzten Elternkugel: Position 7.
+2. Lass sie absinken.
+3. Gehe eine Position zurück (6, 5, 4 ...) und wiederhole.
+4. Die Wurzel ist als Letzte dran.
+
+Die Kugeln ab Position 8 haben keine Kinder und müssen nichts tun."""
+	},
+	{
+		"titel": "HEAP AUFBAUEN: LOS GEHT'S",
+		"bild": "aufbauen_tausche.png",
+		"bild_nachher": "aufbauen_zwischen.png",
+		"text": """Bei uns passiert zuerst Folgendes:
+
+• Position 7: Die 13 passt schon. Kein Tausch.
+• Position 6: Die 8 tauscht mit der 15.
+• Position 5: Die 9 tauscht mit der 14.
+• Position 4: Die 3 tauscht mit der 6.
+
+Dann sind Position 3, 2 und 1 dran."""
+	},
+	{
+		"titel": "HEAP AUFBAUEN: DIE WURZEL",
+		"bild": "aufbauen_wurzel.png",
+		"bild_nachher": "aufbauen_nachher.png",
+		"text": """Zuletzt sinkt die 4 an der Wurzel ganz nach unten:
+
+• Die 4 tauscht mit der 15.
+• Die 4 tauscht mit der 13.
+• Die 4 tauscht mit der 10.
+
+Der Max-Heap steht! Die Socken zeigen jetzt:
+15, 14, 13, 6, 12, 11, 10, 5, 3, 9, 7, 2, 8, 4, 1"""
+	},
+	{
+		"titel": "SCHRITT 2: TAUSCHEN",
+		"bild": "tauschen_vorher.png",
+		"bild_nachher": "tauschen_nachher.png",
+		"text": """Jetzt legst du die größte Zahl ab:
+
+1. Tausche die Wurzel mit der letzten Kugel des Heaps.
+2. Die große Zahl ist damit [b]sortiert[/b]. Sie bleibt dort für immer.
+3. Der Heap ist jetzt eine Kugel kleiner.
+
+Bei uns: Die 15 tauscht mit der 1."""
+	},
+	{
+		"titel": "SCHRITT 2: REPARIEREN",
+		"bild": "reparieren_vorher.png",
+		"bild_nachher": "reparieren_nachher.png",
+		"text": """Oben sitzt jetzt eine zu kleine Kugel. Der Heap stimmt nicht mehr.
+
+Lass die 1 absinken:
+• Tausch mit der 14
+• Tausch mit der 12
+• Tausch mit der 9
+
+Jetzt sitzt die 14 an der Spitze und der Heap stimmt wieder."""
+	},
+	{
+		"titel": "SCHRITT 2: WIEDERHOLEN",
+		"bild": "reparieren_nachher.png",
+		"bild_nachher": "wiederholen_nachher.png",
+		"text": """Wiederhole Tauschen und Reparieren, jedes Mal mit einer Kugel weniger im Heap:
+
+• Runde 2: Die 14 geht auf Position 14.
+• Runde 3: Die 13 geht auf Position 13.
+• ... und so weiter.
+
+Am Ende steht alles von klein nach groß in den Socken."""
+	},
+	{
+		"titel": "ZUSAMMENFASSUNG",
+		"bild": "",
+		"text": """[b]1.[/b] Baue einen Max-Heap.
+[b]2.[/b] Tausche die Wurzel mit der letzten Kugel des Heaps.
+[b]3.[/b] Lass die neue Wurzel absinken.
+[b]4.[/b] Wiederhole 2 und 3, bis alles sortiert ist."""
 	},
 	{
 		"titel": "DIE SPIELMODI",

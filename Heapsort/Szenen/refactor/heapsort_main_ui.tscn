@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://m3ame2vsmbsd" path="res://Scripte/refactor/heapsort_main_ui.gd" id="1_iyoqn"]
 
 [node name="HeapsortMainUI" type="Control" unique_id=1254715391]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

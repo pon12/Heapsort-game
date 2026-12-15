@@ -58,12 +58,12 @@ size_flags_stretch_ratio = 2.0
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 3
 expand_mode = 1
 stretch_mode = 5
 
 [node name="Pfeil" type="Label" parent="Rahmen/Inhalt/VBox/BilderBox" unique_id=567778669]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 80
 text = "→"
@@ -74,6 +74,8 @@ vertical_alignment = 1
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Text" type="RichTextLabel" parent="Rahmen/Inhalt/VBox" unique_id=400156801]
 unique_name_in_owner = true

@@ -81,6 +81,7 @@ edge_frames = SubResource("SpriteFrames_nuh55")
 edge_thickness = 100.0
 
 [node name="ArrayView" type="Node2D" parent="." unique_id=813461971]
+visible = false
 position = Vector2(1, -283)
 script = ExtResource("4_hxg46")
 font_size = 26
