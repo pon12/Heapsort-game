@@ -75,10 +75,10 @@ text = "Level neustarten"
 
 [node name="PauseHintLabel" type="Label" parent="." unique_id=581776218]
 layout_mode = 0
-offset_left = 877.0
-offset_top = 4.0
-offset_right = 1124.0
-offset_bottom = 79.0
+offset_left = 829.0
+offset_top = 180.0
+offset_right = 1076.0
+offset_bottom = 255.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "Drücke ESC um
 in das Pause-Menü zu gelangen"

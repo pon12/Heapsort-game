@@ -17,7 +17,7 @@ func _ready() -> void:
 		push_error("HeapSort wurde nicht gefunden.")
 		return
 	restart_button.visible = heapsort.level_mode
-	pause_hint_label.visible = heapsort.level_mode
+	pause_hint_label.visible = true
 
 	restart_button.pressed.connect(on_restart_pressed)
 

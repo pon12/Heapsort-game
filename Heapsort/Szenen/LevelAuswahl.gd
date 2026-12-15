@@ -2,7 +2,10 @@ extends Control
 
 @export_file("*.tscn") var vorherige_szene: String
 @export_file("*.tscn") var level_szenen: Array[String] = []
+
 @export var completed_texture: Texture2D
+@export var completed_hover_texture: Texture2D
+@export var completed_pressed_texture: Texture2D
 
 
 func _ready() -> void:
@@ -48,3 +51,9 @@ func update_level_buttons() -> void:
 		if LevelProgress.is_level_completed(level):
 			if completed_texture != null:
 				level_button.texture_normal = completed_texture
+
+			if completed_hover_texture != null:
+				level_button.texture_hover = completed_hover_texture
+
+			if completed_pressed_texture != null:
+				level_button.texture_pressed = completed_pressed_texture
