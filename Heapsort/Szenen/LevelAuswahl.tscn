@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://chiyxmtdrocql" path="res://Assets/UI/Pfeil_zurück.png" id="3_4q7gv"]
 [ext_resource type="Texture2D" uid="uid://btxqym0yj7g8f" path="res://Assets/sack zu.png" id="3_g1p8o"]
 [ext_resource type="Texture2D" uid="uid://bdcmkxhc48jsa" path="res://Assets/level gesperrt.png" id="4_4q7gv"]
+[ext_resource type="Texture2D" uid="uid://npxsmpilbx44" path="res://Assets/sack offen.png" id="5_g1p8o"]
 
 [node name="LevelAuswahl" type="Control" unique_id=23638606]
 layout_mode = 3
@@ -16,6 +17,7 @@ grow_vertical = 2
 script = ExtResource("1_jhes1")
 vorherige_szene = "uid://cbkmiyvkcnnib"
 level_szenen = Array[String](["uid://cvojxysqq32gd", "uid://dotv5yeorwsvr", "uid://cj1uaa2jrahwk", "uid://c4pcujvt1ph00", "uid://bcp7i8np8tify", "uid://dcntiukopu4nc", "uid://bn0rs7s3h0bg1", "uid://bht2kgjf2tkj6", "uid://lip4bdedcbx7", "uid://df8l4qc4jd4qy", "uid://boindf18s3hsh", "uid://lpiusn0sfke6"])
+completed_texture = ExtResource("5_g1p8o")
 
 [node name="Hintergrund" type="TextureRect" parent="." unique_id=971586450]
 layout_mode = 0
