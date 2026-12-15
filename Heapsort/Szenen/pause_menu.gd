@@ -20,6 +20,14 @@ extends CanvasLayer
 @onready var random_button: Button = $LimitPopup/VBoxContainer/RandomButton
 @onready var limit_main_menu_button: Button = $LimitPopup/VBoxContainer/MainMenuButton
 
+@onready var win_popup: Control = $WinPopup
+
+@onready var win_message: Label = $WinPopup/VBoxContainer/MessageLabel
+@onready var win_counter: Label = $WinPopup/VBoxContainer/CounterLabel
+
+@onready var win_next_button: Button = $WinPopup/VBoxContainer/NextButton
+@onready var win_retry_button: Button = $WinPopup/VBoxContainer/RetryButton
+@onready var win_selection_button: Button = $WinPopup/VBoxContainer/LevelSelectionButton
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -53,8 +61,19 @@ func _ready() -> void:
 
 		limit_main_menu_button.text = "   Levelauswahl"
 
+		win_popup.hide()
+
+	heap_sort.finished.connect(_on_level_finished)
+
+	win_next_button.pressed.connect(_on_next_level_pressed)
+	win_retry_button.pressed.connect(_on_retry_pressed)
+	win_selection_button.pressed.connect(_on_main_menu_button_pressed)
+
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
+		if win_popup.visible:
+			get_viewport().set_input_as_handled()
+			return
 
 		# ESC darf das Limit-Popup nicht schliessen.
 		if limit_popup.visible or heap_sort.limit_locked:
@@ -196,3 +215,65 @@ func _on_random_pressed() -> void:
 
 	MenuManager.clear_menus()
 	get_tree().paused = false
+
+func _on_level_finished() -> void:
+	if not heap_sort.level_mode:
+		return
+
+	var level: int = heap_sort.level_number
+
+	LevelProgress.complete_level(level)
+
+	var moves_text := "∞" if heap_sort.move_limit < 0 else str(heap_sort.move_limit)
+	var errors_text := "∞" if heap_sort.error_limit < 0 else str(heap_sort.error_limit)
+
+	win_message.text = "Level %d – %s" % [
+		level,
+		heap_sort.level_name
+	]
+
+	win_counter.text = "Züge: %d / %s\nFehler: %d / %s" % [
+		heap_sort.moves_used,
+		moves_text,
+		heap_sort.errors_used,
+		errors_text
+	]
+
+	win_next_button.visible = (
+		level < LevelProgress.LEVEL_COUNT
+		and LevelProgress.is_level_unlocked(level + 1)
+	)
+
+	if level == LevelProgress.LEVEL_COUNT:
+		win_message.text += "\nAlle Level abgeschlossen!"
+
+	heap_sort.pause_auto()
+
+	get_tree().paused = true
+
+	MenuManager.clear_menus()
+	MenuManager.open_menu(win_popup)
+	
+func _on_next_level_pressed() -> void:
+	var next_level: int = heap_sort.level_number + 1
+
+	if not LevelProgress.is_level_unlocked(next_level):
+		return
+
+	var current_path: String = get_tree().current_scene.scene_file_path
+	var level_folder: String = current_path.get_base_dir()
+
+	var next_path: String = level_folder.path_join(
+		"level_%02d.tscn" % next_level
+	)
+
+	if not ResourceLoader.exists(next_path):
+		push_error("Level nicht gefunden: " + next_path)
+		return
+
+	heap_sort.pause_auto()
+
+	MenuManager.clear_menus()
+	get_tree().paused = false
+
+	get_tree().change_scene_to_file(next_path)

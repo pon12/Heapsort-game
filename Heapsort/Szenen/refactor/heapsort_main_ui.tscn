@@ -65,6 +65,12 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 20
 
+[node name="RestartButton" type="Button" parent="VBoxContainer" unique_id=1521941914]
+layout_mode = 2
+
+[node name="PauseHintLabel" type="Label" parent="VBoxContainer" unique_id=581776218]
+layout_mode = 2
+
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/Backward" to="." method="on_backward_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/Forward" to="." method="on_forward_pressed"]
 [connection signal="toggled" from="VBoxContainer/AutoAlgo" to="." method="on_auto_algo_toggled"]

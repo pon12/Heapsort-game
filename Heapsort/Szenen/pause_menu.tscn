@@ -59,6 +59,7 @@ process_mode = 3
 script = ExtResource("1_gewvb")
 
 [node name="Overlay" type="Control" parent="." unique_id=1188501106]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -278,6 +279,80 @@ text = "Neue Verteilung"
 [node name="MainMenuButton" type="Button" parent="LimitPopup/VBoxContainer" unique_id=732677373]
 layout_mode = 2
 text = "Zum Hauptmenü"
+
+[node name="WinPopup" type="Control" parent="." unique_id=1016811204]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DimBackground" type="ColorRect" parent="WinPopup" unique_id=676485640]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5882353)
+
+[node name="Background" type="TextureRect" parent="WinPopup" unique_id=2044688423]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -114.0
+offset_top = -89.0
+offset_right = -114.0
+offset_bottom = -89.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("17_57hc3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="WinPopup" unique_id=40832494]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.0
+offset_top = -56.5
+offset_right = 4.0
+offset_bottom = 56.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(-200, 200)
+pivot_offset_ratio = Vector2(-200, 200)
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="Title" type="Label" parent="WinPopup/VBoxContainer" unique_id=97852826]
+layout_mode = 2
+text = "Level abgeschlossen!"
+
+[node name="MessageLabel" type="Label" parent="WinPopup/VBoxContainer" unique_id=1214340057]
+layout_mode = 2
+text = "Glückwunsch du hast das Level geschafft!"
+
+[node name="CounterLabel" type="Label" parent="WinPopup/VBoxContainer" unique_id=1719075082]
+layout_mode = 2
+
+[node name="NextButton" type="Button" parent="WinPopup/VBoxContainer" unique_id=555078209]
+layout_mode = 2
+text = "Nächstes Level"
+
+[node name="RetryButton" type="Button" parent="WinPopup/VBoxContainer" unique_id=1214422678]
+layout_mode = 2
+text = "Level erneut spielen"
+
+[node name="LevelSelectionButton" type="Button" parent="WinPopup/VBoxContainer" unique_id=318839555]
+layout_mode = 2
+text = "Zur Levelauswahl"
 
 [connection signal="pressed" from="Overlay/GridContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
 [connection signal="pressed" from="Overlay/GridContainer/GuideButton" to="." method="_on_guide_button_pressed"]

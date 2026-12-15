@@ -6,7 +6,8 @@ extends Control
 @onready var moves_label: Label = $VBoxContainer/MovesLabel
 @onready var errors_label: Label = $VBoxContainer/ErrorsLabel
 @onready var level_label: Label = $VBoxContainer/LevelLabel
-
+@onready var restart_button: Button = $VBoxContainer/RestartButton
+@onready var pause_hint_label: Label = $VBoxContainer/PauseHintLabel
 
 func _ready() -> void:
 	if heapsort == null:
@@ -15,6 +16,10 @@ func _ready() -> void:
 	if heapsort == null:
 		push_error("HeapSort wurde nicht gefunden.")
 		return
+	restart_button.visible = heapsort.level_mode
+	pause_hint_label.visible = heapsort.level_mode
+
+	restart_button.pressed.connect(on_restart_pressed)
 
 	heapsort.limits_changed.connect(on_limits_changed)
 	heapsort.auto_play_changed.connect(on_auto_play_changed)
@@ -97,3 +102,6 @@ func on_limits_changed(moves: int, max_moves: int, errors: int, max_errors: int)
 		errors,
 		"∞" if max_errors < 0 else str(max_errors)
 	]
+
+func on_restart_pressed() -> void:
+	heapsort.reset()
