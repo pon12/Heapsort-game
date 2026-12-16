@@ -63,7 +63,7 @@ stretch_mode = 5
 
 [node name="Pfeil" type="Label" parent="Rahmen/Inhalt/VBox/BilderBox" unique_id=567778669]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(80, 0)
+custom_minimum_size = Vector2(40, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 80
 text = "→"

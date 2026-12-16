@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dhsvvypc7r741"
-path="res://.godot/imported/wiederholen_vorher.png-41d250d02faff428194dd099e981a1d6.ctex"
+uid="uid://5rcfj0dtyng5"
+path="res://.godot/imported/Frame 6.png-96e834e385ecf702941f8e189dbf6206.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Guide/wiederholen_vorher.png"
-dest_files=["res://.godot/imported/wiederholen_vorher.png-41d250d02faff428194dd099e981a1d6.ctex"]
+source_file="res://Assets/Guide/Frame 6.png"
+dest_files=["res://.godot/imported/Frame 6.png-96e834e385ecf702941f8e189dbf6206.ctex"]
 
 [params]
 
