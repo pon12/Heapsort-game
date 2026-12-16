@@ -16,11 +16,28 @@ font_color = Color(0.231, 0.141, 0.094, 1)
 outline_size = 0
 outline_color = Color(0.11, 0.078, 0.047, 1)
 
+[sub_resource type="StyleBoxEmpty" id="Check_buendig"]
+content_margin_left = 0.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="Check_buendig_hover"]
+content_margin_left = 0.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 2.0
+bg_color = Color(0.98, 0.949, 0.91, 0.12)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
 [sub_resource type="AtlasTexture" id="Brett_zuschnitt"]
 atlas = ExtResource("2_y5ll0")
 region = Rect2(289, 40, 770, 676)
 
-[node name="Settings" type="Window" unique_id=253413779 node_paths=PackedStringArray("screen_mode_button", "mute_button", "song_button", "music_slider", "music_spinbox", "sfx_slider", "sfx_spinbox")]
+[node name="Settings" type="Window" unique_id=253413779 node_paths=PackedStringArray("screen_mode_button", "mute_button", "song_button", "music_slider", "music_spinbox", "sfx_slider", "sfx_spinbox", "hint_button")]
 transparent_bg = true
 oversampling_override = 1.0
 title = "Einstellungen"
@@ -35,12 +52,13 @@ content_scale_aspect = 4
 accessibility_name = "Einstellungen"
 script = ExtResource("1_gb0th")
 screen_mode_button = NodePath("Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/ScreenMode/OptionButton")
-mute_button = NodePath("Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Mute/HBoxContainer/MuteButton")
+mute_button = NodePath("Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Schalter/Mute/HBoxContainer/MuteButton")
 song_button = NodePath("Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Background_Music/OptionButton")
 music_slider = NodePath("Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Music_Strength/HBoxContainer/HSlider")
 music_spinbox = NodePath("Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Music_Strength/HBoxContainer/SpinBox")
 sfx_slider = NodePath("Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Effect_Strength/HBoxContainer/HSlider")
 sfx_spinbox = NodePath("Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Effect_Strength/HBoxContainer/SpinBox")
+hint_button = NodePath("Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Schalter/Hinweise/HBoxContainer/HinweisButton")
 theme = ExtResource("menue_theme")
 
 [node name="Control" type="TextureRect" parent="." unique_id=653456100]
@@ -76,7 +94,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Control/CenterContainer" unique_id=997455665]
-custom_minimum_size = Vector2(470, 300)
+custom_minimum_size = Vector2(480, 345)
 layout_mode = 2
 
 [node name="ScrollContainer" type="ScrollContainer" parent="Control/CenterContainer/VBoxContainer" unique_id=104643345]
@@ -191,23 +209,54 @@ size_flags_horizontal = 3
 size_flags_vertical = 4
 value = 50.0
 
-[node name="Mute" type="HBoxContainer" parent="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1904471283]
+[node name="Schalter" type="VBoxContainer" parent="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1450011305]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Mute" type="HBoxContainer" parent="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Schalter" unique_id=1904471283]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Mute" unique_id=377260915]
+[node name="Label" type="Label" parent="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Schalter/Mute" unique_id=377260915]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Musik stummschalten"
 label_settings = SubResource("LabelSettings_yux83")
 horizontal_alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Mute" unique_id=1650228744]
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Schalter/Mute" unique_id=1650228744]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="MuteButton" type="CheckBox" parent="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Mute/HBoxContainer" unique_id=992005127]
+[node name="MuteButton" type="CheckBox" parent="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Schalter/Mute/HBoxContainer" unique_id=992005127]
 layout_mode = 2
 size_flags_vertical = 4
+theme_override_styles/normal = SubResource("Check_buendig")
+theme_override_styles/pressed = SubResource("Check_buendig")
+theme_override_styles/hover = SubResource("Check_buendig_hover")
+theme_override_styles/hover_pressed = SubResource("Check_buendig_hover")
+
+[node name="Hinweise" type="HBoxContainer" parent="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Schalter" unique_id=1450011301]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Schalter/Hinweise" unique_id=1450011302]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Hinweistexte ausblenden"
+label_settings = SubResource("LabelSettings_yux83")
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Schalter/Hinweise" unique_id=1450011303]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HinweisButton" type="CheckBox" parent="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Schalter/Hinweise/HBoxContainer" unique_id=1450011304]
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Blendet den Hinweiskasten im Spiel aus"
+theme_override_styles/normal = SubResource("Check_buendig")
+theme_override_styles/pressed = SubResource("Check_buendig")
+theme_override_styles/hover = SubResource("Check_buendig_hover")
+theme_override_styles/hover_pressed = SubResource("Check_buendig_hover")
 
 [node name="button_save_exit" type="Button" parent="Control/CenterContainer/VBoxContainer" unique_id=2077763920]
 layout_mode = 2
@@ -220,5 +269,6 @@ text = "Speichern und Verlassen"
 [connection signal="value_changed" from="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Effect_Strength/HBoxContainer/SpinBox" to="." method="_on_music_spinbox_value_changed"]
 [connection signal="value_changed" from="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Effect_Strength/HBoxContainer/SpinBox" to="." method="_on_sfx_spinbox_value_changed"]
 [connection signal="value_changed" from="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Effect_Strength/HBoxContainer/HSlider" to="." method="_on_sfx_slider_value_changed"]
-[connection signal="toggled" from="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Mute/HBoxContainer/MuteButton" to="." method="_on_mute_button_toggled"]
+[connection signal="toggled" from="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Schalter/Mute/HBoxContainer/MuteButton" to="." method="_on_mute_button_toggled"]
+[connection signal="toggled" from="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Schalter/Hinweise/HBoxContainer/HinweisButton" to="." method="_on_hint_button_toggled"]
 [connection signal="pressed" from="Control/CenterContainer/VBoxContainer/button_save_exit" to="." method="on_button_save_exit_pressed"]

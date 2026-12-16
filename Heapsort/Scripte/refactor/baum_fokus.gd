@@ -1,14 +1,5 @@
 class_name BaumFokus
 extends Node
-## Rückt den Weihnachtsbaum in den Vordergrund (Fokus-Modus).
-## Umschalten über den Lupen-Knopf am Topf oder die Taste F.
-##
-## Im Fokus:
-## - Baum und Kugeln wandern in die Bildmitte und werden größer
-## - die Kugeln rücken weiter auseinander (größerer Abstand im HeapTree)
-## - der Hintergrund wird unscharf, Deko (Socken, Mistel-Box ...) blendet aus
-## - der Hinweiskasten rückt an den rechten Rand
-## Alle Werte sind im Inspector einstellbar. Am Backend ändert sich nichts.
 
 const KNOPF_AN: Texture2D = preload("res://Assets/UI/HUD/fokus_an.png")
 const KNOPF_AN_HOVER: Texture2D = preload("res://Assets/UI/HUD/fokus_an_hover.png")
@@ -23,6 +14,8 @@ const KNOPF_AUS_PRESSED: Texture2D = preload("res://Assets/UI/HUD/fokus_aus_pres
 ## Unscharfer Hintergrund, wird im Fokus eingeblendet.
 @export var unscharf: CanvasItem
 @export var hint_label: Control
+## Socken-Reihe am Kamin (Array-Anzeige), wandert im Fokus nach oben rechts.
+@export var array_anzeige: Node2D
 ## Wird im Fokus ausgeblendet (z. B. Socken, Mistel-Box, ESC-Hinweis).
 @export var ausblenden: Array[CanvasItem] = []
 
@@ -35,6 +28,10 @@ const KNOPF_AUS_PRESSED: Texture2D = preload("res://Assets/UI/HUD/fokus_aus_pres
 @export var fokus_abstand: float = 58.0
 ## Position des Hinweiskastens im Fokus.
 @export var hinweis_position: Vector2 = Vector2(885, 368)
+## Höhe der Socken-Reihe im Fokus (gleiche Koordinaten wie im Editor).
+@export var array_hoehe: float = -188.0
+## Rechter Rand der Socken-Reihe im Fokus. Die Reihe steht rechtsbündig, bündig mit dem Hinweiskasten.
+@export var array_rechter_rand: float = 546.0
 ## Dauer der Animation in Sekunden.
 @export var dauer: float = 0.45
 ## Taste zum Umschalten.
@@ -49,6 +46,7 @@ var normal_tree_position: Vector2
 var normal_tree_skalierung: Vector2
 var normal_abstand: float
 var normal_hinweis_position: Vector2
+var normal_array_position: Vector2
 
 
 func _ready() -> void:
@@ -57,8 +55,9 @@ func _ready() -> void:
 	normal_tree_position = heap_tree.position
 	normal_tree_skalierung = heap_tree.scale
 	normal_abstand = heap_tree.leaf_spacing
+	if array_anzeige != null:
+		normal_array_position = array_anzeige.position
 	if hint_label != null:
-		# Position erst nach dem ersten Layout lesen
 		await get_tree().process_frame
 		normal_hinweis_position = hint_label.position
 	if unscharf != null:
@@ -89,7 +88,6 @@ func setze_fokus(an: bool) -> void:
 		tween.kill()
 	tween = create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 
-	# Baum-Bild und Kugeln bewegen sich als eine Einheit
 	var faktor := fokus_skalierung if an else 1.0
 	var ziel_baum := fokus_position if an else normal_baum_position
 	var versatz := (normal_tree_position - normal_baum_position) * faktor
@@ -103,6 +101,8 @@ func setze_fokus(an: bool) -> void:
 		tween.tween_property(unscharf, "modulate:a", 1.0 if an else 0.0, dauer)
 	if hint_label != null:
 		tween.tween_method(setze_hinweis_position, hint_label.position, hinweis_position if an else normal_hinweis_position, dauer)
+	if array_anzeige != null:
+		tween.tween_property(array_anzeige, "position", array_ziel() if an else normal_array_position, dauer)
 	for item in ausblenden:
 		if item == null:
 			continue
@@ -110,8 +110,23 @@ func setze_fokus(an: bool) -> void:
 			item.visible = true
 		tween.tween_property(item, "modulate:a", 0.0 if an else 1.0, dauer)
 	if an:
-		# Ausgeblendetes auch wirklich verstecken, damit es keine Klicks abfängt
 		tween.tween_callback(verstecke_ausgeblendete).set_delay(dauer)
+
+
+func array_ziel() -> Vector2:
+	var breite := 0.0
+	var view := array_anzeige as ArrayView
+	if view != null:
+		breite = view.cell_size.x * view.items.size() * absf(view.scale.x)
+	return Vector2(array_rechter_rand - breite / 2.0, array_hoehe)
+
+
+func _process(_delta: float) -> void:
+	if not aktiv or array_anzeige == null or (tween != null and tween.is_running()):
+		return
+	var ziel := array_ziel()
+	if not array_anzeige.position.is_equal_approx(ziel):
+		array_anzeige.position = ziel
 
 
 func verstecke_ausgeblendete() -> void:
@@ -122,13 +137,11 @@ func verstecke_ausgeblendete() -> void:
 			item.visible = false
 
 
-## Ganze Pixel und Größe neu berechnen, sonst bleibt der Kasten nach der Animation zu hoch.
 func setze_hinweis_position(punkt: Vector2) -> void:
 	hint_label.position = punkt.round()
 	hint_label.reset_size()
 
 
-## Kugeln und Lichterketten mit neuem Abstand neu anordnen.
 func setze_abstand(wert: float) -> void:
 	heap_tree.leaf_spacing = wert
 	var anzahl := mini(heap_tree.layout_node_count, heap_tree.tree_nodes.size())
@@ -136,7 +149,7 @@ func setze_abstand(wert: float) -> void:
 		var node := heap_tree.tree_nodes[index]
 		var ziel := heap_tree.slot_position(index)
 		if node.dragging:
-			node.home_position = ziel # gezogene Kugel nicht aus der Hand reißen
+			node.home_position = ziel
 		else:
 			node.set_home(ziel)
 	for index in range(1, anzahl):

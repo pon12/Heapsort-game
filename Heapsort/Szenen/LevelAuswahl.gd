@@ -7,7 +7,6 @@ extends Control
 @export var completed_hover_texture: Texture2D
 @export var completed_pressed_texture: Texture2D
 
-## Levelnummer auf den Säckchen
 const NUMMER_FARBE := Color(0.98, 0.949, 0.91)
 const NUMMER_FARBE_GESPERRT := Color(0.8, 0.8, 0.8)
 const NUMMER_KONTUR := Color(0.11, 0.078, 0.047)
@@ -68,7 +67,6 @@ func update_level_buttons() -> void:
 				level_button.texture_pressed = completed_pressed_texture
 
 
-## Schreibt die Levelnummer mittig auf das Säckchen (über dem Schloss bei gesperrten Levels).
 func setze_levelnummer(button: TextureButton, level: int) -> void:
 	var nummer := Label.new()
 	nummer.name = "Nummer"
@@ -81,7 +79,6 @@ func setze_levelnummer(button: TextureButton, level: int) -> void:
 	nummer.add_theme_color_override("font_outline_color", NUMMER_KONTUR)
 	nummer.add_theme_constant_override("outline_size", 6)
 	button.add_child(nummer)
-	# Bauch des Säckchens: horizontal mittig, vertikal bei 52 % der Höhe
 	nummer.anchor_left = 0.0
 	nummer.anchor_right = 1.0
 	nummer.anchor_top = 0.42

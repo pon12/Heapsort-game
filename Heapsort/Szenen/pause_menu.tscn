@@ -17,6 +17,11 @@
 [ext_resource type="Texture2D" uid="uid://djwsv6wfqo5by" path="res://Assets/UI/clicked/Quit_clicked.png" id="10_8d6hx"]
 [ext_resource type="Texture2D" uid="uid://cpsebpfic1oxj" path="res://Assets/UI/hover/Quit_hover.png" id="11_ufep0"]
 [ext_resource type="Texture2D" uid="uid://bbd5vhhu2m4u6" path="res://Assets/Ui_Guide.png" id="17_57hc3"]
+[ext_resource type="Texture2D" path="res://Assets/UI/Brett mit Teig neu.png" id="brett_teig"]
+
+[sub_resource type="AtlasTexture" id="Brett_zuschnitt"]
+atlas = ExtResource("brett_teig")
+region = Rect2(289, 40, 770, 676)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5qyby"]
 texture = ExtResource("3_55rjw")
@@ -123,28 +128,31 @@ color = Color(0, 0, 0, 0.39215687)
 
 [node name="Background" type="TextureRect" parent="Overlay" unique_id=1484065247]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -342.0
+offset_top = -300.0
+offset_right = 342.0
+offset_bottom = 300.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(1.2, 1.2)
-pivot_offset_ratio = Vector2(0.5, 0.7)
 mouse_filter = 2
-texture = ExtResource("2_5qyby")
+texture = SubResource("Brett_zuschnitt")
 expand_mode = 1
 stretch_mode = 5
 
 [node name="Title" type="Label" parent="Overlay" unique_id=1115520823]
 layout_mode = 0
-offset_left = 393.0
-offset_top = 35.0
+offset_left = 376.0
+offset_top = 166.0
 offset_right = 776.0
-offset_bottom = 185.0
-theme_override_colors/font_color = Color(1, 0.9490196, 0.8392157, 1)
-theme_override_colors/font_outline_color = Color(0.23137255, 0.14117648, 0.09411765, 1)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 40
+offset_bottom = 216.0
+theme_override_colors/font_color = Color(0.231, 0.141, 0.094, 1)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 36
 text = "PAUSE"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -157,9 +165,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -220.0
-offset_top = -121.0
+offset_top = -78.0
 offset_right = 233.0
-offset_bottom = -1.0
+offset_bottom = 42.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/h_separation = 20
@@ -203,43 +211,25 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_v1xl7")
 text = "       zum Hauptmenü"
 
 [node name="InfoContainer" type="VBoxContainer" parent="Overlay" unique_id=334084493]
-custom_minimum_size = Vector2(420, 100)
+custom_minimum_size = Vector2(440, 60)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -206.0
-offset_top = 87.0
-offset_right = 214.0
-offset_bottom = 187.0
+offset_left = -214.0
+offset_top = 80.0
+offset_right = 226.0
+offset_bottom = 160.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PhaseLabel" type="Label" parent="Overlay/InfoContainer" unique_id=184407769]
-layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 18
-text = "Aktuelle Phase:"
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 3
-
-[node name="HintLabel" type="Label" parent="Overlay/InfoContainer" unique_id=15319586]
-layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 18
-text = "Algorithmus-Hinweis:"
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 3
-
 [node name="LegendLabel" type="Label" parent="Overlay/InfoContainer" unique_id=866652336]
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0.231, 0.141, 0.094, 1)
 theme_override_font_sizes/font_size = 18
-text = "Rot: Fehler - Bunt: Korrekt - Dunkel: Inaktiv"
+text = "Farben der Lichterketten am Baum:\nRot: Fehler – Bunt: Korrekt – Dunkel: Inaktiv"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3

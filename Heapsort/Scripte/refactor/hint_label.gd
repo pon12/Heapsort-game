@@ -1,18 +1,5 @@
 class_name HintLabel
 extends Label
-## Zeigt situationsabhängige Hinweistexte zum Heapsort an.
-## Hört nur auf vorhandene Signale von HeapSort und HeapTree – am Backend muss nichts geändert werden.
-##
-## Einbau: Label in die Szene setzen, dieses Skript anhängen,
-## im Inspector "Heap Sort" und "Heap Tree" zuweisen. Texte sind im Inspector editierbar.
-##
-## Platzhalter in den Texten (werden durch die Werte der Kugeln ersetzt):
-##   {gross} / {klein}   größere bzw. kleinere der beiden getauschten Kugeln
-##   {eltern} / {kind}   Elternknoten bzw. (größeres) Kind
-##   {wert}              die Kugel, über der die Maus ist
-##   {spitze} / {letzte} Kugel an der Spitze bzw. letzte unsortierte Kugel
-##   {dran}              die Kugel, die laut Algorithmus als Nächstes dran ist
-## Ein leerer Text schaltet die jeweilige Situation ab.
 
 @export var heap_sort: HeapSort
 @export var heap_tree: HeapTree
@@ -67,12 +54,8 @@ extends Label
 var event_text: String = ""
 var event_serial: int = 0
 var hovered_index: int = -1
-## Merkt sich pro Verlaufseintrag, ob der Zug falsch war (für den Rückgängig-Text).
 var wrong_by_history: Dictionary = {}
-## Zählt jeden echten Zug und jedes Rückgängig. Ändert sich der Zähler nach dem
-## Loslassen einer Kugel nicht, hat HeapSort den Tausch abgelehnt.
 var change_serial: int = 0
-## Rückgängig bis zum Anfang leert auch die History. Das ist dann aber kein Neustart.
 var just_undone: bool = false
 
 
@@ -87,20 +70,17 @@ func _ready() -> void:
 	heap_sort.array_changed.connect(on_array_changed)
 	if heap_tree != null:
 		heap_tree.swap_requested.connect(on_swap_requested)
+	SettingsStartup.hinweise_geaendert.connect(func(_aus: bool) -> void: refresh())
 	refresh()
 
 
-# ---------------------------------------------------------------- Ereignisse
-
-## Wird nach jedem ausgeführten Tausch gesendet (Spieler oder Auto-Play).
-## Der Zustand VOR dem Zug steht in heap_sort.history.back()["state"].
 func on_swap_performed(a: int, b: int, by_user: bool) -> void:
 	change_serial += 1
 	var entry: Dictionary = heap_sort.history.back()
 	var wrong: bool = entry.get("wrong", false)
 	wrong_by_history[heap_sort.history.size()] = wrong
 	if heap_sort.is_finished():
-		return # on_finished übernimmt
+		return
 	var before: HeapSortState = entry["state"]
 	if not by_user:
 		if explain_auto_moves:
@@ -112,7 +92,6 @@ func on_swap_performed(a: int, b: int, by_user: bool) -> void:
 		show_event(explain_correct(a, b, before))
 		return
 	var message := explain_wrong(a, b, before)
-	# Beendet dieser Zug die Runde, zeigt das Limit-Popup alles Weitere.
 	if heap_sort.challenge_mode and not round_over():
 		message = join_lines(message, text_undo_tip)
 		if heap_sort.error_limit > 0 and heap_sort.errors_used == heap_sort.error_limit:
@@ -120,14 +99,12 @@ func on_swap_performed(a: int, b: int, by_user: bool) -> void:
 	show_event(message)
 
 
-## Gleiche Prüfung wie HeapSort.check_limits(), die erst NACH diesem Signal läuft.
 func round_over() -> bool:
 	if heap_sort.error_limit >= 0 and heap_sort.errors_used > heap_sort.error_limit:
 		return true
 	return heap_sort.move_limit >= 0 and heap_sort.moves_used >= heap_sort.move_limit
 
 
-## Rückgängig (Zurück-Button oder dieselben Kugeln nochmal aufeinanderziehen).
 func on_swap_undone(a: int, b: int) -> void:
 	change_serial += 1
 	just_undone = true
@@ -142,13 +119,11 @@ func on_finished() -> void:
 	show_event(text_sorted)
 
 
-## Wird bei jeder Änderung gesendet. Leere History = neue Runde / Neustart.
 func on_array_changed(_items: Array[HeapItem], _sorted_count: int) -> void:
 	var after_undo := just_undone
 	just_undone = false
 	if heap_sort.history.is_empty() and not after_undo:
 		wrong_by_history.clear()
-		# Startverteilung ist zufällig schon ein gültiger Heap? Dann direkt Phasen-Hinweis.
 		if all_nodes_valid(heap_sort.state):
 			show_event(fill(text_phase_correct, heap_sort.state))
 		else:
@@ -157,15 +132,13 @@ func on_array_changed(_items: Array[HeapItem], _sorted_count: int) -> void:
 		refresh()
 
 
-## Spieler hat eine Kugel auf eine andere gezogen. Kommt VOR manual_swap an,
-## deshalb wird das Ergebnis erst am Ende des Frames geprüft.
 func on_swap_requested(a: int, b: int) -> void:
 	check_rejected.call_deferred(a, b, change_serial)
 
 
 func check_rejected(a: int, b: int, serial_before: int) -> void:
 	if change_serial != serial_before:
-		return # Tausch oder Rückgängig hat stattgefunden
+		return
 	if heap_sort.is_finished():
 		return
 	if heap_sort.limit_locked:
@@ -177,9 +150,6 @@ func check_rejected(a: int, b: int, serial_before: int) -> void:
 		show_event(text_rejected_sorted.format({"wert": value(state, sorted_index)}))
 
 
-# ---------------------------------------------------------------- Erklärungen
-
-## Richtiger Zug: was genau ist passiert und wie geht es weiter?
 func explain_correct(a: int, b: int, before: HeapSortState) -> String:
 	var after := heap_sort.state
 	if a == b or a < 0 or b < 0:
@@ -208,15 +178,12 @@ func explain_correct(a: int, b: int, before: HeapSortState) -> String:
 	return text_correct_swap
 
 
-## Falscher Zug: welcher Fehler genau?
 func explain_wrong(a: int, b: int, before: HeapSortState) -> String:
 	var preferred := Vector2i(a, b) if heap_sort.level_mode else HeapSortState.NO_SWAP
 	var expected := before.copy().advance(preferred)
 	if all_nodes_valid(before):
-		# Heap war fertig, erwartet war Wurzel <-> letztes Element
 		return pick(fill(text_phase_wrong_swap, before), text_wrong_swap)
 	if is_extract_pair(a, b, before):
-		# Spieler wollte schon Wurzel <-> letztes tauschen, Heap war aber noch nicht fertig
 		return pick(text_phase_incorrect, text_wrong_swap)
 	var parent := mini(a, b)
 	var child := maxi(a, b)
@@ -234,7 +201,6 @@ func explain_wrong(a: int, b: int, before: HeapSortState) -> String:
 	if target != child:
 		values["kind"] = value(before, target)
 		return pick(text_smaller_child.format(values), text_wrong_swap)
-	# Richtige Art von Tausch, aber ein anderer Knoten ist gerade dran
 	if expected != HeapSortState.NO_SWAP:
 		values["dran"] = value(before, mini(expected.x, expected.y))
 		if before.current >= 0 and before.sift_target(before.current) != before.current:
@@ -243,13 +209,11 @@ func explain_wrong(a: int, b: int, before: HeapSortState) -> String:
 	return text_wrong_swap
 
 
-# ---------------------------------------------------------------- Hover
-
 func _process(_delta: float) -> void:
 	if not show_node_hints_on_hover or heap_tree == null or heap_sort == null:
 		return
 	var index := -1
-	if not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT): # nicht beim Ziehen
+	if not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		index = heap_tree.node_at(heap_tree.get_global_mouse_position(), -1)
 	if index != hovered_index:
 		hovered_index = index
@@ -278,8 +242,6 @@ func hover_text(index: int) -> String:
 	return text_node_valid if target == index else text_node_invalid.format(values)
 
 
-# ---------------------------------------------------------------- Anzeige
-
 func show_event(new_text: String) -> void:
 	event_text = new_text
 	event_serial += 1
@@ -292,19 +254,12 @@ func show_event(new_text: String) -> void:
 			refresh()
 
 
-## Hover-Hinweis hat Vorrang; verlässt die Maus den Knoten, kommt der Zug-Hinweis zurück.
 func refresh() -> void:
 	var hover := hover_text(hovered_index) if heap_sort != null else ""
 	text = hover if not hover.is_empty() else event_text
-	visible = not text.is_empty()
+	visible = not text.is_empty() and not SettingsStartup.hinweise_aus()
 
 
-# ---------------------------------------------------------------- Text-Helfer
-
-## Wert einer Kugel, so wie er verglichen wird.
-## Kugel so benennen, wie man sie im Spiel sieht (für "die ..."-Sätze, Nominativ/Akkusativ):
-## nur Zahl: "58" · nur Farbe: "blaue Kugel (Wert 12)" · Zahl + Farbe: "blaue 3 (Wert 15)"
-## Größe + Farbe: "große rote Kugel (Wert 16)" · alles: "große blaue 3 (Wert 30)"
 static func value(state: HeapSortState, index: int) -> String:
 	if index < 0 or index >= state.items.size():
 		return "?"
@@ -324,7 +279,6 @@ static func value(state: HeapSortState, index: int) -> String:
 	return " ".join(teile) + " (Wert %d)" % state.key_at(index)
 
 
-## Adjektiv zur Farbe (gleiche Farbskala wie die Kugeln, HeapItem.default_palette()).
 static func farb_wort(rang: int) -> String:
 	var farbton := (rang - 1) / 15.0 * 0.85 * 360.0
 	if farbton < 20.0: return "rote"
@@ -343,7 +297,6 @@ static func groessen_wort(rang: int) -> String:
 	return "große"
 
 
-## Setzt {spitze} und {letzte} plus weitere Werte in einen Text ein.
 static func fill(template: String, state: HeapSortState, values: Dictionary = {}) -> String:
 	var all := values.duplicate()
 	if state.heap_size > 0:
@@ -352,7 +305,6 @@ static func fill(template: String, state: HeapSortState, values: Dictionary = {}
 	return template.format(all)
 
 
-## {gross}/{klein} für ein getauschtes Paar (nach dem Rücktausch).
 static func pair_text(template: String, a: int, b: int, state: HeapSortState) -> String:
 	return template.format({
 		"gross": value(state, maxi_key(state, a, b)),
@@ -368,7 +320,6 @@ static func mini_key(state: HeapSortState, a: int, b: int) -> int:
 	return b if state.key_at(a) >= state.key_at(b) else a
 
 
-## Erster Text, oder der Ersatz, falls er im Inspector geleert wurde.
 static func pick(preferred: String, fallback: String) -> String:
 	return preferred if not preferred.strip_edges().is_empty() else fallback
 
@@ -385,9 +336,6 @@ static func join_lines(first: String, second: String) -> String:
 	return first + "\n" + second
 
 
-# ---------------------------------------------------------------- Heap-Prüfungen
-
-## Elternknoten ist mindestens so groß wie seine Kinder (innerhalb des unsortierten Bereichs).
 static func is_node_valid(state: HeapSortState, index: int) -> bool:
 	var left := index * 2 + 1
 	var right := left + 1
@@ -398,8 +346,6 @@ static func is_node_valid(state: HeapSortState, index: int) -> bool:
 	return true
 
 
-## Alle Knoten erfüllt = als Nächstes ist "Wurzel <-> letztes Element" dran.
-## Bei heap_size <= 1 gibt es nichts mehr zu tun -> false.
 static func all_nodes_valid(state: HeapSortState) -> bool:
 	if state.heap_size <= 1:
 		return false

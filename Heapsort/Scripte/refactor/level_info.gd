@@ -1,15 +1,8 @@
 class_name LevelInfo
 extends Control
-## Level-Infos:
-## - Start-Zettel mit Levelname, Beschreibung und Wertigkeit, schließt mit "Los geht's"
-## - kompakte Wertigkeits-Legende unten links während des Levels
-## - im freien Modus nur die Legende, und nur wenn Größe oder Farbe zählen (Tasten 2/3)
-## Die Wertigkeit wird automatisch aus den Level-Daten gebaut (aktive Eigenschaften,
-## vorkommende Farben und Größen). Nur die Beschreibung steht pro Level hier im Skript.
 
 @export var heap_sort: HeapSort
 
-## Kurzbeschreibung je Level-Nummer.
 const BESCHREIBUNGEN := {
 	1: "Nur die Zahlen zählen. Bau einen Max-Heap: Die größte Zahl gehört nach oben.",
 	2: "Hier gibt es keine Zahlen – nur Farben. Die wertvollere Farbe gehört nach oben.",
@@ -31,11 +24,8 @@ const GROESSEN_NAMEN := {1: "klein", 8: "mittel", 15: "groß"}
 var zettel: Control
 var legende: RichTextLabel
 var legende_panel: PanelContainer
-## Ab so vielen verschiedenen Werten wird statt jedes Werts eine Skala gezeigt (freier Modus).
 const MAX_EINZELWERTE := 5
-## Je ein Wert pro Farbname der Kugel-Farbskala: Rot, Orange, Gelb, Grün, Türkis, Blau, Lila
 const SKALA := [1, 3, 4, 7, 10, 12, 15]
-## Höchstens so viele Farbpunkte pro Zeile in der kleinen Legende
 const PUNKTE_PRO_ZEILE := 4
 
 
@@ -45,24 +35,19 @@ func _ready() -> void:
 	if heap_sort == null:
 		hide()
 		return
-	# Ganze Bildschirmfläche (die HUD-Wurzel selbst hat keine Größe)
 	position = Vector2.ZERO
 	size = get_viewport_rect().size
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	# HeapSort lädt die Level-Daten verzögert -> einen Frame warten
 	await get_tree().process_frame
 	await get_tree().process_frame
 	baue_legende()
 	if heap_sort.level_mode:
 		baue_zettel()
 	else:
-		# Freier Modus: Legende folgt den Tasten 1/2/3 und neuen Kugeln
 		heap_sort.attributes_changed.connect(func(_a: int) -> void: aktualisiere_legende())
 		heap_sort.array_changed.connect(func(_i: Array[HeapItem], _s: int) -> void: aktualisiere_legende())
 		aktualisiere_legende()
 
-
-# ---------------------------------------------------------------- Inhalte
 
 func formel(kurz: bool = false) -> String:
 	var teile: Array[String] = []
@@ -77,7 +62,6 @@ func formel(kurz: bool = false) -> String:
 	return ("Wert = " if kurz else "Wert einer Kugel = ") + " + ".join(teile)
 
 
-## Farbwerte, die in diesem Level vorkommen: Kreis in der Kugelfarbe + Wert.
 func farb_zeile(kurz: bool = false) -> String:
 	if not heap_sort.use_colors:
 		return ""
@@ -128,9 +112,6 @@ func wertigkeit_bbcode(kurz: bool = false) -> String:
 	return "\n".join(zeilen)
 
 
-# ---------------------------------------------------------------- Legende unten links
-
-## Kleiner Teig-Zettel auf dem Boden links neben dem Topf.
 func baue_legende() -> void:
 	var panel := PanelContainer.new()
 	legende_panel = panel
@@ -157,13 +138,11 @@ func baue_legende() -> void:
 	platziere_legende()
 
 
-## Unten links, die Unterkante bleibt fest, egal wie viele Zeilen die Legende hat.
 func platziere_legende() -> void:
 	legende_panel.reset_size()
 	legende_panel.position = Vector2(4, size.y - legende_panel.size.y - 6)
 
 
-## Freier Modus: nur zeigen, wenn Größe oder Farbe mitzählen.
 func aktualisiere_legende() -> void:
 	if legende_panel == null:
 		return
@@ -175,16 +154,13 @@ func aktualisiere_legende() -> void:
 	platziere_legende()
 
 
-# ---------------------------------------------------------------- Start-Zettel
-
 func baue_zettel() -> void:
-	# Eigene Ebene, damit nichts (z. B. der Hinweiskasten) darüber liegt
 	var ebene := CanvasLayer.new()
 	ebene.layer = 5
 	add_child(ebene)
 	zettel = Control.new()
 	zettel.set_anchors_preset(Control.PRESET_FULL_RECT)
-	zettel.mouse_filter = Control.MOUSE_FILTER_STOP # Spiel dahinter nicht anklickbar
+	zettel.mouse_filter = Control.MOUSE_FILTER_STOP
 	zettel.theme = find_parent_theme()
 	ebene.add_child(zettel)
 	zettel.tree_exited.connect(ebene.queue_free)
@@ -245,7 +221,6 @@ func baue_zettel() -> void:
 	spalte.add_child(los)
 
 
-## Theme der Spieloberfläche weitergeben (eine CanvasLayer erbt es nicht).
 func find_parent_theme() -> Theme:
 	var knoten: Node = self
 	while knoten != null:
