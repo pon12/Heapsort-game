@@ -15,9 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://ch32tsiqr17qo" path="res://Assets/Socke_Voll.png" id="6_e8t2e"]
 [ext_resource type="Material" uid="uid://b3gga3mlu6det" path="res://Shader/kugel_material.tres" id="7_dbq7l"]
 [ext_resource type="PackedScene" uid="uid://bcfcj5k8jsxfj" path="res://Szenen/pause_menu.tscn" id="14_11r03"]
-[ext_resource type="Script" uid="uid://iv4v2yn08eqs" path="res://Scripte/refactor/hint_label.gd" id="14_dbq7l"]
-[ext_resource type="Texture2D" path="res://Assets/hintergrund_zimmer_blur.png" id="fokus_blur"]
-[ext_resource type="Script" path="res://Scripte/refactor/baum_fokus.gd" id="fokus_skript"]
+[ext_resource type="Material" uid="uid://coctvc06pkogw" path="res://Shader/sock_material.tres" id="14_u5ajo"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_nuh55"]
 animations = [{
@@ -114,11 +112,14 @@ position = Vector2(351, 9)
 scale = Vector2(0.5, 0.5)
 script = ExtResource("4_hxg46")
 font_size = 26
+heap_color = Color(0.6156863, 0.078431375, 0.043137256, 1)
+sorted_color = Color(0.6156863, 0.078431375, 0.043137256, 1)
 outline_color = Color(1, 1, 1, 0)
 cell_texture = ExtResource("5_u5qf6")
 sorted_texture = ExtResource("6_e8t2e")
 texture_scale = 2.0
 texture_offset = Vector2(5, -10)
+recolor_material = ExtResource("14_u5ajo")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1478873313]
 
