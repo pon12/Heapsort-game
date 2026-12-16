@@ -109,6 +109,17 @@ sorted_texture = ExtResource("6_e8t2e")
 texture_scale = 2.0
 texture_offset = Vector2(5, -10)
 
+[node name="FireplaceArray" type="Node2D" parent="." unique_id=2114473684]
+position = Vector2(351, 9)
+scale = Vector2(0.5, 0.5)
+script = ExtResource("4_hxg46")
+font_size = 26
+outline_color = Color(1, 1, 1, 0)
+cell_texture = ExtResource("5_u5qf6")
+sorted_texture = ExtResource("6_e8t2e")
+texture_scale = 2.0
+texture_offset = Vector2(5, -10)
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1478873313]
 
 [node name="HeapsortMainUI" parent="." unique_id=1254715391 node_paths=PackedStringArray("heapsort") instance=ExtResource("5_c6fh0")]
