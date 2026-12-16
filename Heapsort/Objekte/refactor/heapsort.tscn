@@ -86,6 +86,7 @@ position = Vector2(1, -283)
 script = ExtResource("4_hxg46")
 font_size = 26
 heap_color = Color(0.6156863, 0.078431375, 0.043137256, 1)
+sorted_color = Color(0.6156863, 0.078431375, 0.043137256, 1)
 outline_color = Color(1, 1, 1, 0)
 cell_texture = ExtResource("5_u5qf6")
 sorted_texture = ExtResource("6_e8t2e")

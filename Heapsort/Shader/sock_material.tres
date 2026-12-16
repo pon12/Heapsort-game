@@ -4,9 +4,9 @@
 
 [resource]
 shader = ExtResource("1_r64dp")
-shader_parameter/source_main = Vector3(171, 6, 21)
-shader_parameter/source_shadow = Vector3(128, 3, 8)
-shader_parameter/source_light = Vector3(185, 20, 36)
+shader_parameter/source_main = Vector3(171, 38, 191)
+shader_parameter/source_shadow = Vector3(291.9, 12, 130)
+shader_parameter/source_light = Vector3(231, 85, 253)
 shader_parameter/shadow_darkness = 0.28
 shader_parameter/light_whiteness = 0.12
 shader_parameter/hue_tolerance = 0.05

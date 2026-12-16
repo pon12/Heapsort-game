@@ -1,6 +1,6 @@
 shader_type canvas_item;
 
-uniform vec3 source_main = vec3(171.0, 6.0, 21.0);
+uniform vec3 source_main = vec3(171.0, 38.0, 191.0);
 uniform vec3 source_shadow = vec3(128.0, 3.0, 8.0);
 uniform vec3 source_light = vec3(185.0, 20.0, 36.0);
 uniform float shadow_darkness : hint_range(0.0, 1.0) = 0.28;
