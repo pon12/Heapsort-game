@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://d11jyp2y3aeva"]
 
 [ext_resource type="Script" uid="uid://m3ame2vsmbsd" path="res://Scripte/refactor/heapsort_main_ui.gd" id="1_iyoqn"]
-[ext_resource type="Theme" path="res://Assets/UI/HUD/hud_theme.tres" id="hud_theme"]
 [ext_resource type="Texture2D" uid="uid://chiyxmtdrocql" path="res://Assets/UI/base/Pfeil_zurück.png" id="2_8p706"]
 [ext_resource type="Texture2D" uid="uid://dffbwng6qpyfh" path="res://Assets/UI/hover/button zurück hover.png" id="2_27cat"]
 [ext_resource type="Texture2D" uid="uid://cx3pq234216fx" path="res://Assets/UI/hover/button vor hover.png" id="4_ss516"]
@@ -11,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://bbrua7wgk0n10" path="res://Assets/UI/hover/algo play hover.png" id="8_guoe2"]
 [ext_resource type="Texture2D" uid="uid://doc60easyx8ps" path="res://Assets/UI/base/algo play.png" id="9_ro8fv"]
 [ext_resource type="Texture2D" uid="uid://biyjua7sm0xp0" path="res://Assets/UI/clicked/algo play clicked.png" id="10_ru1yw"]
+[ext_resource type="Theme" uid="uid://blnvj3pwtt05m" path="res://Assets/UI/HUD/hud_theme.tres" id="hud_theme"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_27cat"]
 texture = ExtResource("2_27cat")
@@ -55,15 +55,14 @@ Button/styles/normal = SubResource("StyleBoxTexture_2f5hp")
 Button/styles/pressed = SubResource("StyleBoxTexture_guoe2")
 
 [node name="HeapsortMainUI" type="Control" unique_id=1254715391]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_iyoqn")
 theme = ExtResource("hud_theme")
+script = ExtResource("1_iyoqn")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1227982092]
 layout_mode = 0
@@ -86,30 +85,28 @@ theme = SubResource("Theme_mt66j")
 text = "            "
 
 [node name="AutoAlgo" type="Button" parent="VBoxContainer" unique_id=98197699]
+custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
-theme = SubResource("Theme_ut7yl")
-toggle_mode = true
-
-text = ""
 size_flags_horizontal = 0
 tooltip_text = "Automatisch sortieren / anhalten"
-custom_minimum_size = Vector2(150, 0)
+theme = SubResource("Theme_ut7yl")
+toggle_mode = true
 text = " "
 
 [node name="AutoAlgoSpeed" type="HSlider" parent="VBoxContainer" unique_id=1111575505]
+custom_minimum_size = Vector2(150, 30)
 layout_mode = 2
+size_flags_horizontal = 0
+tooltip_text = "Geschwindigkeit"
 min_value = 1.0
 max_value = 5.0
 value = 1.0
-custom_minimum_size = Vector2(150, 30)
-size_flags_horizontal = 0
-tooltip_text = "Geschwindigkeit"
 
 [node name="Numbers" type="LineEdit" parent="VBoxContainer" unique_id=1966533418]
-layout_mode = 2
-placeholder_text = "Beispiel: 1,2,3"
 custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
 size_flags_horizontal = 0
+placeholder_text = "Beispiel: 1,2,3"
 
 [node name="MovesLabel" type="Label" parent="VBoxContainer" unique_id=744152252]
 layout_mode = 2
