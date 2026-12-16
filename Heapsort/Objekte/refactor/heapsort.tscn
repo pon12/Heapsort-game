@@ -100,13 +100,18 @@ offset_right = -575.0
 offset_bottom = -323.0
 heapsort = NodePath("../HeapSort")
 
-[node name="HintLabel" type="Label" parent="HeapsortMainUI/VBoxContainer" unique_id=529117272 node_paths=PackedStringArray("heap_sort", "heap_tree")]
-layout_mode = 2
+[node name="HintLabel" type="Label" parent="HeapsortMainUI" unique_id=529117272 node_paths=PackedStringArray("heap_sort", "heap_tree")]
+layout_mode = 0
+offset_left = 474.0
+offset_top = 338.0
+offset_right = 724.0
+offset_bottom = 338.0
+mouse_filter = 2
 script = ExtResource("14_dbq7l")
-heap_sort = NodePath("../../../HeapSort")
-heap_tree = NodePath("../../../HeapTree")
+heap_sort = NodePath("../../HeapSort")
+heap_tree = NodePath("../../HeapTree")
 theme_type_variation = &"HinweisLabel"
-custom_minimum_size = Vector2(330, 0)
+custom_minimum_size = Vector2(250, 0)
 
 [node name="PauseMenu" parent="." unique_id=715388355 instance=ExtResource("14_11r03")]
 level_selection_path = "uid://dv5rajqbrad12"

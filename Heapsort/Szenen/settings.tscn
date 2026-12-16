@@ -29,7 +29,7 @@ content_scale_aspect = 4
 accessibility_name = "Einstellungen"
 script = ExtResource("1_gb0th")
 screen_mode_button = NodePath("Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/ScreenMode/OptionButton")
-mute_button = NodePath("Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/MuteButton")
+mute_button = NodePath("Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Mute/HBoxContainer/MuteButton")
 song_button = NodePath("Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Background_Music/OptionButton")
 music_slider = NodePath("Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Music_Strength/HBoxContainer/HSlider")
 music_spinbox = NodePath("Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Music_Strength/HBoxContainer/SpinBox")
@@ -168,11 +168,23 @@ size_flags_horizontal = 3
 size_flags_vertical = 4
 value = 50.0
 
-[node name="MuteButton" type="CheckBox" parent="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=992005127]
+[node name="Mute" type="HBoxContainer" parent="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1904471283]
 layout_mode = 2
-text = "Musik Stummschalten"
-alignment = 1
-icon_alignment = 1
+
+[node name="Label" type="Label" parent="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Mute" unique_id=377260915]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Musik stummschalten"
+label_settings = SubResource("LabelSettings_yux83")
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Mute" unique_id=1650228744]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MuteButton" type="CheckBox" parent="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Mute/HBoxContainer" unique_id=992005127]
+layout_mode = 2
+size_flags_vertical = 4
 
 [node name="button_save_exit" type="Button" parent="Control/CenterContainer/VBoxContainer" unique_id=2077763920]
 layout_mode = 2
@@ -185,5 +197,5 @@ text = "Speichern und Verlassen"
 [connection signal="value_changed" from="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Effect_Strength/HBoxContainer/SpinBox" to="." method="_on_music_spinbox_value_changed"]
 [connection signal="value_changed" from="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Effect_Strength/HBoxContainer/SpinBox" to="." method="_on_sfx_spinbox_value_changed"]
 [connection signal="value_changed" from="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Effect_Strength/HBoxContainer/HSlider" to="." method="_on_sfx_slider_value_changed"]
-[connection signal="toggled" from="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/MuteButton" to="." method="_on_mute_button_toggled"]
+[connection signal="toggled" from="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Mute/HBoxContainer/MuteButton" to="." method="_on_mute_button_toggled"]
 [connection signal="pressed" from="Control/CenterContainer/VBoxContainer/button_save_exit" to="." method="on_button_save_exit_pressed"]

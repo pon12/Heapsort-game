@@ -2,8 +2,9 @@
 
 ; Menue-Theme fuer Einstellungen und Credits (Weihnachtsbaeckerei-Stil). Nur Optik.
 
-[ext_resource type="Texture2D" path="res://Assets/UI/HUD/kugel_griff.png" id="kugel"]
-[ext_resource type="Texture2D" path="res://Assets/UI/HUD/kugel_griff_hover.png" id="kugel_hover"]
+[ext_resource type="Texture2D" path="res://Assets/UI/HUD/slider_knopf.png" id="kugel"]
+[ext_resource type="Texture2D" path="res://Assets/UI/HUD/slider_knopf_hover.png" id="kugel_hover"]
+[ext_resource type="Texture2D" path="res://Assets/UI/HUD/slider_knopf_disabled.png" id="knopf_disabled"]
 [ext_resource type="Texture2D" path="res://Assets/UI/Menue/dropdown_pfeil.png" id="pfeil"]
 [ext_resource type="Texture2D" path="res://Assets/UI/Menue/haken_an.png" id="haken_an"]
 [ext_resource type="Texture2D" path="res://Assets/UI/Menue/haken_aus.png" id="haken_aus"]
@@ -340,7 +341,7 @@ Button/styles/disabled = SubResource("Btn_disabled")
 Button/styles/focus = SubResource("Fokus")
 HSlider/icons/grabber = ExtResource("kugel")
 HSlider/icons/grabber_highlight = ExtResource("kugel_hover")
-HSlider/icons/grabber_disabled = ExtResource("kugel")
+HSlider/icons/grabber_disabled = ExtResource("knopf_disabled")
 HSlider/styles/grabber_area = SubResource("Slider_fuellung")
 HSlider/styles/grabber_area_highlight = SubResource("Slider_fuellung")
 HSlider/styles/slider = SubResource("Slider_bahn")

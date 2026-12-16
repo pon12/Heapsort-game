@@ -3,8 +3,9 @@
 ; HUD-Theme fuer die Spielszene. Nur Optik. Haengt an HeapsortMainUI.
 ; Typ-Variante HinweisLabel = Teig-Zettel fuer den Hinweistext.
 
-[ext_resource type="Texture2D" path="res://Assets/UI/HUD/kugel_griff.png" id="kugel"]
-[ext_resource type="Texture2D" path="res://Assets/UI/HUD/kugel_griff_hover.png" id="kugel_hover"]
+[ext_resource type="Texture2D" path="res://Assets/UI/HUD/slider_knopf.png" id="kugel"]
+[ext_resource type="Texture2D" path="res://Assets/UI/HUD/slider_knopf_hover.png" id="kugel_hover"]
+[ext_resource type="Texture2D" path="res://Assets/UI/HUD/slider_knopf_disabled.png" id="knopf_disabled"]
 
 [sub_resource type="StyleBoxFlat" id="Btn_normal"]
 content_margin_left = 10.0
@@ -185,7 +186,7 @@ Button/styles/disabled = SubResource("Btn_disabled")
 Button/styles/focus = SubResource("Fokus")
 HSlider/icons/grabber = ExtResource("kugel")
 HSlider/icons/grabber_highlight = ExtResource("kugel_hover")
-HSlider/icons/grabber_disabled = ExtResource("kugel")
+HSlider/icons/grabber_disabled = ExtResource("knopf_disabled")
 HSlider/styles/grabber_area = SubResource("Slider_fuellung")
 HSlider/styles/grabber_area_highlight = SubResource("Slider_fuellung")
 HSlider/styles/slider = SubResource("Slider_bahn")

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bmh7qter5axtq"
-path="res://.godot/imported/Kugel_Gelb.png-fe71f1fd3dac179a9369eaa3e97b6547.ctex"
+uid="uid://bugvmqua7rkp4"
+path="res://.godot/imported/slider_knopf.png-3c11fbf4c2e5893c27de93a7f3a8a1e0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Kugel_Gelb.png"
-dest_files=["res://.godot/imported/Kugel_Gelb.png-fe71f1fd3dac179a9369eaa3e97b6547.ctex"]
+source_file="res://Assets/UI/HUD/slider_knopf.png"
+dest_files=["res://.godot/imported/slider_knopf.png-3c11fbf4c2e5893c27de93a7f3a8a1e0.ctex"]
 
 [params]
 

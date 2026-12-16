@@ -8,8 +8,13 @@ extends Window
 @export var sfx_slider: HSlider
 @export var sfx_spinbox: SpinBox
 
+## Wie viele Songs die aufgeklappte Liste zeigt, der Rest wird gescrollt.
+## Ein halber Eintrag am Ende zeigt, dass es weitergeht.
+const SICHTBARE_SONGS: float = 3.5
+
 func _ready() -> void:
 	match_config()
+	song_button.get_popup().about_to_popup.connect(begrenze_song_liste)
 
 func match_config() -> void:
 	var screen_value: Variant = SettingsStartup.get_setting("display", "fullscreen", false)
@@ -61,6 +66,16 @@ func lade_songs() -> void:
 		var index: int = int(SettingsStartup.get_setting("audio", "song_index", 0))
 		song_button.select(clampi(index, 0, MusicManager.songs.size() - 1))
 		
+## Macht die aufgeklappte Song-Liste so klein, dass sie unter das Dropdown passt.
+## Läuft jedes Mal kurz bevor die Liste aufgeht.
+func begrenze_song_liste() -> void:
+	var popup: PopupMenu = song_button.get_popup()
+	if popup.item_count == 0:
+		return
+	popup.max_size = Vector2i.ZERO # erst ohne Grenze messen
+	var eintrag_hoehe: float = popup.get_contents_minimum_size().y / popup.item_count
+	popup.max_size = Vector2i(16384, int(eintrag_hoehe * SICHTBARE_SONGS))
+
 func _on_song_selected(index: int) -> void:
 	MusicManager.waehle_song(index)
 	SettingsStartup.set_setting("audio", "song_index", index)
