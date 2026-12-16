@@ -47,6 +47,8 @@ func hide_level_controls() -> void:
 	$VBoxContainer/HBoxContainer.hide()
 	$VBoxContainer/HBoxContainer/AutoAlgo.hide()
 	$VBoxContainer/AutoAlgoSpeed.hide()
+	$VBoxContainer/SpeedLabel.hide()
+	$VBoxContainer/NumbersLabel.hide()
 	$VBoxContainer/Numbers.hide()
 
 

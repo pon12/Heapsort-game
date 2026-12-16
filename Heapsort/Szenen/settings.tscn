@@ -1,20 +1,24 @@
 [gd_scene format=3 uid="uid://ciu1bp2sicbv4"]
 
 [ext_resource type="Script" uid="uid://0do7d8omt8lh" path="res://Scripte/settings.gd" id="1_gb0th"]
-[ext_resource type="Texture2D" uid="uid://cqomihly7iu1x" path="res://Assets/UI/Hintergrund.png" id="2_y5ll0"]
+[ext_resource type="Texture2D" path="res://Assets/UI/Brett mit Teig neu.png" id="2_y5ll0"]
 [ext_resource type="Theme" path="res://Assets/UI/Menue/menue_theme.tres" id="menue_theme"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_0h2ro"]
 font_size = 30
-font_color = Color(0.98, 0.949, 0.91, 1)
-outline_size = 8
+font_color = Color(0.231, 0.141, 0.094, 1)
+outline_size = 0
 outline_color = Color(0.11, 0.078, 0.047, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_yux83"]
 font_size = 19
-font_color = Color(0.98, 0.949, 0.91, 1)
-outline_size = 6
+font_color = Color(0.231, 0.141, 0.094, 1)
+outline_size = 0
 outline_color = Color(0.11, 0.078, 0.047, 1)
+
+[sub_resource type="AtlasTexture" id="Brett_zuschnitt"]
+atlas = ExtResource("2_y5ll0")
+region = Rect2(289, 40, 770, 676)
 
 [node name="Settings" type="Window" unique_id=253413779 node_paths=PackedStringArray("screen_mode_button", "mute_button", "song_button", "music_slider", "music_spinbox", "sfx_slider", "sfx_spinbox")]
 transparent_bg = true
@@ -47,15 +51,16 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-texture = ExtResource("2_y5ll0")
+texture = SubResource("Brett_zuschnitt")
 expand_mode = 1
+stretch_mode = 5
 
 [node name="Label" type="Label" parent="Control" unique_id=1528509172]
 layout_mode = 0
-offset_left = 385.0
-offset_top = 126.0
-offset_right = 584.0
-offset_bottom = 168.0
+offset_left = 0.0
+offset_top = 116.0
+offset_right = 1000.0
+offset_bottom = 158.0
 text = "Einstellungen"
 label_settings = SubResource("LabelSettings_0h2ro")
 horizontal_alignment = 1
@@ -65,13 +70,13 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 146.0
-offset_bottom = 5.0
+offset_top = 150.0
+offset_bottom = -70.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Control/CenterContainer" unique_id=997455665]
-custom_minimum_size = Vector2(500, 300)
+custom_minimum_size = Vector2(470, 300)
 layout_mode = 2
 
 [node name="ScrollContainer" type="ScrollContainer" parent="Control/CenterContainer/VBoxContainer" unique_id=104643345]
@@ -141,6 +146,12 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="SpinBox" type="SpinBox" parent="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Music_Strength/HBoxContainer" unique_id=1801596049]
+theme_override_colors/up_icon_modulate = Color(0.231, 0.141, 0.094, 1)
+theme_override_colors/up_hover_icon_modulate = Color(0.337, 0.478, 0.298, 1)
+theme_override_colors/up_pressed_icon_modulate = Color(0.11, 0.078, 0.047, 1)
+theme_override_colors/down_icon_modulate = Color(0.231, 0.141, 0.094, 1)
+theme_override_colors/down_hover_icon_modulate = Color(0.337, 0.478, 0.298, 1)
+theme_override_colors/down_pressed_icon_modulate = Color(0.11, 0.078, 0.047, 1)
 layout_mode = 2
 value = 50.0
 
@@ -165,6 +176,12 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="SpinBox" type="SpinBox" parent="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Effect_Strength/HBoxContainer" unique_id=1780604771]
+theme_override_colors/up_icon_modulate = Color(0.231, 0.141, 0.094, 1)
+theme_override_colors/up_hover_icon_modulate = Color(0.337, 0.478, 0.298, 1)
+theme_override_colors/up_pressed_icon_modulate = Color(0.11, 0.078, 0.047, 1)
+theme_override_colors/down_icon_modulate = Color(0.231, 0.141, 0.094, 1)
+theme_override_colors/down_hover_icon_modulate = Color(0.337, 0.478, 0.298, 1)
+theme_override_colors/down_pressed_icon_modulate = Color(0.11, 0.078, 0.047, 1)
 layout_mode = 2
 value = 50.0
 

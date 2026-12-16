@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://m3ame2vsmbsd" path="res://Scripte/refactor/heapsort_main_ui.gd" id="1_iyoqn"]
 [ext_resource type="Theme" path="res://Assets/UI/HUD/hud_theme.tres" id="hud_theme"]
+[ext_resource type="Script" path="res://Scripte/refactor/level_info.gd" id="level_info"]
 [ext_resource type="Texture2D" uid="uid://chiyxmtdrocql" path="res://Assets/UI/base/Pfeil_zurück.png" id="2_8p706"]
 [ext_resource type="Texture2D" uid="uid://dffbwng6qpyfh" path="res://Assets/UI/hover/button zurück hover.png" id="2_27cat"]
 [ext_resource type="Texture2D" uid="uid://cx3pq234216fx" path="res://Assets/UI/hover/button vor hover.png" id="4_ss516"]
@@ -12,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://doc60easyx8ps" path="res://Assets/UI/base/algo play.png" id="9_ro8fv"]
 [ext_resource type="Texture2D" uid="uid://biyjua7sm0xp0" path="res://Assets/UI/clicked/algo play clicked.png" id="10_ru1yw"]
 [ext_resource type="Texture2D" uid="uid://ck1b61xd5eq8u" path="res://Assets/Mistel-Box.png" id="mistel_box"]
+[ext_resource type="Texture2D" path="res://Assets/UI/HUD/mistel_box_schatten.png" id="mistel_schatten"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_27cat"]
 texture = ExtResource("2_27cat")
@@ -78,14 +80,14 @@ size_flags_horizontal = 0
 theme_override_constants/separation = 6
 
 [node name="Backward" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=453191614]
-custom_minimum_size = Vector2(50, 25)
+custom_minimum_size = Vector2(70, 35)
 layout_mode = 2
 size_flags_vertical = 4
 tooltip_text = "Schritt zurück (Pfeil links)"
 theme = SubResource("Theme_8p706")
 
 [node name="AutoAlgo" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=98197699]
-custom_minimum_size = Vector2(38, 38)
+custom_minimum_size = Vector2(52, 52)
 layout_mode = 2
 size_flags_vertical = 4
 tooltip_text = "Automatisch sortieren (Leertaste)"
@@ -93,20 +95,36 @@ theme = SubResource("Theme_ut7yl")
 toggle_mode = true
 
 [node name="Forward" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=771150337]
-custom_minimum_size = Vector2(50, 25)
+custom_minimum_size = Vector2(70, 35)
 layout_mode = 2
 size_flags_vertical = 4
 tooltip_text = "Schritt vor (Pfeil rechts)"
 theme = SubResource("Theme_mt66j")
+
+[node name="SpeedLabel" type="Label" parent="VBoxContainer" unique_id=1101902211]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 15
+text = "Geschwindigkeit (Auto-Zug)"
 
 [node name="AutoAlgoSpeed" type="HSlider" parent="VBoxContainer" unique_id=1111575505]
 layout_mode = 2
 min_value = 1.0
 max_value = 5.0
 value = 1.0
-custom_minimum_size = Vector2(150, 30)
+custom_minimum_size = Vector2(204, 30)
 size_flags_horizontal = 0
 tooltip_text = "Geschwindigkeit"
+
+[node name="NumbersLabel" type="Label" parent="VBoxContainer" unique_id=1101902212]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 15
+text = "Eigene Kugelwerte"
 
 [node name="Numbers" type="LineEdit" parent="VBoxContainer" unique_id=1966533418]
 layout_mode = 2
@@ -145,27 +163,42 @@ text = "Level neustarten"
 
 [node name="MistelBox" type="TextureRect" parent="." unique_id=1873402219]
 layout_mode = 0
-offset_left = 755.0
-offset_top = 105.0
-offset_right = 1095.0
-offset_bottom = 296.0
+offset_left = 735.0
+offset_top = 94.0
+offset_right = 1115.0
+offset_bottom = 308.0
 mouse_filter = 2
+self_modulate = Color(0.86, 0.82, 0.78, 1)
 texture = ExtResource("mistel_box")
+expand_mode = 1
+
+[node name="MistelSchatten" type="TextureRect" parent="MistelBox" unique_id=1630728811]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 9.0
+offset_right = 4.0
+offset_bottom = 9.0
+mouse_filter = 2
+texture = ExtResource("mistel_schatten")
 expand_mode = 1
 
 [node name="PauseHintLabel" type="RichTextLabel" parent="." unique_id=581776218]
 layout_mode = 0
-offset_left = 806.0
+offset_left = 795.0
 offset_top = 158.0
-offset_right = 1062.0
-offset_bottom = 246.0
+offset_right = 1065.0
+offset_bottom = 254.0
 mouse_filter = 2
-theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 6
+theme_override_colors/default_color = Color(0.98, 0.949, 0.91, 1)
+theme_override_colors/font_outline_color = Color(0.231, 0.141, 0.094, 1)
+theme_override_constants/outline_size = 4
 theme_override_constants/table_h_separation = 6
 theme_override_constants/table_v_separation = 1
-theme_override_font_sizes/normal_font_size = 13
+theme_override_font_sizes/normal_font_size = 14
 bbcode_enabled = true
 text = "[b]ESC[/b] Pause-Menü"
 scroll_active = false
@@ -199,6 +232,11 @@ offset_bottom = 352.0
 theme = SubResource("Theme_ut7yl")
 toggle_mode = true
 text = " "
+
+[node name="LevelInfo" type="Control" parent="." unique_id=1101902213]
+layout_mode = 0
+mouse_filter = 2
+script = ExtResource("level_info")
 
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/Backward" to="." method="on_backward_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/Forward" to="." method="on_forward_pressed"]

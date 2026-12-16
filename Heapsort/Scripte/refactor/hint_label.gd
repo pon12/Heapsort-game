@@ -27,11 +27,11 @@ extends Label
 
 @export_group("Texte: Start und Ende")
 @export_multiline var text_start: String = "Baue zuerst einen Max-Heap: Jeder Elternknoten muss größer sein als seine Kinder. Fang beim letzten Elternknoten unten an und arbeite dich nach oben bis zur Spitze."
-@export_multiline var text_phase_correct: String = "Alle Knoten sind erfüllt, der Max-Heap steht! An der Spitze liegt jetzt das größte Element ({spitze}). Tausche es mit dem letzten unsortierten Element ({letzte}, ganz rechts unten)."
-@export_multiline var text_sorted: String = "Du hast den Baum erfolgreich sortiert! Alle Kugeln liegen jetzt der Größe nach in den Socken."
+@export_multiline var text_phase_correct: String = "Alle Knoten sind erfüllt, der Max-Heap steht! An der Spitze liegt jetzt das größte Element: die {spitze}. Tausche sie gegen das letzte unsortierte Element ganz rechts unten, das ist die {letzte}."
+@export_multiline var text_sorted: String = "Du hast den Baum erfolgreich sortiert! Alle Kugeln liegen jetzt nach ihrem Wert sortiert in den Socken."
 
 @export_group("Texte: Richtige Züge")
-@export_multiline var text_sift_continue: String = "Richtig! Die {gross} ist nach oben gerückt, die {klein} ist eine Ebene nach unten gesunken. Sie ist aber noch kleiner als ihr größeres Kind ({kind}) und muss weiter nach unten."
+@export_multiline var text_sift_continue: String = "Richtig! Die {gross} ist nach oben gerückt, die {klein} ist eine Ebene nach unten gesunken. Ihr größeres Kind ist aber die {kind}, deshalb muss sie weiter nach unten."
 @export_multiline var text_sift_done_build: String = "Richtig! Die {gross} ist nach oben gerückt, die {klein} hat ihren Platz gefunden. Dieser Teil des Baums ist jetzt in Ordnung. Als Nächstes ist die {dran} dran."
 @export_multiline var text_extract_correct: String = "Super! Die {gross} war das größte Element und ist jetzt fertig sortiert. Die {klein} steht nun an der Spitze und ist zu klein dafür. Lass sie nach unten sinken: Tausche sie immer mit ihrem größeren Kind."
 @export_multiline var text_correct_swap: String = "Das war ein guter Tausch!"
@@ -45,7 +45,7 @@ extends Label
 @export_multiline var text_sinking_first: String = "Richtige Idee, aber noch nicht dran: Erst muss die {dran} fertig nach unten sinken. Tausche sie mit ihrem größeren Kind."
 @export_multiline var text_wrong_order: String = "Richtige Idee, aber noch nicht dran: Der Heap wird von unten nach oben aufgebaut. Als Nächstes ist die {dran} dran."
 @export_multiline var text_phase_incorrect: String = "Es gibt noch Knoten, welche nicht ganz erfüllt sind. Die Spitze darf erst ans Ende getauscht werden, wenn der ganze Max-Heap steht."
-@export_multiline var text_phase_wrong_swap: String = "Der Max-Heap stand schon! Jetzt hättest du das größte Element an der Spitze ({spitze}) mit dem letzten unsortierten Element ({letzte}) tauschen müssen."
+@export_multiline var text_phase_wrong_swap: String = "Der Max-Heap stand schon! Jetzt wäre dieser Tausch dran: die {spitze} an der Spitze gegen die {letzte}, das letzte unsortierte Element."
 @export_multiline var text_undo_tip: String = "Tipp: Zieh dieselben zwei Kugeln nochmal aufeinander, um den Zug rückgängig zu machen."
 @export_multiline var text_last_error: String = "Achtung: Noch ein Fehler und die Runde ist vorbei!"
 
@@ -59,7 +59,7 @@ extends Label
 @export_multiline var text_node_valid: String = "Dieser Knoten erfüllt die Heap-Bedingung bereits, das kann sich allerdings noch ändern, wenn du weitere Knoten erfüllst. Schau also immer, ob sich Knoten verändern und was es bedeutet."
 @export_multiline var text_node_invalid: String = "In diesem Knoten ist die Heap-Bedingung nicht erfüllt: Die {kind} darunter ist größer als die {eltern}. Oben muss immer das größte Element stehen."
 @export_multiline var text_node_sinking: String = "Die {wert} sinkt gerade nach unten. Ihr größeres Kind ist die {kind}, mit dieser Kugel muss sie als Nächstes tauschen."
-@export_multiline var text_node_root_ready: String = "Die {wert} ist das größte Element im Heap. Tausche sie mit dem letzten unsortierten Element ({letzte}), dann ist sie fertig sortiert."
+@export_multiline var text_node_root_ready: String = "Die {wert} ist das größte Element im Heap. Tausche sie gegen die {letzte}, das letzte unsortierte Element, dann ist sie fertig sortiert."
 @export_multiline var text_node_leaf: String = "Diese Kugel hat keine Kinder. Ein Blatt erfüllt die Heap-Bedingung immer."
 @export_multiline var text_node_sorted: String = "Diese Kugel ist schon fertig sortiert und wird nicht mehr bewegt."
 @export_group("")
@@ -302,10 +302,45 @@ func refresh() -> void:
 # ---------------------------------------------------------------- Text-Helfer
 
 ## Wert einer Kugel, so wie er verglichen wird.
+## Kugel so benennen, wie man sie im Spiel sieht (für "die ..."-Sätze, Nominativ/Akkusativ):
+## nur Zahl: "58" · nur Farbe: "blaue Kugel (Wert 12)" · Zahl + Farbe: "blaue 3 (Wert 15)"
+## Größe + Farbe: "große rote Kugel (Wert 16)" · alles: "große blaue 3 (Wert 30)"
 static func value(state: HeapSortState, index: int) -> String:
 	if index < 0 or index >= state.items.size():
 		return "?"
-	return str(state.key_at(index))
+	var item := state.items[index]
+	var attr := state.attributes
+	var mit_zahl := HeapItem.has_attribute(attr, HeapItem.Attribute.NUMBER)
+	var mit_groesse := HeapItem.has_attribute(attr, HeapItem.Attribute.SIZE)
+	var mit_farbe := HeapItem.has_attribute(attr, HeapItem.Attribute.COLOR)
+	if mit_zahl and not mit_groesse and not mit_farbe:
+		return str(item.number)
+	var teile: Array[String] = []
+	if mit_groesse:
+		teile.append(groessen_wort(item.size_rank))
+	if mit_farbe:
+		teile.append(farb_wort(item.color_rank))
+	teile.append(str(item.number) if mit_zahl else "Kugel")
+	return " ".join(teile) + " (Wert %d)" % state.key_at(index)
+
+
+## Adjektiv zur Farbe (gleiche Farbskala wie die Kugeln, HeapItem.default_palette()).
+static func farb_wort(rang: int) -> String:
+	var farbton := (rang - 1) / 15.0 * 0.85 * 360.0
+	if farbton < 20.0: return "rote"
+	if farbton < 45.0: return "orange"
+	if farbton < 75.0: return "gelbe"
+	if farbton < 160.0: return "grüne"
+	if farbton < 200.0: return "türkise"
+	if farbton < 260.0: return "blaue"
+	if farbton < 320.0: return "lila"
+	return "pinke"
+
+
+static func groessen_wort(rang: int) -> String:
+	if rang <= 5: return "kleine"
+	if rang <= 10: return "mittlere"
+	return "große"
 
 
 ## Setzt {spitze} und {letzte} plus weitere Werte in einen Text ein.
