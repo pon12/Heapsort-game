@@ -138,6 +138,7 @@ text = "Drücke ESC um
 in das Pause-Menü zu gelangen"
 
 [node name="Backward" type="Button" parent="." unique_id=1034591429]
+visible = false
 layout_mode = 0
 offset_left = 842.0
 offset_top = 315.0
@@ -147,6 +148,7 @@ theme = SubResource("Theme_8p706")
 text = "            "
 
 [node name="Forward" type="Button" parent="." unique_id=556434819]
+visible = false
 layout_mode = 0
 offset_left = 971.0
 offset_top = 315.0
@@ -156,6 +158,7 @@ theme = SubResource("Theme_mt66j")
 text = "            "
 
 [node name="AutoAlgo" type="Button" parent="." unique_id=907086763]
+visible = false
 layout_mode = 0
 offset_left = 913.0
 offset_top = 312.0

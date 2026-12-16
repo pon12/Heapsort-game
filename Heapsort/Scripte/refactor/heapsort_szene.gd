@@ -3,7 +3,7 @@ extends Node2D
 @onready var heap_sort: HeapSort = $HeapSort
 @onready var heap_tree: HeapTree = $HeapTree
 @onready var array_view: ArrayView = $ArrayView
-
+@onready var fireplace_array: ArrayView = $FireplaceArray
 
 func _ready() -> void:
 	heap_sort.array_changed.connect(on_array_changed)
@@ -13,6 +13,7 @@ func _ready() -> void:
 func on_array_changed(items: Array[HeapItem], sorted_count: int) -> void:
 	heap_tree.show_items(items, sorted_count, heap_sort.get_current_index(), heap_sort.attributes)
 	array_view.show_items(items, sorted_count, heap_sort.attributes)
+	fireplace_array.show_items(items, sorted_count, heap_sort.attributes)
 
 
 func on_swap_requested(a: int, b: int) -> void:
