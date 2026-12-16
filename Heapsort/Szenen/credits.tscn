@@ -10,16 +10,18 @@ outline_size = 8
 outline_color = Color(0.11, 0.078, 0.047, 1)
 
 [node name="Credits" type="Window" unique_id=253413779]
+transparent_bg = true
 oversampling_override = 1.0
-title = "Einstellungen"
+title = "Credits"
 initial_position = 4
 size = Vector2i(1000, 600)
 transient = true
 unresizable = true
 borderless = true
+transparent = true
 content_scale_mode = 1
 content_scale_aspect = 4
-accessibility_name = "Einstellungen"
+accessibility_name = "Credits"
 script = ExtResource("1_gcfnt")
 theme = ExtResource("menue_theme")
 

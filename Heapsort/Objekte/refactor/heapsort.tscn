@@ -16,6 +16,8 @@
 [ext_resource type="Material" uid="uid://b3gga3mlu6det" path="res://Shader/kugel_material.tres" id="7_dbq7l"]
 [ext_resource type="PackedScene" uid="uid://bcfcj5k8jsxfj" path="res://Szenen/pause_menu.tscn" id="14_11r03"]
 [ext_resource type="Script" uid="uid://iv4v2yn08eqs" path="res://Scripte/refactor/hint_label.gd" id="14_dbq7l"]
+[ext_resource type="Texture2D" path="res://Assets/hintergrund_zimmer_blur.png" id="fokus_blur"]
+[ext_resource type="Script" path="res://Scripte/refactor/baum_fokus.gd" id="fokus_skript"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_nuh55"]
 animations = [{
@@ -51,11 +53,27 @@ script = ExtResource("1_0tcyg")
 z_index = -2
 texture = ExtResource("2_u5ajo")
 
+[node name="HintergrundUnscharf" type="Sprite2D" parent="." unique_id=1290556112]
+visible = false
+modulate = Color(1, 1, 1, 0)
+z_index = -2
+texture = ExtResource("fokus_blur")
+
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=674250135]
 z_index = -1
 position = Vector2(-327, 54.999992)
 scale = Vector2(0.69, 0.69)
 texture = ExtResource("2_dbq7l")
+
+[node name="FokusKnopf" type="TextureButton" parent="Sprite2D" unique_id=1784403952]
+offset_left = -47.0
+offset_top = 269.0
+offset_right = 37.0
+offset_bottom = 353.0
+tooltip_text = "Baum hervorheben (F)"
+mouse_default_cursor_shape = 2
+ignore_texture_size = true
+stretch_mode = 5
 
 [node name="HeapSort" type="Node" parent="." unique_id=2133388298]
 script = ExtResource("2_m66yo")
@@ -112,6 +130,15 @@ heap_sort = NodePath("../../HeapSort")
 heap_tree = NodePath("../../HeapTree")
 theme_type_variation = &"HinweisLabel"
 custom_minimum_size = Vector2(250, 0)
+
+[node name="BaumFokus" type="Node" parent="." unique_id=903318876 node_paths=PackedStringArray("baum", "heap_tree", "knopf", "unscharf", "hint_label", "ausblenden")]
+script = ExtResource("fokus_skript")
+baum = NodePath("../Sprite2D")
+heap_tree = NodePath("../HeapTree")
+knopf = NodePath("../Sprite2D/FokusKnopf")
+unscharf = NodePath("../HintergrundUnscharf")
+hint_label = NodePath("../HeapsortMainUI/HintLabel")
+ausblenden = [NodePath("../ArrayView"), NodePath("../HeapsortMainUI/MistelBox"), NodePath("../HeapsortMainUI/PauseHintLabel")]
 
 [node name="PauseMenu" parent="." unique_id=715388355 instance=ExtResource("14_11r03")]
 level_selection_path = "uid://dv5rajqbrad12"

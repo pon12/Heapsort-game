@@ -134,10 +134,10 @@ theme_override_font_sizes/font_size = 20
 
 [node name="RestartButton" type="Button" parent="." unique_id=1521941914]
 layout_mode = 0
-offset_left = 502.0
-offset_top = 397.0
-offset_right = 657.0
-offset_bottom = 428.0
+offset_left = 10.0
+offset_top = 170.0
+offset_right = 165.0
+offset_bottom = 201.0
 text = "Level neustarten"
 
 [node name="MistelBox" type="TextureRect" parent="." unique_id=1873402219]
@@ -161,7 +161,7 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 18
-text = "Drücke ESC, um ins\nPause-Menü zu gelangen"
+text = "ESC: Pause-Menü öffnen\nF: Baum heranzoomen"
 horizontal_alignment = 1
 vertical_alignment = 1
 
