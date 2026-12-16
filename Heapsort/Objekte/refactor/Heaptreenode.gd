@@ -18,6 +18,7 @@ signal drag_finished(index: int, drop_point: Vector2)
 @export var highlight_texture: Texture2D
 @export var texture_scale: float = 1.0
 @export var texture_offset := Vector2.ZERO
+@export var recolor_material: Material
 
 var index: int = 0
 var item: HeapItem
@@ -32,6 +33,14 @@ var home_position := Vector2.ZERO
 var drag_offset := Vector2.ZERO
 var pop_tween: Tween
 var flash_tween: Tween
+var ball_sprite: Sprite2D
+
+
+func _ready() -> void:
+	ball_sprite = Sprite2D.new()
+	ball_sprite.show_behind_parent = true
+	ball_sprite.visible = false
+	add_child(ball_sprite)
 
 
 func set_home(point: Vector2) -> void:
@@ -48,7 +57,12 @@ func set_item(new_item: HeapItem, new_attributes: int, new_sorted: bool, new_hig
 	draggable = new_draggable
 	if changed:
 		play_pop()
+	update_ball()
 	queue_redraw()
+
+
+func uses_color() -> bool:
+	return HeapItem.has_attribute(attributes, HeapItem.Attribute.COLOR)
 
 
 func get_current_radius() -> float:
@@ -58,9 +72,43 @@ func get_current_radius() -> float:
 
 
 func get_item_color() -> Color:
-	if item != null and HeapItem.has_attribute(attributes, HeapItem.Attribute.COLOR) and color_palette.size() >= item.color_rank:
+	if item != null and uses_color() and color_palette.size() >= item.color_rank:
 		return color_palette[item.color_rank - 1]
 	return normal_color
+
+
+func get_fill() -> Color:
+	var fill := get_item_color()
+	if sorted:
+		return fill.darkened(0.5) if uses_color() else sorted_color
+	if highlighted and not uses_color():
+		return highlight_color
+	return fill
+
+
+func get_ball_texture() -> Texture2D:
+	var texture := normal_texture
+	if sorted:
+		texture = sorted_texture
+	elif highlighted:
+		texture = highlight_texture
+	return texture if texture != null else normal_texture
+
+
+func update_ball() -> void:
+	if ball_sprite == null:
+		return
+	var texture := get_ball_texture()
+	ball_sprite.visible = texture != null and item != null
+	if not ball_sprite.visible:
+		return
+	var radius := get_current_radius()
+	var image_size := Vector2(radius, radius) * 2.0 * texture_scale
+	ball_sprite.texture = texture
+	ball_sprite.position = texture_offset
+	ball_sprite.scale = image_size / texture.get_size()
+	ball_sprite.material = recolor_material
+	ball_sprite.modulate = get_fill() if uses_color() or recolor_material != null else Color.WHITE
 
 
 func is_inside(global_point: Vector2) -> bool:
@@ -107,26 +155,10 @@ func _draw() -> void:
 	if item == null:
 		return
 	var radius := get_current_radius()
-	var uses_color := HeapItem.has_attribute(attributes, HeapItem.Attribute.COLOR)
-	var fill := get_item_color()
-	var texture := normal_texture
-	if sorted:
-		texture = sorted_texture
-		fill = fill.darkened(0.5) if uses_color else sorted_color
-	elif highlighted:
-		texture = highlight_texture
-		if not uses_color:
-			fill = highlight_color
-	if texture == null:
-		texture = normal_texture
-	if texture != null:
-		var image_size := Vector2(radius, radius) * 2.0 * texture_scale
-		var tint := fill if uses_color else Color.WHITE
-		draw_texture_rect(texture, Rect2(-image_size / 2.0 + texture_offset, image_size), false, tint)
-	else:
-		draw_circle(Vector2.ZERO, radius, fill)
+	if get_ball_texture() == null:
+		draw_circle(Vector2.ZERO, radius, get_fill())
 		draw_arc(Vector2.ZERO, radius, 0.0, TAU, 32, outline_color, 3.0, true)
-	if highlighted and uses_color:
+	if highlighted and uses_color():
 		draw_arc(Vector2.ZERO, radius + 3.0, 0.0, TAU, 32, highlight_color, 4.0, true)
 	var text := item.display_text(attributes, show_total)
 	if text.is_empty():

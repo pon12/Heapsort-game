@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cj1uaa2jrahwk"]
+
+[ext_resource type="PackedScene" uid="uid://dotqstm7li6l" path="res://Objekte/refactor/heapsort.tscn" id="1_0cxam"]
+
+[node name="Main" unique_id=748724598 instance=ExtResource("1_0cxam")]
+
+[node name="HeapSort" parent="." index="0" unique_id=2133388298]
+use_numbers = false
+use_colors = true
+node_count = 8
+custom_colors = "1,7,12,1,12,7,1,12"
+level_mode = true
+level_number = 3
+level_name = "Threes"

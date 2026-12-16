@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://lpiusn0sfke6"]
+
+[ext_resource type="PackedScene" uid="uid://dotqstm7li6l" path="res://Objekte/refactor/heapsort.tscn" id="1_u5o6e"]
+
+[node name="Main" unique_id=748724598 instance=ExtResource("1_u5o6e")]
+
+[node name="HeapSort" parent="." index="0" unique_id=2133388298]
+use_sizes = true
+use_colors = true
+custom_numbers = "7,2,10,4,1,9,3,8,5,6,2,10,4,7,1"
+custom_sizes = "1,15,8,1,8,15,1,8,15,1,15,8,15,1,8"
+custom_colors = "1,4,7,12,15,1,7,4,15,12,1,15,7,4,12"
+level_mode = true
+level_number = 12
+level_name = "Final Challenge"
+max_moves = 52
+max_errors = 1

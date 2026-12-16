@@ -57,21 +57,30 @@ func swap_items(a: int, b: int) -> void:
 	items[b] = temp
 
 
-func sift_target(index: int) -> int:
+func sift_target(index: int, preferred: Vector2i = NO_SWAP) -> int:
 	var largest := index
 	var left := index * 2 + 1
 	var right := left + 1
 	if left < heap_size and key_at(left) > key_at(largest):
 		largest = left
-	if right < heap_size and key_at(right) > key_at(largest):
-		largest = right
+	if right < heap_size:
+		if key_at(right) > key_at(largest):
+			largest = right
+		elif largest == left and key_at(right) == key_at(left):
+			var prefers_right := (
+				(preferred.x == index and preferred.y == right)
+				or
+				(preferred.x == right and preferred.y == index)
+			)
+			if prefers_right:
+				largest = right
 	return largest
 
 
-func advance() -> Vector2i:
+func advance(preferred: Vector2i = NO_SWAP) -> Vector2i:
 	while phase != Phase.DONE:
 		if current >= 0:
-			var target := sift_target(current)
+			var target := sift_target(current, preferred)
 			if target == current:
 				current = -1
 				if phase == Phase.BUILD:

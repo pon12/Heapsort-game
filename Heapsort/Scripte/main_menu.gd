@@ -1,5 +1,6 @@
 extends Control
 
+@export_file("*.tscn") var level_selection_path: String
 @export var settings: Window
 @export var credits: Window
 
@@ -43,3 +44,11 @@ func _on_credits_visibility_changed() -> void:
 	if not credits.visible:
 		if MenuManager.get_current_menu() == credits:
 			MenuManager.go_back()
+
+func _on_level_selection_button_pressed() -> void:
+	if level_selection_path.is_empty():
+		push_error("Pfad zur Levelauswahl fehlt.")
+		return
+
+	MenuManager.clear_menus()
+	get_tree().change_scene_to_file(level_selection_path)
