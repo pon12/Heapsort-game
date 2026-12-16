@@ -1,189 +1,106 @@
 [gd_scene format=3 uid="uid://ciu1bp2sicbv4"]
 
-[ext_resource type="Script" uid="uid://0do7d8omt8lh" path="res://Scripte/settings.gd" id="1_gb0th"]
-[ext_resource type="Texture2D" uid="uid://cqomihly7iu1x" path="res://Assets/UI/Hintergrund.png" id="2_y5ll0"]
-[ext_resource type="Theme" path="res://Assets/UI/Menue/menue_theme.tres" id="menue_theme"]
+[ext_resource type="Script" uid="uid://dx4tqtruamch" path="res://Scripte/guide.gd" id="1_gb0th"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_0h2ro"]
-font_size = 30
-font_color = Color(0.98, 0.949, 0.91, 1)
-outline_size = 8
-outline_color = Color(0.11, 0.078, 0.047, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_yux83"]
-font_size = 19
-font_color = Color(0.98, 0.949, 0.91, 1)
-outline_size = 6
-outline_color = Color(0.11, 0.078, 0.047, 1)
-
-[node name="Settings" type="Window" unique_id=253413779 node_paths=PackedStringArray("screen_mode_button", "mute_button", "song_button", "music_slider", "music_spinbox", "sfx_slider", "sfx_spinbox")]
-oversampling_override = 1.0
-title = "Einstellungen"
-initial_position = 4
-size = Vector2i(1000, 600)
-transient = true
-unresizable = true
-borderless = true
-content_scale_mode = 1
-content_scale_aspect = 4
-accessibility_name = "Einstellungen"
-script = ExtResource("1_gb0th")
-screen_mode_button = NodePath("Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/ScreenMode/OptionButton")
-mute_button = NodePath("Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/MuteButton")
-song_button = NodePath("Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Background_Music/OptionButton")
-music_slider = NodePath("Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Music_Strength/HBoxContainer/HSlider")
-music_spinbox = NodePath("Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Music_Strength/HBoxContainer/SpinBox")
-sfx_slider = NodePath("Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Effect_Strength/HBoxContainer/HSlider")
-sfx_spinbox = NodePath("Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Effect_Strength/HBoxContainer/SpinBox")
-theme = ExtResource("menue_theme")
-
-[node name="Control" type="TextureRect" parent="." unique_id=653456100]
+[node name="Guide" type="Control" unique_id=2070286209]
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_right = -1152.0
+offset_bottom = -648.0
 grow_horizontal = 2
 grow_vertical = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-texture = ExtResource("2_y5ll0")
-expand_mode = 1
+script = ExtResource("1_gb0th")
 
-[node name="Label" type="Label" parent="Control" unique_id=1528509172]
-layout_mode = 0
-offset_left = 385.0
-offset_top = 126.0
-offset_right = 584.0
-offset_bottom = 168.0
-text = "Einstellungen"
-label_settings = SubResource("LabelSettings_0h2ro")
-horizontal_alignment = 1
-
-[node name="CenterContainer" type="CenterContainer" parent="Control" unique_id=2007593097]
+[node name="Hintergrund" type="TextureRect" parent="." unique_id=410490764]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 146.0
-offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Rahmen" type="PanelContainer" parent="." unique_id=948557084]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Control/CenterContainer" unique_id=997455665]
-custom_minimum_size = Vector2(500, 300)
+[node name="Inhalt" type="MarginContainer" parent="Rahmen" unique_id=889687303]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="VBox" type="VBoxContainer" parent="Rahmen/Inhalt" unique_id=489815]
 layout_mode = 2
 
-[node name="ScrollContainer" type="ScrollContainer" parent="Control/CenterContainer/VBoxContainer" unique_id=104643345]
+[node name="Titel" type="Label" parent="Rahmen/Inhalt/VBox" unique_id=1856196258]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BilderBox" type="HBoxContainer" parent="Rahmen/Inhalt/VBox" unique_id=459950320]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Control/CenterContainer/VBoxContainer/ScrollContainer" unique_id=2060583347]
+[node name="BildVor" type="TextureRect" parent="Rahmen/Inhalt/VBox/BilderBox" unique_id=1606606152]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+expand_mode = 1
+stretch_mode = 5
 
-[node name="ScreenMode" type="HBoxContainer" parent="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1521816836]
+[node name="Pfeil" type="Label" parent="Rahmen/Inhalt/VBox/BilderBox" unique_id=567778669]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
-
-[node name="Label" type="Label" parent="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/ScreenMode" unique_id=532438274]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Bildschirm Modus"
-label_settings = SubResource("LabelSettings_yux83")
+theme_override_font_sizes/font_size = 80
+text = "→"
 horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="OptionButton" type="OptionButton" parent="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/ScreenMode" unique_id=1786590615]
+[node name="BildNach" type="TextureRect" parent="Rahmen/Inhalt/VBox/BilderBox" unique_id=2098815114]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-selected = 0
-item_count = 2
-popup/item_0/text = "Fenster"
-popup/item_0/id = 0
-popup/item_1/text = "Full-Screen"
-popup/item_1/id = 1
+expand_mode = 1
+stretch_mode = 5
 
-[node name="Background_Music" type="HBoxContainer" parent="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1833615194]
+[node name="Text" type="RichTextLabel" parent="Rahmen/Inhalt/VBox" unique_id=400156801]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+
+[node name="Leiste" type="HBoxContainer" parent="Rahmen/Inhalt/VBox" unique_id=417570916]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Background_Music" unique_id=1770573810]
+[node name="ZurueckButton" type="Button" parent="Rahmen/Inhalt/VBox/Leiste" unique_id=336549328]
+unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
-text = "Hintergrundmusik"
-label_settings = SubResource("LabelSettings_yux83")
-horizontal_alignment = 1
+text = "Zurück"
 
-[node name="OptionButton" type="OptionButton" parent="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Background_Music" unique_id=1523860412]
-layout_mode = 2
-size_flags_horizontal = 3
-selected = 0
-item_count = 2
-popup/item_0/text = "Platzhalter 1"
-popup/item_0/id = 0
-popup/item_1/text = "Platzhalter 2"
-popup/item_1/id = 1
-
-[node name="Music_Strength" type="HBoxContainer" parent="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=999378754]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Music_Strength" unique_id=1211311571]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Musik-Lautstärke"
-label_settings = SubResource("LabelSettings_yux83")
-horizontal_alignment = 1
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Music_Strength" unique_id=890645617]
+[node name="SeitenLabel" type="Label" parent="Rahmen/Inhalt/VBox/Leiste" unique_id=1967048772]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="SpinBox" type="SpinBox" parent="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Music_Strength/HBoxContainer" unique_id=1801596049]
-layout_mode = 2
-value = 50.0
-
-[node name="HSlider" type="HSlider" parent="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Music_Strength/HBoxContainer" unique_id=748725152]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 4
-value = 50.0
-
-[node name="Effect_Strength" type="HBoxContainer" parent="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1331074218]
+[node name="WeiterButton" type="Button" parent="Rahmen/Inhalt/VBox/Leiste" unique_id=2140732734]
+unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Effect_Strength" unique_id=1286639610]
+[node name="UeberspringenButton" type="Button" parent="Rahmen/Inhalt/VBox/Leiste" unique_id=760294528]
+unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
-text = "Soundeffekt-Lautstärke"
-label_settings = SubResource("LabelSettings_yux83")
-horizontal_alignment = 1
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Effect_Strength" unique_id=88446024]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="SpinBox" type="SpinBox" parent="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Effect_Strength/HBoxContainer" unique_id=1780604771]
-layout_mode = 2
-value = 50.0
-
-[node name="HSlider" type="HSlider" parent="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Effect_Strength/HBoxContainer" unique_id=1305865905]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 4
-value = 50.0
-
-[node name="MuteButton" type="CheckBox" parent="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=992005127]
-layout_mode = 2
-text = "Musik Stummschalten"
-alignment = 1
-icon_alignment = 1
-
-[node name="button_save_exit" type="Button" parent="Control/CenterContainer/VBoxContainer" unique_id=2077763920]
-layout_mode = 2
-text = "Speichern und Verlassen"
-
-[connection signal="close_requested" from="." to="." method="_on_close_requested"]
-[connection signal="item_selected" from="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/ScreenMode/OptionButton" to="." method="on_window_screen_setting"]
-[connection signal="item_selected" from="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Background_Music/OptionButton" to="." method="_on_song_selected"]
-[connection signal="value_changed" from="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Music_Strength/HBoxContainer/HSlider" to="." method="_on_music_slider_value_changed"]
-[connection signal="value_changed" from="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Effect_Strength/HBoxContainer/SpinBox" to="." method="_on_music_spinbox_value_changed"]
-[connection signal="value_changed" from="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Effect_Strength/HBoxContainer/SpinBox" to="." method="_on_sfx_spinbox_value_changed"]
-[connection signal="value_changed" from="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Effect_Strength/HBoxContainer/HSlider" to="." method="_on_sfx_slider_value_changed"]
-[connection signal="toggled" from="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/MuteButton" to="." method="_on_mute_button_toggled"]
-[connection signal="pressed" from="Control/CenterContainer/VBoxContainer/button_save_exit" to="." method="on_button_save_exit_pressed"]
+text = "Überspringen"
