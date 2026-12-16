@@ -82,7 +82,6 @@ edge_frames = SubResource("SpriteFrames_nuh55")
 edge_thickness = 100.0
 
 [node name="ArrayView" type="Node2D" parent="." unique_id=813461971]
-visible = false
 position = Vector2(1, -283)
 script = ExtResource("4_hxg46")
 font_size = 26
@@ -101,16 +100,15 @@ offset_right = -575.0
 offset_bottom = -323.0
 heapsort = NodePath("../HeapSort")
 
-[node name="HintLabel" type="Label" parent="HeapsortMainUI/VBoxContainer" unique_id=529117272 node_paths=PackedStringArray("heap_sort", "heap_tree")]
+[node name="HintLabel" type="Label" parent="HeapsortMainUI/VBoxContainer" parent_id_path=PackedInt32Array(1254715391, 1227982092) index="7" unique_id=529117272 node_paths=PackedStringArray("heap_sort", "heap_tree")]
+custom_minimum_size = Vector2(330, 0)
 layout_mode = 2
+theme_type_variation = &"HinweisLabel"
 script = ExtResource("14_dbq7l")
 heap_sort = NodePath("../../../HeapSort")
 heap_tree = NodePath("../../../HeapTree")
-theme_type_variation = &"HinweisLabel"
-custom_minimum_size = Vector2(330, 0)
 
 [node name="PauseMenu" parent="." unique_id=715388355 instance=ExtResource("14_11r03")]
 level_selection_path = "uid://dv5rajqbrad12"
 
 [editable path="HeapsortMainUI"]
-
