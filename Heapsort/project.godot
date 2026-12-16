@@ -41,3 +41,7 @@ window/stretch/aspect="expand"
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+
+[gui]
+
+theme/custom_font="res://Assets/Fonts/Baloo2-SemiBold.ttf"
