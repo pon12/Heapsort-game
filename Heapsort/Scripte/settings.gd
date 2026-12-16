@@ -9,8 +9,7 @@ extends Window
 @export var sfx_spinbox: SpinBox
 
 ## Wie viele Songs die aufgeklappte Liste zeigt, der Rest wird gescrollt.
-## Ein halber Eintrag am Ende zeigt, dass es weitergeht.
-const SICHTBARE_SONGS: float = 3.5
+const SICHTBARE_SONGS: float = 4.0
 
 func _ready() -> void:
 	match_config()
@@ -73,8 +72,11 @@ func begrenze_song_liste() -> void:
 	if popup.item_count == 0:
 		return
 	popup.max_size = Vector2i.ZERO # erst ohne Grenze messen
-	var eintrag_hoehe: float = popup.get_contents_minimum_size().y / popup.item_count
-	popup.max_size = Vector2i(16384, int(eintrag_hoehe * SICHTBARE_SONGS))
+	# Innenrand oben/unten der Liste getrennt rechnen, sonst fehlt unten ein Stück
+	var panel: StyleBox = popup.get_theme_stylebox("panel")
+	var rand: float = panel.get_margin(SIDE_TOP) + panel.get_margin(SIDE_BOTTOM)
+	var eintrag_hoehe: float = (popup.get_contents_minimum_size().y - rand) / popup.item_count
+	popup.max_size = Vector2i(16384, ceili(eintrag_hoehe * SICHTBARE_SONGS + rand) + 4)
 
 func _on_song_selected(index: int) -> void:
 	MusicManager.waehle_song(index)

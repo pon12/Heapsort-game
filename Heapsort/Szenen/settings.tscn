@@ -17,6 +17,7 @@ outline_size = 6
 outline_color = Color(0.11, 0.078, 0.047, 1)
 
 [node name="Settings" type="Window" unique_id=253413779 node_paths=PackedStringArray("screen_mode_button", "mute_button", "song_button", "music_slider", "music_spinbox", "sfx_slider", "sfx_spinbox")]
+transparent_bg = true
 oversampling_override = 1.0
 title = "Einstellungen"
 initial_position = 4
@@ -24,6 +25,7 @@ size = Vector2i(1000, 600)
 transient = true
 unresizable = true
 borderless = true
+transparent = true
 content_scale_mode = 1
 content_scale_aspect = 4
 accessibility_name = "Einstellungen"
@@ -93,6 +95,8 @@ horizontal_alignment = 1
 [node name="OptionButton" type="OptionButton" parent="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/ScreenMode" unique_id=1786590615]
 layout_mode = 2
 size_flags_horizontal = 3
+text_overrun_behavior = 3
+fit_to_longest_item = false
 selected = 0
 item_count = 2
 popup/item_0/text = "Fenster"
@@ -113,6 +117,8 @@ horizontal_alignment = 1
 [node name="OptionButton" type="OptionButton" parent="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/Background_Music" unique_id=1523860412]
 layout_mode = 2
 size_flags_horizontal = 3
+text_overrun_behavior = 3
+fit_to_longest_item = false
 selected = 0
 item_count = 2
 popup/item_0/text = "Platzhalter 1"

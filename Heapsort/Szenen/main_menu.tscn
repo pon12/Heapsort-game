@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://th13es3s8454" path="res://Assets/UI/clicked/Credits_clicked.png" id="12_rcdu7"]
 [ext_resource type="Texture2D" uid="uid://cpsebpfic1oxj" path="res://Assets/UI/hover/Quit_hover.png" id="13_afyjs"]
 [ext_resource type="Texture2D" uid="uid://djwsv6wfqo5by" path="res://Assets/UI/clicked/Quit_clicked.png" id="15_n2alw"]
+[ext_resource type="Texture2D" path="res://Assets/UI/hintergrund_menue_blur.png" id="bg_blur"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4uee2"]
 texture = ExtResource("4_w86pg")
@@ -83,6 +84,20 @@ script = ExtResource("1_0mtuo")
 level_selection_path = "uid://dv5rajqbrad12"
 settings = NodePath("Settings")
 credits = NodePath("Credits")
+
+[node name="Hintergrund" type="CanvasLayer" parent="." unique_id=1402266871]
+layer = -10
+
+[node name="Bild" type="TextureRect" parent="Hintergrund" unique_id=1958823430]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("bg_blur")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="Settings" parent="." unique_id=253413779 instance=ExtResource("2_d4h0r")]
 visible = false
