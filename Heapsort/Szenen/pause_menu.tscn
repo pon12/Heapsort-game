@@ -54,6 +54,51 @@ texture = ExtResource("10_8d6hx")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_v1xl7"]
 texture = ExtResource("11_ufep0")
 
+[sub_resource type="StyleBoxTexture" id="Win_5qyby"]
+content_margin_left = 62.0
+content_margin_right = 14.0
+texture = ExtResource("3_55rjw")
+
+[sub_resource type="StyleBoxTexture" id="Win_2ltgk"]
+content_margin_left = 62.0
+content_margin_right = 14.0
+texture = ExtResource("4_mhu3n")
+
+[sub_resource type="StyleBoxTexture" id="Win_x22qq"]
+content_margin_left = 62.0
+content_margin_right = 14.0
+texture = ExtResource("5_5blef")
+
+[sub_resource type="StyleBoxTexture" id="Win_yydui"]
+content_margin_left = 62.0
+content_margin_right = 14.0
+texture = ExtResource("6_yydui")
+
+[sub_resource type="StyleBoxTexture" id="Win_4uryn"]
+content_margin_left = 62.0
+content_margin_right = 14.0
+texture = ExtResource("7_57hc3")
+
+[sub_resource type="StyleBoxTexture" id="Win_57hc3"]
+content_margin_left = 62.0
+content_margin_right = 14.0
+texture = ExtResource("8_4uryn")
+
+[sub_resource type="StyleBoxTexture" id="Win_b6w4c"]
+content_margin_left = 62.0
+content_margin_right = 14.0
+texture = ExtResource("9_jplsy")
+
+[sub_resource type="StyleBoxTexture" id="Win_wccvr"]
+content_margin_left = 62.0
+content_margin_right = 14.0
+texture = ExtResource("10_8d6hx")
+
+[sub_resource type="StyleBoxTexture" id="Win_v1xl7"]
+content_margin_left = 62.0
+content_margin_right = 14.0
+texture = ExtResource("11_ufep0")
+
 [node name="PauseMenu" type="CanvasLayer" unique_id=715388355]
 process_mode = 3
 script = ExtResource("1_gewvb")
@@ -325,7 +370,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.5882353)
+color = Color(0, 0, 0, 0.5019608)
 
 [node name="Background" type="TextureRect" parent="WinPopup" unique_id=2044688423]
 layout_mode = 1
@@ -339,6 +384,7 @@ offset_bottom = -89.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(1.2, 1.2)
+mouse_filter = 2
 texture = ExtResource("17_57hc3")
 expand_mode = 1
 stretch_mode = 5
@@ -350,38 +396,62 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -4.0
-offset_top = -56.5
-offset_right = 4.0
-offset_bottom = 56.5
+offset_left = -20.0
+offset_top = -105.0
+offset_right = 20.0
+offset_bottom = -95.0
 grow_horizontal = 2
-grow_vertical = 2
-pivot_offset = Vector2(-200, 200)
-pivot_offset_ratio = Vector2(-200, 200)
-theme_override_constants/separation = 15
-alignment = 1
+grow_vertical = 1
+theme_override_constants/separation = 10
 
 [node name="Title" type="Label" parent="WinPopup/VBoxContainer" unique_id=97852826]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.23137255, 0.14117648, 0.09411765, 1)
+theme_override_font_sizes/font_size = 26
 text = "Level abgeschlossen!"
+horizontal_alignment = 1
 
 [node name="MessageLabel" type="Label" parent="WinPopup/VBoxContainer" unique_id=1214340057]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.23137255, 0.14117648, 0.09411765, 1)
+theme_override_font_sizes/font_size = 18
 text = "Glückwunsch du hast das Level geschafft!"
+horizontal_alignment = 1
 
 [node name="CounterLabel" type="Label" parent="WinPopup/VBoxContainer" unique_id=1719075082]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.23137255, 0.14117648, 0.09411765, 1)
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
 
 [node name="NextButton" type="Button" parent="WinPopup/VBoxContainer" unique_id=555078209]
 layout_mode = 2
+custom_minimum_size = Vector2(275, 55)
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("Win_5qyby")
+theme_override_styles/pressed = SubResource("Win_2ltgk")
+theme_override_styles/hover = SubResource("Win_x22qq")
 text = "Nächstes Level"
 
 [node name="RetryButton" type="Button" parent="WinPopup/VBoxContainer" unique_id=1214422678]
 layout_mode = 2
+custom_minimum_size = Vector2(275, 55)
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("Win_yydui")
+theme_override_styles/pressed = SubResource("Win_4uryn")
+theme_override_styles/hover = SubResource("Win_57hc3")
 text = "Level erneut spielen"
 
 [node name="LevelSelectionButton" type="Button" parent="WinPopup/VBoxContainer" unique_id=318839555]
 layout_mode = 2
+custom_minimum_size = Vector2(275, 55)
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("Win_b6w4c")
+theme_override_styles/pressed = SubResource("Win_wccvr")
+theme_override_styles/hover = SubResource("Win_v1xl7")
 text = "Zur Levelauswahl"
 
 [connection signal="pressed" from="Overlay/GridContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
