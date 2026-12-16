@@ -74,27 +74,30 @@ offset_bottom = 244.0
 
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=439012218]
 layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 6
 
 [node name="Backward" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=453191614]
+custom_minimum_size = Vector2(50, 25)
 layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Schritt zurück (Pfeil links)"
 theme = SubResource("Theme_8p706")
-text = "            "
 
-[node name="Forward" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=771150337]
+[node name="AutoAlgo" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=98197699]
+custom_minimum_size = Vector2(38, 38)
 layout_mode = 2
-theme = SubResource("Theme_mt66j")
-text = "            "
-
-[node name="AutoAlgo" type="Button" parent="VBoxContainer" unique_id=98197699]
-layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Automatisch sortieren (Leertaste)"
 theme = SubResource("Theme_ut7yl")
 toggle_mode = true
 
-text = ""
-size_flags_horizontal = 0
-tooltip_text = "Automatisch sortieren / anhalten"
-custom_minimum_size = Vector2(150, 0)
-text = " "
+[node name="Forward" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=771150337]
+custom_minimum_size = Vector2(50, 25)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Schritt vor (Pfeil rechts)"
+theme = SubResource("Theme_mt66j")
 
 [node name="AutoAlgoSpeed" type="HSlider" parent="VBoxContainer" unique_id=1111575505]
 layout_mode = 2
@@ -150,19 +153,23 @@ mouse_filter = 2
 texture = ExtResource("mistel_box")
 expand_mode = 1
 
-[node name="PauseHintLabel" type="Label" parent="." unique_id=581776218]
+[node name="PauseHintLabel" type="RichTextLabel" parent="." unique_id=581776218]
 layout_mode = 0
-offset_left = 805.0
-offset_top = 160.0
-offset_right = 1050.0
-offset_bottom = 250.0
+offset_left = 806.0
+offset_top = 158.0
+offset_right = 1062.0
+offset_bottom = 246.0
 mouse_filter = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 18
-text = "ESC: Pause-Menü öffnen\nF: Baum heranzoomen"
-horizontal_alignment = 1
+theme_override_constants/table_h_separation = 6
+theme_override_constants/table_v_separation = 1
+theme_override_font_sizes/normal_font_size = 13
+bbcode_enabled = true
+text = "[b]ESC[/b] Pause-Menü"
+scroll_active = false
+autowrap_mode = 0
 vertical_alignment = 1
 
 [node name="Backward" type="Button" parent="." unique_id=1034591429]
@@ -195,6 +202,6 @@ text = " "
 
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/Backward" to="." method="on_backward_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/Forward" to="." method="on_forward_pressed"]
-[connection signal="toggled" from="VBoxContainer/AutoAlgo" to="." method="on_auto_algo_toggled"]
+[connection signal="toggled" from="VBoxContainer/HBoxContainer/AutoAlgo" to="." method="on_auto_algo_toggled"]
 [connection signal="value_changed" from="VBoxContainer/AutoAlgoSpeed" to="." method="on_auto_algo_speed_value_changed"]
 [connection signal="text_submitted" from="VBoxContainer/Numbers" to="." method="on_numbers_text_submitted"]

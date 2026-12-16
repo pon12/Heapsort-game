@@ -66,10 +66,10 @@ scale = Vector2(0.69, 0.69)
 texture = ExtResource("2_dbq7l")
 
 [node name="FokusKnopf" type="TextureButton" parent="Sprite2D" unique_id=1784403952]
-offset_left = -47.0
-offset_top = 269.0
-offset_right = 37.0
-offset_bottom = 353.0
+offset_left = -45.0
+offset_top = 286.0
+offset_right = 31.0
+offset_bottom = 362.0
 tooltip_text = "Baum hervorheben (F)"
 mouse_default_cursor_shape = 2
 ignore_texture_size = true

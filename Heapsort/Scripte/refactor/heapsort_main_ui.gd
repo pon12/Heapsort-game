@@ -2,12 +2,12 @@ extends Control
 
 @export var heapsort: HeapSort
 
-@onready var auto_algo: Button = $VBoxContainer/AutoAlgo
+@onready var auto_algo: Button = $VBoxContainer/HBoxContainer/AutoAlgo
 @onready var moves_label: Label = $VBoxContainer/MovesLabel
 @onready var errors_label: Label = $VBoxContainer/ErrorsLabel
 @onready var level_label: Label = $VBoxContainer/LevelLabel
 @onready var restart_button: Button = $RestartButton
-@onready var pause_hint_label: Label = $PauseHintLabel
+@onready var pause_hint_label: RichTextLabel = $PauseHintLabel
 
 func _ready() -> void:
 	if heapsort == null:
@@ -18,6 +18,7 @@ func _ready() -> void:
 		return
 	restart_button.visible = heapsort.level_mode
 	pause_hint_label.visible = true
+	pause_hint_label.text = steuerung_text()
 
 	restart_button.pressed.connect(on_restart_pressed)
 
@@ -44,7 +45,7 @@ func _ready() -> void:
 
 func hide_level_controls() -> void:
 	$VBoxContainer/HBoxContainer.hide()
-	$VBoxContainer/AutoAlgo.hide()
+	$VBoxContainer/HBoxContainer/AutoAlgo.hide()
 	$VBoxContainer/AutoAlgoSpeed.hide()
 	$VBoxContainer/Numbers.hide()
 
@@ -68,7 +69,8 @@ func on_auto_algo_toggled(toggled_on: bool) -> void:
 
 func on_auto_play_changed(running: bool) -> void:
 	auto_algo.set_pressed_no_signal(running)
-	auto_algo.text = "Stop" if running else "Start"
+	# Bild-Button: kein Text auf dem Keks, gedrückt = läuft gerade
+	auto_algo.tooltip_text = "Anhalten (Leertaste)" if running else "Automatisch sortieren (Leertaste)"
 
 
 func on_auto_algo_speed_value_changed(value: float) -> void:
@@ -105,3 +107,22 @@ func on_limits_changed(moves: int, max_moves: int, errors: int, max_errors: int)
 
 func on_restart_pressed() -> void:
 	heapsort.reset()
+
+
+## Tafel am Kamin: Steuerung in zwei Spalten (Taste | Wirkung).
+
+func steuerung_text() -> String:
+	var zeilen: Array[String] = [
+		taste("ESC", "Pause-Menü"),
+		taste("F", "Baum zoomen"),
+		taste("Leertaste", "Auto-Zug vor"),
+		taste("← / →", "1 Schritt zurück / weiter"),
+	]
+	var text := "[table=2]"
+	for zeile in zeilen:
+		text += zeile
+	return text + "[/table]"
+
+
+func taste(name: String, wirkung: String) -> String:
+	return "[cell]%s[/cell][cell] →  %s[/cell]" % [name, wirkung]
