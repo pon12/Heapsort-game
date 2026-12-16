@@ -1,9 +1,13 @@
 [gd_scene format=3 uid="uid://8okqc77v67a0"]
 
 [ext_resource type="Script" uid="uid://d0fllr4wl0fu6" path="res://Scripte/credits.gd" id="1_gcfnt"]
+[ext_resource type="Theme" path="res://Assets/UI/Menue/menue_theme.tres" id="menue_theme"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_0h2ro"]
 font_size = 30
+font_color = Color(0.98, 0.949, 0.91, 1)
+outline_size = 8
+outline_color = Color(0.11, 0.078, 0.047, 1)
 
 [node name="Credits" type="Window" unique_id=253413779]
 oversampling_override = 1.0
@@ -17,6 +21,7 @@ content_scale_mode = 1
 content_scale_aspect = 4
 accessibility_name = "Einstellungen"
 script = ExtResource("1_gcfnt")
+theme = ExtResource("menue_theme")
 
 [node name="Control" type="Panel" parent="." unique_id=909851582]
 anchors_preset = 15
@@ -42,6 +47,7 @@ grow_vertical = 2
 [node name="Panel" type="Panel" parent="Control/VBoxContainer" unique_id=1467519091]
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
+theme_type_variation = &"Kopfleiste"
 
 [node name="Label" type="Label" parent="Control/VBoxContainer/Panel" unique_id=1528509172]
 layout_mode = 1
@@ -79,6 +85,7 @@ horizontal_alignment = 1
 [node name="button_save_exit" type="Button" parent="Control/VBoxContainer" unique_id=726158560]
 layout_mode = 2
 text = "Zurück zum Hauptmenü"
+theme_type_variation = &"RoterButton"
 
 [connection signal="close_requested" from="." to="." method="_on_close_requested"]
 [connection signal="pressed" from="Control/VBoxContainer/button_save_exit" to="." method="on_button_save_exit_pressed"]

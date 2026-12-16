@@ -1,6 +1,58 @@
 [gd_scene format=3 uid="uid://d11jyp2y3aeva"]
 
 [ext_resource type="Script" uid="uid://m3ame2vsmbsd" path="res://Scripte/refactor/heapsort_main_ui.gd" id="1_iyoqn"]
+[ext_resource type="Theme" path="res://Assets/UI/HUD/hud_theme.tres" id="hud_theme"]
+[ext_resource type="Texture2D" uid="uid://chiyxmtdrocql" path="res://Assets/UI/base/Pfeil_zurück.png" id="2_8p706"]
+[ext_resource type="Texture2D" uid="uid://dffbwng6qpyfh" path="res://Assets/UI/hover/button zurück hover.png" id="2_27cat"]
+[ext_resource type="Texture2D" uid="uid://cx3pq234216fx" path="res://Assets/UI/hover/button vor hover.png" id="4_ss516"]
+[ext_resource type="Texture2D" uid="uid://b4l5o7o4rseny" path="res://Assets/UI/clicked/button zurück clicked.png" id="4_ut7yl"]
+[ext_resource type="Texture2D" uid="uid://cxhmlfhw0ag2b" path="res://Assets/UI/base/button vor.png" id="5_ut7yl"]
+[ext_resource type="Texture2D" uid="uid://ccskyf4b21i37" path="res://Assets/UI/clicked/button vor clicked.png" id="6_04d11"]
+[ext_resource type="Texture2D" uid="uid://bbrua7wgk0n10" path="res://Assets/UI/hover/algo play hover.png" id="8_guoe2"]
+[ext_resource type="Texture2D" uid="uid://doc60easyx8ps" path="res://Assets/UI/base/algo play.png" id="9_ro8fv"]
+[ext_resource type="Texture2D" uid="uid://biyjua7sm0xp0" path="res://Assets/UI/clicked/algo play clicked.png" id="10_ru1yw"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_27cat"]
+texture = ExtResource("2_27cat")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_08k2b"]
+texture = ExtResource("2_8p706")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t38u8"]
+texture = ExtResource("4_ut7yl")
+
+[sub_resource type="Theme" id="Theme_8p706"]
+Button/styles/hover = SubResource("StyleBoxTexture_27cat")
+Button/styles/normal = SubResource("StyleBoxTexture_08k2b")
+Button/styles/pressed = SubResource("StyleBoxTexture_t38u8")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ut7yl"]
+texture = ExtResource("4_ss516")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ss516"]
+texture = ExtResource("5_ut7yl")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_04d11"]
+texture = ExtResource("6_04d11")
+
+[sub_resource type="Theme" id="Theme_mt66j"]
+Button/styles/hover = SubResource("StyleBoxTexture_ut7yl")
+Button/styles/normal = SubResource("StyleBoxTexture_ss516")
+Button/styles/pressed = SubResource("StyleBoxTexture_04d11")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dn0hv"]
+texture = ExtResource("8_guoe2")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2f5hp"]
+texture = ExtResource("9_ro8fv")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_guoe2"]
+texture = ExtResource("10_ru1yw")
+
+[sub_resource type="Theme" id="Theme_ut7yl"]
+Button/styles/hover = SubResource("StyleBoxTexture_dn0hv")
+Button/styles/normal = SubResource("StyleBoxTexture_2f5hp")
+Button/styles/pressed = SubResource("StyleBoxTexture_guoe2")
 
 [node name="HeapsortMainUI" type="Control" unique_id=1254715391]
 visible = false
@@ -11,6 +63,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_iyoqn")
+theme = ExtResource("hud_theme")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1227982092]
 layout_mode = 0
@@ -24,26 +77,39 @@ layout_mode = 2
 
 [node name="Backward" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=453191614]
 layout_mode = 2
-text = "Zurück"
+theme = SubResource("Theme_8p706")
+text = "            "
 
 [node name="Forward" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=771150337]
 layout_mode = 2
-text = "Weiter"
+theme = SubResource("Theme_mt66j")
+text = "            "
 
 [node name="AutoAlgo" type="Button" parent="VBoxContainer" unique_id=98197699]
 layout_mode = 2
+theme = SubResource("Theme_ut7yl")
 toggle_mode = true
-text = "Start"
+
+text = ""
+size_flags_horizontal = 0
+tooltip_text = "Automatisch sortieren / anhalten"
+custom_minimum_size = Vector2(150, 0)
+text = " "
 
 [node name="AutoAlgoSpeed" type="HSlider" parent="VBoxContainer" unique_id=1111575505]
 layout_mode = 2
 min_value = 1.0
 max_value = 5.0
 value = 1.0
+custom_minimum_size = Vector2(150, 30)
+size_flags_horizontal = 0
+tooltip_text = "Geschwindigkeit"
 
 [node name="Numbers" type="LineEdit" parent="VBoxContainer" unique_id=1966533418]
 layout_mode = 2
 placeholder_text = "Beispiel: 1,2,3"
+custom_minimum_size = Vector2(150, 0)
+size_flags_horizontal = 0
 
 [node name="MovesLabel" type="Label" parent="VBoxContainer" unique_id=744152252]
 layout_mode = 2
@@ -65,6 +131,52 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 20
+
+[node name="RestartButton" type="Button" parent="." unique_id=1521941914]
+layout_mode = 0
+offset_left = 502.0
+offset_top = 397.0
+offset_right = 657.0
+offset_bottom = 428.0
+text = "Level neustarten"
+
+[node name="PauseHintLabel" type="Label" parent="." unique_id=581776218]
+layout_mode = 0
+offset_left = 829.0
+offset_top = 180.0
+offset_right = 1076.0
+offset_bottom = 255.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Drücke ESC um
+in das Pause-Menü zu gelangen"
+
+[node name="Backward" type="Button" parent="." unique_id=1034591429]
+layout_mode = 0
+offset_left = 842.0
+offset_top = 315.0
+offset_right = 909.0
+offset_bottom = 346.0
+theme = SubResource("Theme_8p706")
+text = "            "
+
+[node name="Forward" type="Button" parent="." unique_id=556434819]
+layout_mode = 0
+offset_left = 971.0
+offset_top = 315.0
+offset_right = 1045.0
+offset_bottom = 346.0
+theme = SubResource("Theme_mt66j")
+text = "            "
+
+[node name="AutoAlgo" type="Button" parent="." unique_id=907086763]
+layout_mode = 0
+offset_left = 913.0
+offset_top = 312.0
+offset_right = 971.0
+offset_bottom = 352.0
+theme = SubResource("Theme_ut7yl")
+toggle_mode = true
+text = " "
 
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/Backward" to="." method="on_backward_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/Forward" to="." method="on_forward_pressed"]
