@@ -37,10 +37,12 @@ func _ready() -> void:
 	guide.hide()
 	settings.hide()
 	limit_popup.hide()
+	win_popup.hide()
 
 	# Bisherige Signalverbindungen
 	settings.visibility_changed.connect(_on_settings_visibility_changed)
 	guide.get_node("VBoxContainer/BackButton").pressed.connect(_on_guide_back_button_pressed)
+	guide.get_node("VBoxContainer/ReplayGuideButton").pressed.connect(_on_replay_guide_pressed)
 
 	heap_sort.phase_changed.connect(_on_phase_changed)
 	heap_sort.hint_changed.connect(_on_hint_changed)
@@ -61,7 +63,6 @@ func _ready() -> void:
 
 		limit_main_menu_button.text = "   Levelauswahl"
 
-		win_popup.hide()
 
 	heap_sort.finished.connect(_on_level_finished)
 
@@ -70,12 +71,14 @@ func _ready() -> void:
 	win_selection_button.pressed.connect(_on_main_menu_button_pressed)
 
 func _input(event: InputEvent) -> void:
+	if GuideManager.is_open():
+		return
+
 	if event.is_action_pressed("ui_cancel"):
 		if win_popup.visible:
 			get_viewport().set_input_as_handled()
 			return
 
-		# ESC darf das Limit-Popup nicht schliessen.
 		if limit_popup.visible or heap_sort.limit_locked:
 			get_viewport().set_input_as_handled()
 			return
@@ -88,7 +91,6 @@ func _input(event: InputEvent) -> void:
 			MenuManager.go_back()
 
 		get_viewport().set_input_as_handled()
-
 
 func pausieren() -> void:
 	if heap_sort.limit_locked:
@@ -277,3 +279,6 @@ func _on_next_level_pressed() -> void:
 	get_tree().paused = false
 
 	get_tree().change_scene_to_file(next_path)
+
+func _on_replay_guide_pressed() -> void:
+	GuideManager.open_guide()
