@@ -23,7 +23,7 @@ const SEITEN: Array[Dictionary] = [
 	{
 		"titel": "WILLKOMMEN IM HEAPSORT-WEIHNACHTSZIMMER!",
 		"bild": "seite_1_2_zimmer.png",
-		"text": "Der Weihnachtsbaum auf der linken Seite zeigt dir die Zahlen als Kugeln an, welche zu sortieren sind. Oben an der Wand hängen die Socken, die das Array abbilden. Sie dienen nur der Anschauung und sind kein Bedienelement. Gewerkelt wird einzig und allein am Baum."
+		"text": "Der Weihnachtsbaum auf der linken Seite zeigt dir die Zahlen als Kugeln an, welche zu sortieren sind. Rechts am Kamin hängen die Socken, die das Array abbilden. Sie dienen nur der Anschauung und sind kein Bedienelement. Gewerkelt wird einzig und allein am Baum."
 	},
 	{
 		"titel": "WAS IST HEAPSORT?",
@@ -167,22 +167,19 @@ Am Ende steht alles von klein nach groß in den Socken."""
 • Jedes Level hat feste Vorgaben. Je nach Level baust du nur den Heap auf oder sortierst den ganzen Baum.
 • Die Kugeln unterscheiden sich in Zahl, Farbe und später auch in der Größe. 
 • Welche Farbe mehr zählt, steht direkt am Baum. Die Farbe geht immer vor der Zahl.
-• Jede Farbe hat ein Symbol (wie bei Spielkarten), damit du die Kugeln auch ohne Farbsehen unterscheiden kannst.
 • Das Tauschen zweier Kugeln ist ein Zug. Der letzte Tausch jeder Phase zählt nicht mit. In schweren Leveln sind die Züge begrenzt."""
 	},
 	{
 		"titel": "DIE EINSTELLUNGEN",
 		"bild": "seite_20_einstellungen.png",
 		"text": """• [b]Bildschirm Modus:[/b] Wähle, ob das Spiel im Fenster oder im Vollbild läuft.
-• [b]Hintergrundmusik:[/b] Wähle den Song, der im Hintergrund läuft.
-• [b]Musik-Lautstärke:[/b] Stelle ein, wie laut die Musik ist. Nutze den Regler oder gib einen Wert ein.
-• [b]Soundeffekt-Lautstärke:[/b] Stelle die Lautstärke der Effekte ein, z. B. beim Tauschen von Kugeln.
-• [b]Musik stummschalten:[/b] Schaltet die Musik aus. Die Soundeffekte bleiben an.
+• [b]Hintergrundmusik:[/b] Wähle den Song, der im Hintergrund läuft und passe die Lautstärke an.
+• [b]Hinweistexte:[/b]Hier kannst du auch die Hinweisbox neben dem Baum ausblenden.
 • [b]Speichern und Verlassen:[/b] Speichert deine Einstellungen und bringt dich zurück."""
 	},
 	{
 		"titel": "BEREIT?",
-		"bild": "",
+		"bild": "Grunwald.jpg",
 		"v": "mitte",
 		"text": "Dann viel Spaß beim Sortieren!"
 	},
