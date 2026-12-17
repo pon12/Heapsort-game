@@ -81,6 +81,7 @@ func _ready() -> void:
 	add_child(timer)
 	initialized = true
 	reset_limits()
+	SettingsStartup.fehlerlimit_geaendert.connect(func(_aus: bool) -> void: aktualisiere_fehlerlimit())
 	if load_on_ready:
 		load_from_inspector.call_deferred()
 
@@ -474,9 +475,20 @@ func reset_limits() -> void:
 		error_limit = max_errors
 	else:
 		move_limit = required_moves
-		error_limit = maxi(0, int(
-			SettingsStartup.get_setting("gameplay", "error_limit", 3)
-		))
+		error_limit = freies_fehlerlimit()
+
+
+func freies_fehlerlimit() -> int:
+	if SettingsStartup.fehlerlimit_aus():
+		return -1
+	return maxi(0, int(SettingsStartup.get_setting("gameplay", "error_limit", 3)))
+
+
+func aktualisiere_fehlerlimit() -> void:
+	if level_mode:
+		return
+	error_limit = freies_fehlerlimit()
+	limits_changed.emit(moves_used, move_limit, errors_used, error_limit)
 
 func check_limits() -> void:
 	if not challenge_mode or limit_locked or is_finished():

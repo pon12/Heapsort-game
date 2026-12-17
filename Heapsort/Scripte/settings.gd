@@ -8,6 +8,8 @@ extends Window
 @export var sfx_slider: HSlider
 @export var sfx_spinbox: SpinBox
 @export var hint_button: CheckBox
+@export var fehler_button: CheckBox
+@export var fehler_spinbox: SpinBox
 
 const SICHTBARE_SONGS: float = 4.0
 
@@ -26,6 +28,11 @@ func match_config() -> void:
 	mute_button.set_pressed_no_signal(muted)
 	if hint_button != null:
 		hint_button.set_pressed_no_signal(SettingsStartup.hinweise_aus())
+	if fehler_button != null:
+		fehler_button.set_pressed_no_signal(SettingsStartup.fehlerlimit_aus())
+	if fehler_spinbox != null:
+		fehler_spinbox.set_value_no_signal(float(SettingsStartup.get_setting("gameplay", "error_limit", 3)))
+		fehler_spinbox.editable = not SettingsStartup.fehlerlimit_aus()
 	lade_songs()
 	var volume: float = float(SettingsStartup.get_setting("audio", "volume", 50.0))
 	music_slider.set_value_no_signal(volume)
@@ -55,6 +62,14 @@ func on_window_screen_setting(index: int) -> void:
 
 func _on_hint_button_toggled(toggled_on: bool) -> void:
 	SettingsStartup.setze_hinweise_aus(toggled_on)
+
+func _on_fehler_button_toggled(toggled_on: bool) -> void:
+	SettingsStartup.setze_fehlerlimit_aus(toggled_on)
+	if fehler_spinbox != null:
+		fehler_spinbox.editable = not toggled_on
+
+func _on_fehler_spinbox_value_changed(value: float) -> void:
+	SettingsStartup.setze_fehlerlimit(int(value))
 
 func _on_mute_button_toggled(toggled_on: bool) -> void:
 	SettingsStartup.set_setting("audio", "muted", toggled_on)

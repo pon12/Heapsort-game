@@ -1,6 +1,7 @@
 extends Node
 
 signal hinweise_geaendert(aus: bool)
+signal fehlerlimit_geaendert(aus: bool)
 
 const PATH: String = "user://settings.cfg"
 
@@ -47,6 +48,17 @@ func hinweise_aus() -> bool:
 func setze_hinweise_aus(aus: bool) -> void:
 	set_setting("gameplay", "hinweise_aus", aus)
 	hinweise_geaendert.emit(aus)
+
+func fehlerlimit_aus() -> bool:
+	return bool(get_setting("gameplay", "fehlerlimit_aus", false))
+
+func setze_fehlerlimit_aus(aus: bool) -> void:
+	set_setting("gameplay", "fehlerlimit_aus", aus)
+	fehlerlimit_geaendert.emit(aus)
+
+func setze_fehlerlimit(wert: int) -> void:
+	set_setting("gameplay", "error_limit", wert)
+	fehlerlimit_geaendert.emit(fehlerlimit_aus())
 
 func save_settings() -> void:
 	var error: Error = config.save(PATH)
