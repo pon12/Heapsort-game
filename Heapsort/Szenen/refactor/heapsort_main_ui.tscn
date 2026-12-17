@@ -105,9 +105,9 @@ theme_fertig = SubResource("Theme_fertig")
 [node name="Leiste" type="HBoxContainer" parent="." unique_id=1450011201]
 layout_mode = 0
 offset_left = 44.0
-offset_top = 4.0
+offset_top = 0.0
 offset_right = 1108.0
-offset_bottom = 60.0
+offset_bottom = 64.0
 mouse_filter = 2
 theme_override_constants/separation = 64
 
@@ -152,9 +152,9 @@ theme = SubResource("Theme_mt66j")
 
 [node name="SpeedGruppe" type="VBoxContainer" parent="Leiste" unique_id=1450011202]
 layout_mode = 2
-size_flags_vertical = 4
+size_flags_vertical = 0
 mouse_filter = 2
-theme_override_constants/separation = 0
+theme_override_constants/separation = -2
 
 [node name="SpeedLabel" type="Label" parent="Leiste/SpeedGruppe" unique_id=1101902211]
 layout_mode = 2
@@ -174,9 +174,9 @@ value = 1.0
 
 [node name="NumbersGruppe" type="VBoxContainer" parent="Leiste" unique_id=1450011203]
 layout_mode = 2
-size_flags_vertical = 4
+size_flags_vertical = 0
 mouse_filter = 2
-theme_override_constants/separation = 0
+theme_override_constants/separation = -2
 
 [node name="NumbersLabel" type="Label" parent="Leiste/NumbersGruppe" unique_id=1101902212]
 layout_mode = 2
