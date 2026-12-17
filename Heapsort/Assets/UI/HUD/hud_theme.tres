@@ -1,18 +1,15 @@
 [gd_resource type="Theme" format=3 uid="uid://blnvj3pwtt05m"]
 
-; HUD-Theme fuer die Spielszene. Nur Optik. Haengt an HeapsortMainUI.
-; Typ-Variante HinweisLabel = Teig-Zettel fuer den Hinweistext.
+[ext_resource type="Texture2D" uid="uid://cphh4yadb3hya" path="res://Assets/UI/HUD/slider_knopf_disabled.png" id="knopf_disabled"]
+[ext_resource type="Texture2D" uid="uid://bugvmqua7rkp4" path="res://Assets/UI/HUD/slider_knopf.png" id="kugel"]
+[ext_resource type="Texture2D" uid="uid://bhin0a3l4qn87" path="res://Assets/UI/HUD/slider_knopf_hover.png" id="kugel_hover"]
 
-[ext_resource type="Texture2D" path="res://Assets/UI/HUD/slider_knopf.png" id="kugel"]
-[ext_resource type="Texture2D" path="res://Assets/UI/HUD/slider_knopf_hover.png" id="kugel_hover"]
-[ext_resource type="Texture2D" path="res://Assets/UI/HUD/slider_knopf_disabled.png" id="knopf_disabled"]
-
-[sub_resource type="StyleBoxFlat" id="Btn_normal"]
+[sub_resource type="StyleBoxFlat" id="Btn_disabled"]
 content_margin_left = 10.0
 content_margin_top = 5.0
 content_margin_right = 10.0
 content_margin_bottom = 5.0
-bg_color = Color(0.337, 0.478, 0.298, 1)
+bg_color = Color(0.545, 0.561, 0.525, 1)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
@@ -22,6 +19,22 @@ corner_radius_top_left = 20
 corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="Fokus"]
+draw_center = false
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.941, 0.722, 0.29, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+expand_margin_left = 3.0
+expand_margin_top = 3.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
 
 [sub_resource type="StyleBoxFlat" id="Btn_hover"]
 content_margin_left = 10.0
@@ -55,12 +68,12 @@ corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 
-[sub_resource type="StyleBoxFlat" id="Btn_disabled"]
+[sub_resource type="StyleBoxFlat" id="Btn_normal"]
 content_margin_left = 10.0
 content_margin_top = 5.0
 content_margin_right = 10.0
 content_margin_bottom = 5.0
-bg_color = Color(0.545, 0.561, 0.525, 1)
+bg_color = Color(0.337, 0.478, 0.298, 1)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
@@ -70,22 +83,6 @@ corner_radius_top_left = 20
 corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
-
-[sub_resource type="StyleBoxFlat" id="Fokus"]
-draw_center = false
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.941, 0.722, 0.29, 1)
-corner_radius_top_left = 22
-corner_radius_top_right = 22
-corner_radius_bottom_right = 22
-corner_radius_bottom_left = 22
-expand_margin_left = 3.0
-expand_margin_top = 3.0
-expand_margin_right = 3.0
-expand_margin_bottom = 3.0
 
 [sub_resource type="StyleBoxEmpty" id="Leer"]
 
@@ -187,8 +184,8 @@ Button/styles/normal = SubResource("Btn_normal")
 Button/styles/pressed = SubResource("Btn_pressed")
 HBoxContainer/constants/separation = 6
 HSlider/icons/grabber = ExtResource("kugel")
-HSlider/icons/grabber_highlight = ExtResource("kugel_hover")
 HSlider/icons/grabber_disabled = ExtResource("knopf_disabled")
+HSlider/icons/grabber_highlight = ExtResource("kugel_hover")
 HSlider/styles/focus = SubResource("Leer")
 HSlider/styles/grabber_area = SubResource("Slider_fuellung")
 HSlider/styles/grabber_area_highlight = SubResource("Slider_fuellung")

@@ -1,63 +1,13 @@
 [gd_resource type="Theme" format=3 uid="uid://b7gylcynpjgi8"]
 
-; Menue-Theme fuer Einstellungen und Credits (Weihnachtsbaeckerei-Stil). Nur Optik.
-
-[ext_resource type="Texture2D" path="res://Assets/UI/HUD/slider_knopf.png" id="kugel"]
-[ext_resource type="Texture2D" path="res://Assets/UI/HUD/slider_knopf_hover.png" id="kugel_hover"]
-[ext_resource type="Texture2D" path="res://Assets/UI/HUD/slider_knopf_disabled.png" id="knopf_disabled"]
-[ext_resource type="Texture2D" path="res://Assets/UI/Menue/dropdown_pfeil.png" id="pfeil"]
-[ext_resource type="Texture2D" path="res://Assets/UI/Menue/haken_an.png" id="haken_an"]
-[ext_resource type="Texture2D" path="res://Assets/UI/Menue/haken_aus.png" id="haken_aus"]
-[ext_resource type="Texture2D" path="res://Assets/UI/Menue/radio_an.png" id="radio_an"]
-[ext_resource type="Texture2D" path="res://Assets/UI/Menue/radio_aus.png" id="radio_aus"]
-
-[sub_resource type="StyleBoxFlat" id="Btn_normal"]
-content_margin_left = 18.0
-content_margin_top = 8.0
-content_margin_right = 18.0
-content_margin_bottom = 8.0
-bg_color = Color(0.337, 0.478, 0.298, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.11, 0.078, 0.047, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
-
-[sub_resource type="StyleBoxFlat" id="Btn_hover"]
-content_margin_left = 18.0
-content_margin_top = 8.0
-content_margin_right = 18.0
-content_margin_bottom = 8.0
-bg_color = Color(0.475, 0.616, 0.435, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.11, 0.078, 0.047, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
-
-[sub_resource type="StyleBoxFlat" id="Btn_pressed"]
-content_margin_left = 18.0
-content_margin_top = 8.0
-content_margin_right = 18.0
-content_margin_bottom = 8.0
-bg_color = Color(0.239, 0.376, 0.2, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.11, 0.078, 0.047, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
+[ext_resource type="Texture2D" uid="uid://b1rrl6yrdh7pu" path="res://Assets/UI/Menue/haken_an.png" id="haken_an"]
+[ext_resource type="Texture2D" uid="uid://csimu2is2mykd" path="res://Assets/UI/Menue/haken_aus.png" id="haken_aus"]
+[ext_resource type="Texture2D" uid="uid://cphh4yadb3hya" path="res://Assets/UI/HUD/slider_knopf_disabled.png" id="knopf_disabled"]
+[ext_resource type="Texture2D" uid="uid://bugvmqua7rkp4" path="res://Assets/UI/HUD/slider_knopf.png" id="kugel"]
+[ext_resource type="Texture2D" uid="uid://bhin0a3l4qn87" path="res://Assets/UI/HUD/slider_knopf_hover.png" id="kugel_hover"]
+[ext_resource type="Texture2D" uid="uid://b6m2pxj64pq2a" path="res://Assets/UI/Menue/dropdown_pfeil.png" id="pfeil"]
+[ext_resource type="Texture2D" uid="uid://lpq6qkswuumk" path="res://Assets/UI/Menue/radio_an.png" id="radio_an"]
+[ext_resource type="Texture2D" uid="uid://bbcd4em84pfdk" path="res://Assets/UI/Menue/radio_aus.png" id="radio_aus"]
 
 [sub_resource type="StyleBoxFlat" id="Btn_disabled"]
 content_margin_left = 18.0
@@ -155,8 +105,6 @@ content_margin_left = 6.0
 content_margin_top = 2.0
 content_margin_right = 6.0
 content_margin_bottom = 2.0
-
-[sub_resource type="StyleBoxEmpty" id="Leer"]
 
 [sub_resource type="StyleBoxFlat" id="Slider_fuellung"]
 content_margin_top = 5.0
@@ -402,8 +350,8 @@ CheckBox/styles/hover_pressed = SubResource("Check_hover")
 CheckBox/styles/normal = SubResource("Check_leer")
 CheckBox/styles/pressed = SubResource("Check_leer")
 HSlider/icons/grabber = ExtResource("kugel")
-HSlider/icons/grabber_highlight = ExtResource("kugel_hover")
 HSlider/icons/grabber_disabled = ExtResource("knopf_disabled")
+HSlider/icons/grabber_highlight = ExtResource("kugel_hover")
 HSlider/styles/grabber_area = SubResource("Slider_fuellung")
 HSlider/styles/grabber_area_highlight = SubResource("Slider_fuellung")
 HSlider/styles/slider = SubResource("Slider_bahn")
