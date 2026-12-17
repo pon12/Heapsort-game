@@ -22,6 +22,7 @@ func _ready() -> void:
 	restart_button.visible = heapsort.level_mode
 	pause_hint_label.visible = true
 	pause_hint_label.text = steuerung_text()
+	pause_hint_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 
 	restart_button.pressed.connect(on_restart_pressed)
 
@@ -131,14 +132,17 @@ func steuerung_text() -> String:
 	var zeilen: Array[String] = [
 		taste("ESC", "Pause-Menü"),
 		taste("F", "Baum zoomen"),
-		taste("Leertaste", "Auto-Zug vor"),
-		taste("← / →", "1 Schritt zurück / weiter"),
 	]
-	var text := "[table=2]"
+	if heapsort.level_mode and not heapsort.allow_auto_play:
+		zeilen.append(taste("←", "1 Schritt zurück"))
+	else:
+		zeilen.append(taste("Leertaste", "Auto-Zug vor"))
+		zeilen.append(taste("← / →", "1 Schritt zurück / weiter"))
+	var text := "[center][table=2]"
 	for zeile in zeilen:
 		text += zeile
-	return text + "[/table]"
+	return text + "[/table][/center]"
 
 
 func taste(name: String, wirkung: String) -> String:
-	return "[cell]%s[/cell][cell] →  %s[/cell]" % [name, wirkung]
+	return "[cell][left]%s[/left][/cell][cell][left] →  %s[/left][/cell]" % [name, wirkung]

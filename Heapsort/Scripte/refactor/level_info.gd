@@ -199,7 +199,7 @@ func baue_zettel() -> void:
 	text.add_theme_font_size_override("normal_font_size", 17)
 	text.add_theme_font_size_override("bold_font_size", 17)
 	text.add_theme_color_override("default_color", BRAUN)
-	text.text = BESCHREIBUNGEN.get(heap_sort.level_number, "") + "\n\n" + wertigkeit_bbcode()
+	text.text = "[center]" + BESCHREIBUNGEN.get(heap_sort.level_number, "") + "\n\n" + wertigkeit_bbcode() + "[/center]"
 	spalte.add_child(text)
 
 	var grenzen := Label.new()

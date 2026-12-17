@@ -10,6 +10,6 @@ custom_numbers = "8,1,6,3,10,2,5,9,4,7,1,8,3,6,2"
 custom_colors = "1,12,7,4,1,7,12,4,12,1,4,7,1,12,7"
 level_mode = true
 level_number = 8
-level_name = "The Eighth One"
+level_name = "Volles Haus"
 max_moves = 49
 max_errors = 3

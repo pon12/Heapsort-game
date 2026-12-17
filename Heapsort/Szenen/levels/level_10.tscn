@@ -11,6 +11,6 @@ custom_numbers = "5,1,9,3,7,2,10,4,8,6"
 custom_sizes = "1,15,8,1,8,15,1,8,15,1"
 level_mode = true
 level_number = 10
-level_name = "Size Matters"
+level_name = "Auf die Größe kommt es an"
 max_moves = 25
 max_errors = 3

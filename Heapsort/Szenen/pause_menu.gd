@@ -1,6 +1,9 @@
 extends CanvasLayer
 
 @export_file("*.tscn") var level_selection_path: String
+@export var abdeckung_normal: Texture2D
+@export var abdeckung_hover: Texture2D
+@export var abdeckung_pressed: Texture2D
 @onready var settings: Window = $Settings
 @onready var overlay: Control = $Overlay
 @onready var guide: Control = $HeapsortGuide
@@ -63,6 +66,9 @@ func _ready() -> void:
 	win_next_button.pressed.connect(_on_next_level_pressed)
 	win_retry_button.pressed.connect(_on_retry_pressed)
 	win_selection_button.pressed.connect(_on_main_menu_button_pressed)
+
+	for knopf in [$Overlay/GridContainer/MainMenuButton, limit_main_menu_button, win_selection_button]:
+		richte_haus_knopf_ein(knopf)
 
 func _input(event: InputEvent) -> void:
 	if GuideManager.is_open():
@@ -166,6 +172,7 @@ func _on_limit_reached(reason: String) -> void:
 
 		_:
 			return
+	limit_counter.visible = reason != "errors"
 	random_button.visible = not heap_sort.level_mode
 	heap_sort.pause_auto()
 	get_tree().paused = true
@@ -257,3 +264,18 @@ func _on_next_level_pressed() -> void:
 
 func _on_replay_guide_pressed() -> void:
 	GuideManager.open_guide()
+
+
+func richte_haus_knopf_ein(knopf: Button) -> void:
+	var abdeckung := knopf.get_node_or_null("Abdeckung") as TextureRect
+	if abdeckung == null:
+		return
+	knopf.draw.connect(func() -> void:
+		match knopf.get_draw_mode():
+			BaseButton.DRAW_HOVER:
+				abdeckung.texture = abdeckung_hover
+			BaseButton.DRAW_PRESSED, BaseButton.DRAW_HOVER_PRESSED:
+				abdeckung.texture = abdeckung_pressed
+			_:
+				abdeckung.texture = abdeckung_normal
+	)

@@ -248,9 +248,9 @@ expand_mode = 1
 
 [node name="PauseHintLabel" type="RichTextLabel" parent="." unique_id=581776218]
 layout_mode = 0
-offset_left = 795.0
+offset_left = 790.0
 offset_top = 158.0
-offset_right = 1065.0
+offset_right = 1060.0
 offset_bottom = 254.0
 mouse_filter = 2
 theme_override_colors/default_color = Color(0.98, 0.949, 0.91, 1)

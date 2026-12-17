@@ -11,6 +11,6 @@ custom_numbers = "0,1,0,1,1,0,1,0,1,0"
 custom_colors = "1,12,1,12,1,12,1,12,12,1"
 level_mode = true
 level_number = 6
-level_name = "Oops All Binary"
+level_name = "Nur Nullen und Einsen"
 max_moves = 24
 max_errors = 4

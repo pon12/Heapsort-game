@@ -15,10 +15,10 @@
 [ext_resource type="Texture2D" uid="uid://th13es3s8454" path="res://Assets/UI/clicked/Credits_clicked.png" id="12_rcdu7"]
 [ext_resource type="Texture2D" uid="uid://cpsebpfic1oxj" path="res://Assets/UI/hover/Quit_hover.png" id="13_afyjs"]
 [ext_resource type="Texture2D" uid="uid://djwsv6wfqo5by" path="res://Assets/UI/clicked/Quit_clicked.png" id="15_n2alw"]
-[ext_resource type="Texture2D" uid="uid://bqhlulrpps0bw" path="res://Assets/UI/base/levelmodus normal.png" id="level_normal"]
-[ext_resource type="Texture2D" uid="uid://dn2wriym3wq0h" path="res://Assets/UI/base/levelmodus hover.png" id="level_hover"]
+[ext_resource type="Texture2D" uid="uid://7mv12xit8m4o" path="res://Assets/UI/hintergrund_menue_blur.png" id="bg_blur"]
 [ext_resource type="Texture2D" uid="uid://0166rmfsa867" path="res://Assets/UI/base/levelmodus pressed.png" id="level_clicked"]
-[ext_resource type="Texture2D" path="res://Assets/UI/hintergrund_menue_blur.png" id="bg_blur"]
+[ext_resource type="Texture2D" uid="uid://dn2wriym3wq0h" path="res://Assets/UI/base/levelmodus hover.png" id="level_hover"]
+[ext_resource type="Texture2D" uid="uid://bqhlulrpps0bw" path="res://Assets/UI/base/levelmodus normal.png" id="level_normal"]
 [ext_resource type="Texture2D" uid="uid://ctefly57frfc7" path="res://Assets/UI/base/Last Situ Titel.png" id="titel_bild"]
 
 [sub_resource type="AtlasTexture" id="Titel_zuschnitt"]
@@ -38,6 +38,20 @@ texture = ExtResource("6_cl3xl")
 Button/styles/hover = SubResource("StyleBoxTexture_4uee2")
 Button/styles/normal = SubResource("StyleBoxTexture_0muwq")
 Button/styles/pressed = SubResource("StyleBoxTexture_ij1fb")
+
+[sub_resource type="StyleBoxTexture" id="Level_hover"]
+texture = ExtResource("level_hover")
+
+[sub_resource type="StyleBoxTexture" id="Level_normal"]
+texture = ExtResource("level_normal")
+
+[sub_resource type="StyleBoxTexture" id="Level_pressed"]
+texture = ExtResource("level_clicked")
+
+[sub_resource type="Theme" id="Theme_level"]
+Button/styles/hover = SubResource("Level_hover")
+Button/styles/normal = SubResource("Level_normal")
+Button/styles/pressed = SubResource("Level_pressed")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bduut"]
 texture = ExtResource("7_byjtc")
@@ -80,20 +94,6 @@ texture = ExtResource("15_n2alw")
 Button/styles/hover = SubResource("StyleBoxTexture_l5544")
 Button/styles/normal = SubResource("StyleBoxTexture_isiap")
 Button/styles/pressed = SubResource("StyleBoxTexture_ea68p")
-
-[sub_resource type="StyleBoxTexture" id="Level_hover"]
-texture = ExtResource("level_hover")
-
-[sub_resource type="StyleBoxTexture" id="Level_normal"]
-texture = ExtResource("level_normal")
-
-[sub_resource type="StyleBoxTexture" id="Level_pressed"]
-texture = ExtResource("level_clicked")
-
-[sub_resource type="Theme" id="Theme_level"]
-Button/styles/hover = SubResource("Level_hover")
-Button/styles/normal = SubResource("Level_normal")
-Button/styles/pressed = SubResource("Level_pressed")
 
 [node name="MainMenu" type="Control" unique_id=548772848 node_paths=PackedStringArray("settings", "credits")]
 layout_mode = 3

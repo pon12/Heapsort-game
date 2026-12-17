@@ -11,6 +11,6 @@ custom_numbers = "9,2,7,1,10,4,8,3,6,5"
 custom_colors = "1,12,7,1,7,12,1,7,12,1"
 level_mode = true
 level_number = 5
-level_name = "Return of Green"
+level_name = "Grün ist zurück"
 max_moves = 29
 max_errors = 5

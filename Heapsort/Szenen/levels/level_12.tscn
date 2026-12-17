@@ -12,6 +12,6 @@ custom_sizes = "1,15,8,1,8,15,1,8,15,1,15,8,15,1,8"
 custom_colors = "1,4,7,12,15,1,7,4,15,12,1,15,7,4,12"
 level_mode = true
 level_number = 12
-level_name = "Final Challenge"
+level_name = "Das große Finale"
 max_moves = 52
 max_errors = 1
