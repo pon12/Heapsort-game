@@ -32,8 +32,8 @@ CursorManager="*res://Scripte/cursor_manager.gd"
 
 [display]
 
+window/size/resizable=false
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
 
 [gui]
 
