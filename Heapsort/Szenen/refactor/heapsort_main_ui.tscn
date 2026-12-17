@@ -62,40 +62,46 @@ Button/styles/normal = SubResource("Fertig_normal")
 Button/styles/pressed = SubResource("Fertig_pressed")
 
 [sub_resource type="StyleBoxFlat" id="Info_normal"]
+content_margin_top = 0.0
+content_margin_bottom = 0.0
 bg_color = Color(0.894, 0.788, 0.635, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.231, 0.141, 0.094, 1)
-corner_radius_top_left = 17
-corner_radius_top_right = 17
-corner_radius_bottom_right = 17
-corner_radius_bottom_left = 17
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
 
 [sub_resource type="StyleBoxFlat" id="Info_hover"]
+content_margin_top = 0.0
+content_margin_bottom = 0.0
 bg_color = Color(0.945, 0.859, 0.733, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.231, 0.141, 0.094, 1)
-corner_radius_top_left = 17
-corner_radius_top_right = 17
-corner_radius_bottom_right = 17
-corner_radius_bottom_left = 17
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
 
 [sub_resource type="StyleBoxFlat" id="Info_pressed"]
+content_margin_top = 0.0
+content_margin_bottom = 0.0
 bg_color = Color(0.792, 0.686, 0.537, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.231, 0.141, 0.094, 1)
-corner_radius_top_left = 17
-corner_radius_top_right = 17
-corner_radius_bottom_right = 17
-corner_radius_bottom_left = 17
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_27cat"]
 texture = ExtResource("2_27cat")
@@ -167,9 +173,9 @@ anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
 offset_left = 10.0
-offset_top = -17.0
-offset_right = 44.0
-offset_bottom = 17.0
+offset_top = -18.0
+offset_right = 46.0
+offset_bottom = 18.0
 grow_vertical = 2
 tooltip_text = "Levelerklärung anzeigen"
 theme_override_colors/font_color = Color(0.231, 0.141, 0.094, 1)
@@ -177,7 +183,7 @@ theme_override_colors/font_hover_color = Color(0.231, 0.141, 0.094, 1)
 theme_override_colors/font_pressed_color = Color(0.231, 0.141, 0.094, 1)
 theme_override_colors/font_focus_color = Color(0.231, 0.141, 0.094, 1)
 theme_override_constants/outline_size = 0
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("Info_normal")
 theme_override_styles/hover = SubResource("Info_hover")
 theme_override_styles/pressed = SubResource("Info_pressed")
