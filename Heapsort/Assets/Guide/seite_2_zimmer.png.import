@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dlv0ctko643iw"
-path="res://.godot/imported/seite_1_2_zimmer.png-7cefb25e991a354605e91c96a86aa42f.ctex"
+path="res://.godot/imported/seite_2_zimmer.png-ab3d3ab98a0e20e412217d547b911124.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Guide/seite_1_2_zimmer.png"
-dest_files=["res://.godot/imported/seite_1_2_zimmer.png-7cefb25e991a354605e91c96a86aa42f.ctex"]
+source_file="res://Assets/Guide/seite_2_zimmer.png"
+dest_files=["res://.godot/imported/seite_2_zimmer.png-ab3d3ab98a0e20e412217d547b911124.ctex"]
 
 [params]
 
