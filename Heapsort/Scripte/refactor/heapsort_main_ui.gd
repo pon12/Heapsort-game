@@ -25,6 +25,10 @@ func _ready() -> void:
 	pause_hint_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 
 	restart_button.pressed.connect(on_restart_pressed)
+	$Leiste/RestartButton/InfoButton.pressed.connect($LevelInfo.zeige_erklaerung)
+	for keks in $Leiste/HBoxContainer.get_children():
+		if keks is BaseButton:
+			keks.pressed.connect(SoundManager.play_click)
 
 	heapsort.limits_changed.connect(on_limits_changed)
 	heapsort.auto_play_changed.connect(on_auto_play_changed)
@@ -144,6 +148,7 @@ func steuerung_text() -> String:
 	else:
 		zeilen.append(taste("Leertaste", "Auto-Zug vor"))
 		zeilen.append(taste("← / →", "1 Schritt zurück / weiter"))
+		zeilen.append(taste("1 / 2 / 3", "Zahl / Größe / Farbe"))
 	var text := "[center][table=2]"
 	for zeile in zeilen:
 		text += zeile

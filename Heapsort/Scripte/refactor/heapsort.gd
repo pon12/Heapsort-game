@@ -427,7 +427,8 @@ func random_unique(amount: int, maximum: int) -> Array[int]:
 
 func parse_ints(text: String) -> Array[int]:
 	var parsed: Array[int] = []
-	for part in text.split(",", false):
+	var trenner := RegEx.create_from_string("[.,;\\s]+")
+	for part in trenner.sub(text, ",", true).split(",", false):
 		var cleaned := part.strip_edges()
 		if not cleaned.is_valid_int():
 			parsed.clear()
@@ -437,6 +438,10 @@ func parse_ints(text: String) -> Array[int]:
 
 
 func after_change() -> void:
+	if not is_finished():
+		var probe := state.copy()
+		if probe.advance() == HeapSortState.NO_SWAP:
+			state = probe
 	emit_changed()
 	if is_finished():
 		pause_auto()

@@ -10,12 +10,31 @@ func _ready() -> void:
 	heap_tree.swap_requested.connect(on_swap_requested)
 	heap_sort.swap_performed.connect(on_swap_performed)
 	heap_sort.swap_undone.connect(on_swap_undone)
+	heap_sort.finished.connect(SoundManager.play_all_correct)
+	SettingsStartup.hinweise_geaendert.connect(func(_aus: bool) -> void: aktualisiere_partner())
 
 
 func on_array_changed(items: Array[HeapItem], sorted_count: int) -> void:
-	heap_tree.show_items(items, sorted_count, heap_sort.get_current_index(), heap_sort.attributes)
+	heap_tree.show_items(items, sorted_count, sinkende_kugel(), heap_sort.attributes)
 	array_view.show_items(items, sorted_count, heap_sort.attributes)
 	fireplace_array.show_items(items, sorted_count, heap_sort.attributes)
+	aktualisiere_partner()
+
+
+func sinkende_kugel() -> int:
+	var state := heap_sort.state
+	var index := heap_sort.get_current_index()
+	if index < 0 or index >= state.heap_size or state.sift_target(index) == index:
+		return -1
+	return index
+
+
+func aktualisiere_partner() -> void:
+	var state := heap_sort.state
+	var partner := -1
+	if not SettingsStartup.hinweise_aus() and not heap_sort.is_finished() and HintLabel.all_nodes_valid(state):
+		partner = state.heap_size - 1
+	heap_tree.zeige_partner(partner)
 
 
 func on_swap_requested(a: int, b: int) -> void:

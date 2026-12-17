@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c2pn51ks25nxw"
+path="res://.godot/imported/kugel grab.mp3-33994b4f97036f46adf238352885ba2e.mp3str"
+
+[deps]
+
+source_file="res://Audio/Soundeffects/kugel grab.mp3"
+dest_files=["res://.godot/imported/kugel grab.mp3-33994b4f97036f46adf238352885ba2e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

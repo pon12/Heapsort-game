@@ -37,7 +37,7 @@ window/stretch/aspect="expand"
 
 [gui]
 
-theme/custom_font="res://Assets/Fonts/Baloo2-SemiBold.ttf"
+theme/custom_font="res://Assets/Fontstyles/Baloo2-SemiBold.ttf"
 
 [physics]
 

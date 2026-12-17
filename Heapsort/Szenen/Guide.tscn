@@ -10,8 +10,8 @@
 [ext_resource type="Texture2D" uid="uid://cxhmlfhw0ag2b" path="res://Assets/UI/base/button vor.png" id="5_pso3d"]
 [ext_resource type="Texture2D" uid="uid://ccskyf4b21i37" path="res://Assets/UI/clicked/button vor clicked.png" id="6_1gvjs"]
 [ext_resource type="Texture2D" uid="uid://cx3pq234216fx" path="res://Assets/UI/hover/button vor hover.png" id="7_m6g17"]
-[ext_resource type="Texture2D" uid="uid://cqlvovo2rtx0t" path="res://Assets/Pfeil_skip.png" id="11_t1r8b"]
-[ext_resource type="Texture2D" uid="uid://dnbyaawtiqlnt" path="res://Assets/Pfeil_skip2.png" id="12_3s6em"]
+[ext_resource type="Texture2D" uid="uid://cqlvovo2rtx0t" path="res://Assets/UI/Pfeil_skip.png" id="11_t1r8b"]
+[ext_resource type="Texture2D" uid="uid://dnbyaawtiqlnt" path="res://Assets/UI/Pfeil_skip2.png" id="12_3s6em"]
 
 [node name="Guide" type="Control" unique_id=2070286209]
 layout_mode = 3

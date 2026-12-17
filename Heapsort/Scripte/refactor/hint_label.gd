@@ -15,7 +15,7 @@ extends Label
 @export_group("Texte: Start und Ende")
 @export_multiline var text_start: String = "Baue zuerst einen Max-Heap: Jeder Elternknoten muss größer sein als seine Kinder. Fang beim letzten Elternknoten unten an und arbeite dich nach oben bis zur Spitze."
 @export_multiline var text_phase_correct: String = "Der Max-Heap steht! Tausche jetzt die {spitze} an der Spitze gegen die {letzte}, das letzte unsortierte Element."
-@export_multiline var text_sorted: String = "Geschafft! Alle Kugeln liegen jetzt sortiert in den Socken."
+@export_multiline var text_sorted: String = "Geschafft! Alle Kugeln des Arrays wurden richtig sortiert."
 
 @export_group("Texte: Richtige Züge")
 @export_multiline var text_sift_continue: String = "Richtig! Die {gross} ist nach oben gerückt. Die {klein} muss weiter nach unten, ihr größeres Kind ist die {kind}."
@@ -45,7 +45,7 @@ extends Label
 @export_group("Texte: Maus über Kugel")
 @export_multiline var text_node_valid: String = "Dieser Knoten erfüllt die Heap-Bedingung. Das kann sich durch weitere Tausche noch ändern."
 @export_multiline var text_node_invalid: String = "Heap-Bedingung verletzt: Die {kind} darunter ist größer als die {eltern}. Oben muss das größte Element stehen."
-@export_multiline var text_node_sinking: String = "Die {wert} sinkt gerade nach unten. Als Nächstes tauscht sie mit ihrem größeren Kind, der {kind}."
+@export_multiline var text_node_sinking: String = "Die {wert} sinkt gerade nach unten. Als Nächstes tauscht sie mit ihrem größeren Kind, der {kind_dat}."
 @export_multiline var text_node_root_ready: String = "Die {wert} ist das größte Element. Tausche sie gegen die {letzte}, dann ist sie fertig sortiert."
 @export_multiline var text_node_leaf: String = "Diese Kugel hat keine Kinder. Ein Blatt erfüllt die Heap-Bedingung immer."
 @export_multiline var text_node_sorted: String = "Diese Kugel ist schon fertig sortiert und wird nicht mehr bewegt."
@@ -245,6 +245,7 @@ func hover_text(index: int) -> String:
 	var target := state.sift_target(index)
 	values["eltern"] = values["wert"]
 	values["kind"] = value(state, target)
+	values["kind_dat"] = dativ(values["kind"])
 	if index == state.current and target != index:
 		return pick(text_node_sinking.format(values), text_node_invalid.format(values))
 	return text_node_valid if target == index else text_node_invalid.format(values)
@@ -285,6 +286,17 @@ static func value(state: HeapSortState, index: int) -> String:
 		teile.append(farb_wort(item.color_rank))
 	teile.append(str(item.number) if mit_zahl else "Kugel")
 	return " ".join(teile) + " (Wert %d)" % state.key_at(index)
+
+
+static func dativ(wert: String) -> String:
+	var woerter := wert.split(" ")
+	for i in woerter.size():
+		var wort := woerter[i]
+		if wort == "Kugel" or wort.is_valid_int():
+			break
+		if wort.ends_with("e"):
+			woerter[i] = wort + "n"
+	return " ".join(woerter)
 
 
 static func farb_wort(rang: int) -> String:

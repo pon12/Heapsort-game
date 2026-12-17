@@ -154,6 +154,11 @@ func aktualisiere_legende() -> void:
 	platziere_legende()
 
 
+func zeige_erklaerung() -> void:
+	if not is_instance_valid(zettel):
+		baue_zettel()
+
+
 func baue_zettel() -> void:
 	var ebene := CanvasLayer.new()
 	ebene.layer = 5

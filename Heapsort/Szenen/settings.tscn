@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://0do7d8omt8lh" path="res://Scripte/settings.gd" id="1_gb0th"]
 [ext_resource type="Texture2D" path="res://Assets/UI/Brett mit Teig neu.png" id="2_y5ll0"]
 [ext_resource type="Theme" path="res://Assets/UI/Menue/menue_theme.tres" id="menue_theme"]
-[ext_resource type="Texture2D" uid="uid://df8gs5uk1ybn5" path="res://Assets/Nudelholz.png" id="nudelholz"]
+[ext_resource type="Texture2D" uid="uid://df8gs5uk1ybn5" path="res://Assets/UI/Nudelholz.png" id="nudelholz"]
 
 [sub_resource type="AtlasTexture" id="Nudelholz_zuschnitt"]
 atlas = ExtResource("nudelholz")

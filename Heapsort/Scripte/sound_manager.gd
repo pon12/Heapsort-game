@@ -3,6 +3,35 @@ extends Node
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
+var click_sound: AudioStream = preload("res://Audio/Soundeffects/keksbutton click.mp3")
+var grab_sound: AudioStream = preload("res://Audio/Soundeffects/kugel grab.mp3")
+var level_sound: AudioStream = preload("res://Audio/Soundeffects/Level Sound.mp3")
+var all_correct_sound: AudioStream = preload("res://Audio/Soundeffects/Alles richtig.mp3")
+
+func spiele(sound: AudioStream, lautstaerke_db: float = 0.0) -> void:
+	if sound == null:
+		return
+
+	var player := AudioStreamPlayer.new()
+	player.stream = sound
+	player.volume_db = lautstaerke_db
+	player.bus = "SFX"
+	add_child(player)
+	player.play()
+	player.finished.connect(player.queue_free)
+
+func play_click() -> void:
+	spiele(click_sound, -6.0)
+
+func play_grab() -> void:
+	spiele(grab_sound, -6.0)
+
+func play_level() -> void:
+	spiele(level_sound)
+
+func play_all_correct() -> void:
+	spiele(all_correct_sound)
+
 var swap_sound: AudioStream = preload("res://Audio/Soundeffects/Kugel Swap.mp3")
 
 func play_swap() -> void:
@@ -11,6 +40,7 @@ func play_swap() -> void:
 
 	var player := AudioStreamPlayer.new()
 	player.stream = swap_sound
+	player.volume_db = -6.0
 	player.bus = "SFX"
 	add_child(player)
 	player.play()
@@ -37,6 +67,7 @@ func play_error() -> void:
 
 	var player := AudioStreamPlayer.new()
 	player.stream = error_sound
+	player.volume_db = -8.0
 	player.bus = "SFX"
 	add_child(player)
 	player.play()

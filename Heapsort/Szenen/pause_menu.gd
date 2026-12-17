@@ -261,6 +261,7 @@ func _on_next_level_pressed() -> void:
 	MenuManager.clear_menus()
 	get_tree().paused = false
 
+	SoundManager.play_level()
 	get_tree().change_scene_to_file(next_path)
 
 func _on_replay_guide_pressed() -> void:

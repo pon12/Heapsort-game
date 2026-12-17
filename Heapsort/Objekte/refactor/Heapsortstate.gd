@@ -77,6 +77,13 @@ func sift_target(index: int, preferred: Vector2i = NO_SWAP) -> int:
 	return largest
 
 
+func alle_gleich() -> bool:
+	for index in range(1, heap_size):
+		if key_at(index) != key_at(0):
+			return false
+	return true
+
+
 func advance(preferred: Vector2i = NO_SWAP) -> Vector2i:
 	while phase != Phase.DONE:
 		if current >= 0:
@@ -95,6 +102,10 @@ func advance(preferred: Vector2i = NO_SWAP) -> Vector2i:
 				phase = Phase.SORT
 			else:
 				current = build_index
+			continue
+		if alle_gleich():
+			heap_size = 0
+			phase = Phase.DONE
 			continue
 		var last := heap_size - 1
 		var extract_pair := Vector2i(0, last)

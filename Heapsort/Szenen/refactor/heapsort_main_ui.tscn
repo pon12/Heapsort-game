@@ -14,7 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://do8hg4lsik24q" path="res://Assets/UI/HUD/Pause.png" id="algo_pause"]
 [ext_resource type="Theme" path="res://Assets/UI/HUD/hud_theme.tres" id="hud_theme"]
 [ext_resource type="Script" uid="uid://cssd2chyd208q" path="res://Scripte/refactor/level_info.gd" id="level_info"]
-[ext_resource type="Texture2D" uid="uid://ck1b61xd5eq8u" path="res://Assets/Mistel-Box.png" id="mistel_box"]
+[ext_resource type="Texture2D" uid="uid://ck1b61xd5eq8u" path="res://Assets/Zimmer/Mistel-Box.png" id="mistel_box"]
 [ext_resource type="Texture2D" uid="uid://isprg7wxdn0x" path="res://Assets/UI/HUD/mistel_box_schatten.png" id="mistel_schatten"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dn0hv"]
@@ -60,6 +60,42 @@ Button/styles/hover = SubResource("Fertig_hover")
 Button/styles/hover_pressed = SubResource("Fertig_hover")
 Button/styles/normal = SubResource("Fertig_normal")
 Button/styles/pressed = SubResource("Fertig_pressed")
+
+[sub_resource type="StyleBoxFlat" id="Info_normal"]
+bg_color = Color(0.894, 0.788, 0.635, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.231, 0.141, 0.094, 1)
+corner_radius_top_left = 17
+corner_radius_top_right = 17
+corner_radius_bottom_right = 17
+corner_radius_bottom_left = 17
+
+[sub_resource type="StyleBoxFlat" id="Info_hover"]
+bg_color = Color(0.945, 0.859, 0.733, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.231, 0.141, 0.094, 1)
+corner_radius_top_left = 17
+corner_radius_top_right = 17
+corner_radius_bottom_right = 17
+corner_radius_bottom_left = 17
+
+[sub_resource type="StyleBoxFlat" id="Info_pressed"]
+bg_color = Color(0.792, 0.686, 0.537, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.231, 0.141, 0.094, 1)
+corner_radius_top_left = 17
+corner_radius_top_right = 17
+corner_radius_bottom_right = 17
+corner_radius_bottom_left = 17
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_27cat"]
 texture = ExtResource("2_27cat")
@@ -122,6 +158,31 @@ theme_override_font_sizes/font_size = 16
 layout_mode = 2
 size_flags_vertical = 4
 text = "Level neustarten"
+
+[node name="InfoButton" type="Button" parent="Leiste/RestartButton" unique_id=1521941915]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 10.0
+offset_top = -17.0
+offset_right = 44.0
+offset_bottom = 17.0
+grow_vertical = 2
+tooltip_text = "Levelerklärung anzeigen"
+theme_override_colors/font_color = Color(0.231, 0.141, 0.094, 1)
+theme_override_colors/font_hover_color = Color(0.231, 0.141, 0.094, 1)
+theme_override_colors/font_pressed_color = Color(0.231, 0.141, 0.094, 1)
+theme_override_colors/font_focus_color = Color(0.231, 0.141, 0.094, 1)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("Info_normal")
+theme_override_styles/hover = SubResource("Info_hover")
+theme_override_styles/pressed = SubResource("Info_pressed")
+theme_override_styles/focus = SubResource("Info_normal")
+text = "i"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Leiste" unique_id=439012218]
 layout_mode = 2
@@ -246,15 +307,15 @@ expand_mode = 1
 [node name="PauseHintLabel" type="RichTextLabel" parent="." unique_id=581776218]
 layout_mode = 0
 offset_left = 790.0
-offset_top = 158.0
+offset_top = 152.0
 offset_right = 1060.0
-offset_bottom = 254.0
+offset_bottom = 260.0
 mouse_filter = 2
 theme_override_colors/default_color = Color(0.98, 0.949, 0.91, 1)
 theme_override_colors/font_outline_color = Color(0.231, 0.141, 0.094, 1)
 theme_override_constants/outline_size = 4
 theme_override_constants/table_h_separation = 6
-theme_override_constants/table_v_separation = 1
+theme_override_constants/table_v_separation = -4
 theme_override_font_sizes/normal_font_size = 14
 bbcode_enabled = true
 text = "[b]ESC[/b] Pause-Menü"

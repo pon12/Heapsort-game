@@ -16,9 +16,9 @@
 [ext_resource type="Texture2D" uid="uid://ywpog2tdjyyk" path="res://Assets/UI/base/Quit.png" id="9_jplsy"]
 [ext_resource type="Texture2D" uid="uid://djwsv6wfqo5by" path="res://Assets/UI/clicked/Quit_clicked.png" id="10_8d6hx"]
 [ext_resource type="Texture2D" uid="uid://cpsebpfic1oxj" path="res://Assets/UI/hover/Quit_hover.png" id="11_ufep0"]
-[ext_resource type="Texture2D" uid="uid://bbd5vhhu2m4u6" path="res://Assets/Ui_Guide.png" id="17_57hc3"]
+[ext_resource type="Texture2D" uid="uid://bbd5vhhu2m4u6" path="res://Assets/UI/Ui_Guide.png" id="17_57hc3"]
 [ext_resource type="Texture2D" path="res://Assets/UI/Brett mit Teig neu.png" id="brett_teig"]
-[ext_resource type="Texture2D" uid="uid://df8gs5uk1ybn5" path="res://Assets/Nudelholz.png" id="nudelholz"]
+[ext_resource type="Texture2D" uid="uid://df8gs5uk1ybn5" path="res://Assets/UI/Nudelholz.png" id="nudelholz"]
 [ext_resource type="Texture2D" uid="uid://c20m5bieyrjhr" path="res://Assets/UI/base/Gingerbread Haus.png" id="haus"]
 
 [sub_resource type="AtlasTexture" id="Nudelholz_zuschnitt"]

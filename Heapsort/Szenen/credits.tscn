@@ -44,10 +44,10 @@ theme = ExtResource("menue_theme")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 298.0
-offset_top = 78.0
-offset_right = -248.0
-offset_bottom = -140.0
+offset_left = 248.0
+offset_top = 40.0
+offset_right = -198.0
+offset_bottom = -80.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
@@ -98,6 +98,20 @@ Pontus Wild
 Noah Schubart"
 fit_content = true
 horizontal_alignment = 1
+
+[node name="Abstand" type="Control" parent="Control/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1107509348]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+
+[node name="Hinweis" type="Label" parent="Control/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1107509349]
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/line_spacing = -4
+theme_override_font_sizes/font_size = 13
+text = "Hinweis: KI-Tools kamen ausschließlich bei menschlichem Versagen und Merge-Konflikten zum Einsatz. Der Songtext von „Last Situ“ ist selbst geschrieben, der Soundtrack und die übrigen Songs wurden mangels musikalischer Fähigkeiten mit KI generiert."
+horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="button_save_exit" type="Button" parent="Control/VBoxContainer" unique_id=726158560]
 layout_mode = 2

@@ -26,6 +26,7 @@ signal swap_requested(a: int, b: int)
 @export var texture_scale: float = 1.0
 @export var texture_offset := Vector2.ZERO
 @export var recolor_material: Material
+@export var partner_color := Color(1.0, 0.82, 0.25)
 @export_category("Lichterkette")
 @export var edge_frames: SpriteFrames
 @export var edge_thickness: float = 6.0
@@ -33,10 +34,41 @@ signal swap_requested(a: int, b: int)
 var tree_nodes: Array[HeapTreeNode] = []
 var edges: Array[HeapEdge] = []
 var layout_node_count: int = HeapSort.MAX_NODES
+var partner_index: int = -1
+var partner_ring: Node2D
+var puls: float = 0.0
 
 func _ready() -> void:
 	build_edges()
 	build_nodes()
+	partner_ring = Node2D.new()
+	partner_ring.draw.connect(zeichne_partner_ring)
+	add_child(partner_ring)
+
+
+func zeige_partner(index: int) -> void:
+	partner_index = index
+	partner_ring.queue_redraw()
+
+
+func _process(delta: float) -> void:
+	if partner_index < 0:
+		return
+	puls += delta
+	partner_ring.queue_redraw()
+
+
+func zeichne_partner_ring() -> void:
+	if partner_index < 0 or partner_index >= tree_nodes.size():
+		return
+	var node := tree_nodes[partner_index]
+	if not node.visible:
+		return
+	var welle := 0.5 + 0.5 * sin(puls * 4.0)
+	var farbe := partner_color
+	farbe.a = 0.5 + 0.5 * welle
+	var radius := node.get_current_radius() + 5.0 + welle * 4.0
+	partner_ring.draw_arc(node.position, radius, 0.0, TAU, 48, farbe, 4.0, true)
 
 
 func slot_position(index: int) -> Vector2:
@@ -123,6 +155,7 @@ func build_nodes() -> void:
 		add_child(node)
 		node.set_home(slot_position(index))
 		node.drag_finished.connect(on_drag_finished)
+		node.drag_started.connect(func(_index: int) -> void: SoundManager.play_grab())
 		tree_nodes.append(node)
 
 
