@@ -1,5 +1,7 @@
 extends Node
 
+signal hinweise_geaendert(aus: bool)
+
 const PATH: String = "user://settings.cfg"
 
 var config: ConfigFile = ConfigFile.new()
@@ -38,6 +40,13 @@ func get_setting(section: String, key: String, default_value: Variant) -> Varian
 
 func set_setting(section: String, key: String, value: Variant) -> void:
 	config.set_value(section, key, value)
+
+func hinweise_aus() -> bool:
+	return bool(get_setting("gameplay", "hinweise_aus", false))
+
+func setze_hinweise_aus(aus: bool) -> void:
+	set_setting("gameplay", "hinweise_aus", aus)
+	hinweise_geaendert.emit(aus)
 
 func save_settings() -> void:
 	var error: Error = config.save(PATH)

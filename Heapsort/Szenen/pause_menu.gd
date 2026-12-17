@@ -6,9 +6,6 @@ extends CanvasLayer
 @onready var guide: Control = $HeapsortGuide
 @onready var heap_sort: HeapSort = $"../HeapSort"
 
-@onready var phase_label: Label = $Overlay/InfoContainer/PhaseLabel
-@onready var hint_label: Label = $Overlay/InfoContainer/HintLabel
-
 # Knoten des Limit-Popups
 @onready var limit_popup: Control = $LimitPopup
 
@@ -43,9 +40,6 @@ func _ready() -> void:
 	settings.visibility_changed.connect(_on_settings_visibility_changed)
 	guide.get_node("VBoxContainer/BackButton").pressed.connect(_on_guide_back_button_pressed)
 	guide.get_node("VBoxContainer/ReplayGuideButton").pressed.connect(_on_replay_guide_pressed)
-
-	heap_sort.phase_changed.connect(_on_phase_changed)
-	heap_sort.hint_changed.connect(_on_hint_changed)
 
 	# Signal fuer das Limit-Popup
 	heap_sort.limit_reached.connect(_on_limit_reached)
@@ -96,9 +90,6 @@ func pausieren() -> void:
 	if heap_sort.limit_locked:
 		return
 
-	_on_phase_changed(heap_sort.state.phase)
-	_on_hint_changed(heap_sort.get_current_hint())
-
 	get_tree().paused = true
 	MenuManager.open_menu(overlay)
 
@@ -148,22 +139,6 @@ func _on_guide_button_pressed() -> void:
 
 func _on_guide_back_button_pressed() -> void:
 	MenuManager.go_back()
-
-
-func _on_phase_changed(phase: int) -> void:
-	match phase:
-		HeapSortState.Phase.BUILD:
-			phase_label.text = "Aktuelle Phase: Max-Heap aufbauen"
-
-		HeapSortState.Phase.SORT:
-			phase_label.text = "Aktuelle Phase: Sortieren und Absenken"
-
-		HeapSortState.Phase.DONE:
-			phase_label.text = "Aktuelle Phase: Abgeschlossen"
-
-
-func _on_hint_changed(hint: String) -> void:
-	hint_label.text = "Algorithmus-Hinweis:\n" + hint
 
 
 # Limit-Popup oeffnen

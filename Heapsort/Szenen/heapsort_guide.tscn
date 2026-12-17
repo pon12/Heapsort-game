@@ -2,6 +2,16 @@
 
 [ext_resource type="Texture2D" uid="uid://bbd5vhhu2m4u6" path="res://Assets/Ui_Guide.png" id="1_ryq7s"]
 [ext_resource type="Texture2D" uid="uid://bn8n6i8wwqoq6" path="res://Assets/Lichterkette/Pfeil_Links.png" id="2_ecxhx"]
+[ext_resource type="Texture2D" uid="uid://df8gs5uk1ybn5" path="res://Assets/Nudelholz.png" id="nudelholz"]
+[ext_resource type="Texture2D" path="res://Assets/UI/Brett mit Teig neu.png" id="brett_teig"]
+
+[sub_resource type="AtlasTexture" id="Nudelholz_zuschnitt"]
+atlas = ExtResource("nudelholz")
+region = Rect2(88, 258, 1200, 269)
+
+[sub_resource type="AtlasTexture" id="Brett_zuschnitt"]
+atlas = ExtResource("brett_teig")
+region = Rect2(289, 40, 770, 676)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k4c06"]
 texture = ExtResource("2_ecxhx")
@@ -31,15 +41,37 @@ color = Color(0, 0, 0, 0.39215687)
 
 [node name="Background" type="TextureRect" parent="." unique_id=1572146400]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -342.0
+offset_top = -294.0
+offset_right = 342.0
+offset_bottom = 306.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(1.2, 1.2)
-pivot_offset_ratio = Vector2(0.5, 0.7)
 mouse_filter = 2
-texture = ExtResource("1_ryq7s")
+texture = SubResource("Brett_zuschnitt")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Nudelholz" type="TextureRect" parent="." unique_id=1450011401]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -324.0
+offset_right = 300.0
+offset_bottom = -190.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("Nudelholz_zuschnitt")
 expand_mode = 1
 stretch_mode = 5
 
@@ -50,10 +82,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -182.5
-offset_top = -241.0
-offset_right = 200.5
-offset_bottom = -199.0
+offset_left = -191.5
+offset_top = -279.0
+offset_right = 191.5
+offset_bottom = -235.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(1, 0.9490196, 0.8392157, 1)
@@ -66,10 +98,10 @@ vertical_alignment = 1
 
 [node name="InfoContainer" type="VBoxContainer" parent="." unique_id=271121912]
 layout_mode = 0
-offset_left = 363.0
-offset_top = 218.0
-offset_right = 823.0
-offset_bottom = 576.0
+offset_left = 355.0
+offset_top = 162.0
+offset_right = 797.0
+offset_bottom = 520.0
 theme_override_constants/separation = 15
 
 [node name="BuildTitle" type="Label" parent="InfoContainer" unique_id=913288855]

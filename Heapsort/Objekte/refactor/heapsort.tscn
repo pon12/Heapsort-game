@@ -15,7 +15,65 @@
 [ext_resource type="Texture2D" uid="uid://ch32tsiqr17qo" path="res://Assets/Socke_Voll.png" id="6_e8t2e"]
 [ext_resource type="Material" uid="uid://b3gga3mlu6det" path="res://Shader/kugel_material.tres" id="7_dbq7l"]
 [ext_resource type="PackedScene" uid="uid://bcfcj5k8jsxfj" path="res://Szenen/pause_menu.tscn" id="14_11r03"]
+[ext_resource type="Script" uid="uid://iv4v2yn08eqs" path="res://Scripte/refactor/hint_label.gd" id="14_dbq7l"]
+[ext_resource type="Texture2D" path="res://Assets/hintergrund_zimmer_blur.png" id="fokus_blur"]
+[ext_resource type="Script" path="res://Scripte/refactor/baum_fokus.gd" id="fokus_skript"]
 [ext_resource type="Material" uid="uid://coctvc06pkogw" path="res://Shader/sock_material.tres" id="14_u5ajo"]
+[ext_resource type="Texture2D" uid="uid://b4tjfavm4h7ro" path="res://Assets/Lupe.png" id="lupe"]
+
+[sub_resource type="AtlasTexture" id="Lupe_zuschnitt"]
+atlas = ExtResource("lupe")
+region = Rect2(96, 81, 314, 310)
+
+[sub_resource type="StyleBoxFlat" id="Lupe_kreis"]
+content_margin_left = 15.0
+content_margin_top = 15.0
+content_margin_right = 15.0
+content_margin_bottom = 15.0
+bg_color = Color(0.678, 0.333, 0.294, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.11, 0.07, 0.05, 1)
+corner_radius_top_left = 46
+corner_radius_top_right = 46
+corner_radius_bottom_right = 46
+corner_radius_bottom_left = 46
+
+[sub_resource type="StyleBoxFlat" id="Lupe_kreis_hover"]
+content_margin_left = 15.0
+content_margin_top = 15.0
+content_margin_right = 15.0
+content_margin_bottom = 15.0
+bg_color = Color(0.749, 0.404, 0.361, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.11, 0.07, 0.05, 1)
+corner_radius_top_left = 46
+corner_radius_top_right = 46
+corner_radius_bottom_right = 46
+corner_radius_bottom_left = 46
+
+[sub_resource type="StyleBoxFlat" id="Lupe_kreis_pressed"]
+content_margin_left = 15.0
+content_margin_top = 15.0
+content_margin_right = 15.0
+content_margin_bottom = 15.0
+bg_color = Color(0.588, 0.278, 0.243, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.11, 0.07, 0.05, 1)
+corner_radius_top_left = 46
+corner_radius_top_right = 46
+corner_radius_bottom_right = 46
+corner_radius_bottom_left = 46
+
+[sub_resource type="StyleBoxEmpty" id="Lupe_fokus"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_nuh55"]
 animations = [{
@@ -51,11 +109,34 @@ script = ExtResource("1_0tcyg")
 z_index = -2
 texture = ExtResource("2_u5ajo")
 
+[node name="HintergrundUnscharf" type="Sprite2D" parent="." unique_id=1290556112]
+visible = false
+modulate = Color(1, 1, 1, 0)
+z_index = -2
+texture = ExtResource("fokus_blur")
+
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=674250135]
 z_index = -1
 position = Vector2(-327, 54.999992)
 scale = Vector2(0.69, 0.69)
 texture = ExtResource("2_dbq7l")
+
+[node name="FokusKnopf" type="Button" parent="Sprite2D" unique_id=1784403952]
+offset_left = -53.0
+offset_top = 274.0
+offset_right = 39.0
+offset_bottom = 366.0
+tooltip_text = "Baum hervorheben (F)"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/focus = SubResource("Lupe_fokus")
+theme_override_styles/normal = SubResource("Lupe_kreis")
+theme_override_styles/hover = SubResource("Lupe_kreis_hover")
+theme_override_styles/pressed = SubResource("Lupe_kreis_pressed")
+theme_override_styles/hover_pressed = SubResource("Lupe_kreis_pressed")
+icon = SubResource("Lupe_zuschnitt")
+icon_alignment = 1
+expand_icon = true
 
 [node name="HeapSort" type="Node" parent="." unique_id=2133388298]
 script = ExtResource("2_m66yo")
@@ -82,7 +163,19 @@ edge_frames = SubResource("SpriteFrames_nuh55")
 edge_thickness = 100.0
 
 [node name="ArrayView" type="Node2D" parent="." unique_id=813461971]
-position = Vector2(1, -283)
+visible = false
+position = Vector2(60, -283)
+script = ExtResource("4_hxg46")
+font_size = 26
+outline_color = Color(1, 1, 1, 0)
+cell_texture = ExtResource("5_u5qf6")
+sorted_texture = ExtResource("6_e8t2e")
+texture_scale = 2.0
+texture_offset = Vector2(5, -10)
+
+[node name="FireplaceArray" type="Node2D" parent="." unique_id=2114473684]
+position = Vector2(351, 9)
+scale = Vector2(0.5, 0.5)
 script = ExtResource("4_hxg46")
 font_size = 26
 heap_color = Color(0.6156863, 0.078431375, 0.043137256, 1)
@@ -94,17 +187,6 @@ texture_scale = 2.0
 texture_offset = Vector2(5, -10)
 recolor_material = ExtResource("14_u5ajo")
 
-[node name="FireplaceArray" type="Node2D" parent="." unique_id=2114473684]
-position = Vector2(351, 9)
-scale = Vector2(0.5, 0.5)
-script = ExtResource("4_hxg46")
-font_size = 26
-outline_color = Color(1, 1, 1, 0)
-cell_texture = ExtResource("5_u5qf6")
-sorted_texture = ExtResource("6_e8t2e")
-texture_scale = 2.0
-texture_offset = Vector2(5, -10)
-
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1478873313]
 
 [node name="HeapsortMainUI" parent="." unique_id=1254715391 node_paths=PackedStringArray("heapsort") instance=ExtResource("5_c6fh0")]
@@ -114,5 +196,35 @@ offset_right = -575.0
 offset_bottom = -323.0
 heapsort = NodePath("../HeapSort")
 
+[node name="HintLabel" type="Label" parent="HeapsortMainUI" unique_id=529117272 node_paths=PackedStringArray("heap_sort", "heap_tree")]
+layout_mode = 0
+offset_left = 476.0
+offset_top = 332.0
+offset_right = 720.0
+offset_bottom = 332.0
+mouse_filter = 2
+script = ExtResource("14_dbq7l")
+heap_sort = NodePath("../../HeapSort")
+heap_tree = NodePath("../../HeapTree")
+theme_type_variation = &"HinweisLabel"
+custom_minimum_size = Vector2(244, 0)
+
+[node name="BaumFokus" type="Node" parent="." unique_id=903318876 node_paths=PackedStringArray("baum", "heap_tree", "knopf", "unscharf", "hint_label", "array_anzeige", "ausblenden")]
+script = ExtResource("fokus_skript")
+fokus_skalierung = 1.08
+fokus_position = Vector2(0, 38)
+fokus_abstand = 54.0
+hinweis_position = Vector2(891, 350)
+baum = NodePath("../Sprite2D")
+heap_tree = NodePath("../HeapTree")
+knopf = NodePath("../Sprite2D/FokusKnopf")
+unscharf = NodePath("../HintergrundUnscharf")
+hint_label = NodePath("../HeapsortMainUI/HintLabel")
+array_anzeige = NodePath("../FireplaceArray")
+ausblenden = [NodePath("../HeapsortMainUI/MistelBox"), NodePath("../HeapsortMainUI/PauseHintLabel")]
+
 [node name="PauseMenu" parent="." unique_id=715388355 instance=ExtResource("14_11r03")]
 level_selection_path = "uid://dv5rajqbrad12"
+
+[editable path="HeapsortMainUI"]
+

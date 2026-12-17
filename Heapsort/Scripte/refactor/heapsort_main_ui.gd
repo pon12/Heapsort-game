@@ -1,13 +1,16 @@
 extends Control
 
 @export var heapsort: HeapSort
+@export var theme_play: Theme
+@export var theme_pause: Theme
+@export var theme_fertig: Theme
 
-@onready var auto_algo: Button = $VBoxContainer/AutoAlgo
-@onready var moves_label: Label = $VBoxContainer/MovesLabel
-@onready var errors_label: Label = $VBoxContainer/ErrorsLabel
-@onready var level_label: Label = $VBoxContainer/LevelLabel
-@onready var restart_button: Button = $RestartButton
-@onready var pause_hint_label: Label = $PauseHintLabel
+@onready var auto_algo: Button = $Leiste/HBoxContainer/AutoAlgo
+@onready var moves_label: Label = $Leiste/Zaehler/MovesLabel
+@onready var errors_label: Label = $Leiste/Zaehler/ErrorsLabel
+@onready var level_label: Label = $Leiste/LevelLabel
+@onready var restart_button: Button = $Leiste/RestartButton
+@onready var pause_hint_label: RichTextLabel = $PauseHintLabel
 
 func _ready() -> void:
 	if heapsort == null:
@@ -18,11 +21,14 @@ func _ready() -> void:
 		return
 	restart_button.visible = heapsort.level_mode
 	pause_hint_label.visible = true
+	pause_hint_label.text = steuerung_text()
 
 	restart_button.pressed.connect(on_restart_pressed)
 
 	heapsort.limits_changed.connect(on_limits_changed)
 	heapsort.auto_play_changed.connect(on_auto_play_changed)
+	heapsort.phase_changed.connect(func(_phase: int) -> void: aktualisiere_auto_knopf())
+	aktualisiere_auto_knopf()
 
 	on_limits_changed(
 		heapsort.moves_used,
@@ -43,10 +49,10 @@ func _ready() -> void:
 
 
 func hide_level_controls() -> void:
-	$VBoxContainer/HBoxContainer.hide()
-	$VBoxContainer/AutoAlgo.hide()
-	$VBoxContainer/AutoAlgoSpeed.hide()
-	$VBoxContainer/Numbers.hide()
+	$Leiste/HBoxContainer.hide()
+	$Leiste/HBoxContainer/AutoAlgo.hide()
+	$Leiste/SpeedGruppe.hide()
+	$Leiste/NumbersGruppe.hide()
 
 
 func on_forward_pressed() -> void:
@@ -68,7 +74,21 @@ func on_auto_algo_toggled(toggled_on: bool) -> void:
 
 func on_auto_play_changed(running: bool) -> void:
 	auto_algo.set_pressed_no_signal(running)
-	auto_algo.text = "Stop" if running else "Start"
+	aktualisiere_auto_knopf()
+
+
+func aktualisiere_auto_knopf() -> void:
+	if heapsort == null or auto_algo == null:
+		return
+	if heapsort.is_finished():
+		auto_algo.theme = theme_fertig
+		auto_algo.tooltip_text = "Fertig sortiert"
+	elif heapsort.is_auto_running():
+		auto_algo.theme = theme_pause
+		auto_algo.tooltip_text = "Anhalten (Leertaste)"
+	else:
+		auto_algo.theme = theme_play
+		auto_algo.tooltip_text = "Automatisch sortieren (Leertaste)"
 
 
 func on_auto_algo_speed_value_changed(value: float) -> void:
@@ -105,3 +125,20 @@ func on_limits_changed(moves: int, max_moves: int, errors: int, max_errors: int)
 
 func on_restart_pressed() -> void:
 	heapsort.reset()
+
+
+func steuerung_text() -> String:
+	var zeilen: Array[String] = [
+		taste("ESC", "Pause-Menü"),
+		taste("F", "Baum zoomen"),
+		taste("Leertaste", "Auto-Zug vor"),
+		taste("← / →", "1 Schritt zurück / weiter"),
+	]
+	var text := "[table=2]"
+	for zeile in zeilen:
+		text += zeile
+	return text + "[/table]"
+
+
+func taste(name: String, wirkung: String) -> String:
+	return "[cell]%s[/cell][cell] →  %s[/cell]" % [name, wirkung]

@@ -2,6 +2,9 @@ extends AudioStreamPlayer
 
 signal song_changed(index: int)
 @export var songs: Array[AudioStream] = []
+## Anzeigename im Song-Dropdown, gleiche Reihenfolge wie "songs".
+## Leerer Eintrag = automatischer Name ("Song 1", "Song 2", ...).
+@export var song_namen: Array[String] = []
 
 var current_song_index: int = 0
 
@@ -52,6 +55,9 @@ func _on_song_finished() -> void:
 func get_song_name(index: int) -> String:
 	if index < 0 or index >= songs.size():
 		return ""
+
+	if index < song_namen.size() and song_namen[index] != "":
+		return song_namen[index]
 
 	var song: AudioStream = songs[index]
 

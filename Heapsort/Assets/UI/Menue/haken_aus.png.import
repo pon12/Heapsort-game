@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dgkdwaql584bm"
-path="res://.godot/imported/Kugel_Rot.png-915e6aa9d32359fd4f43b1340acf8b6e.ctex"
+uid="uid://csimu2is2mykd"
+path="res://.godot/imported/haken_aus.png-a74d69a934bd42e9ccf5056f9e8f8c65.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Kugel_Rot.png"
-dest_files=["res://.godot/imported/Kugel_Rot.png-915e6aa9d32359fd4f43b1340acf8b6e.ctex"]
+source_file="res://Assets/UI/Menue/haken_aus.png"
+dest_files=["res://.godot/imported/haken_aus.png-a74d69a934bd42e9ccf5056f9e8f8c65.ctex"]
 
 [params]
 

@@ -17,6 +17,16 @@
 [ext_resource type="Texture2D" uid="uid://djwsv6wfqo5by" path="res://Assets/UI/clicked/Quit_clicked.png" id="10_8d6hx"]
 [ext_resource type="Texture2D" uid="uid://cpsebpfic1oxj" path="res://Assets/UI/hover/Quit_hover.png" id="11_ufep0"]
 [ext_resource type="Texture2D" uid="uid://bbd5vhhu2m4u6" path="res://Assets/Ui_Guide.png" id="17_57hc3"]
+[ext_resource type="Texture2D" path="res://Assets/UI/Brett mit Teig neu.png" id="brett_teig"]
+[ext_resource type="Texture2D" uid="uid://df8gs5uk1ybn5" path="res://Assets/Nudelholz.png" id="nudelholz"]
+
+[sub_resource type="AtlasTexture" id="Nudelholz_zuschnitt"]
+atlas = ExtResource("nudelholz")
+region = Rect2(88, 258, 1200, 269)
+
+[sub_resource type="AtlasTexture" id="Brett_zuschnitt"]
+atlas = ExtResource("brett_teig")
+region = Rect2(289, 40, 770, 676)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5qyby"]
 texture = ExtResource("3_55rjw")
@@ -54,6 +64,51 @@ texture = ExtResource("10_8d6hx")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_v1xl7"]
 texture = ExtResource("11_ufep0")
 
+[sub_resource type="StyleBoxTexture" id="Win_5qyby"]
+content_margin_left = 62.0
+content_margin_right = 14.0
+texture = ExtResource("3_55rjw")
+
+[sub_resource type="StyleBoxTexture" id="Win_2ltgk"]
+content_margin_left = 62.0
+content_margin_right = 14.0
+texture = ExtResource("4_mhu3n")
+
+[sub_resource type="StyleBoxTexture" id="Win_x22qq"]
+content_margin_left = 62.0
+content_margin_right = 14.0
+texture = ExtResource("5_5blef")
+
+[sub_resource type="StyleBoxTexture" id="Win_yydui"]
+content_margin_left = 62.0
+content_margin_right = 14.0
+texture = ExtResource("6_yydui")
+
+[sub_resource type="StyleBoxTexture" id="Win_4uryn"]
+content_margin_left = 62.0
+content_margin_right = 14.0
+texture = ExtResource("7_57hc3")
+
+[sub_resource type="StyleBoxTexture" id="Win_57hc3"]
+content_margin_left = 62.0
+content_margin_right = 14.0
+texture = ExtResource("8_4uryn")
+
+[sub_resource type="StyleBoxTexture" id="Win_b6w4c"]
+content_margin_left = 62.0
+content_margin_right = 14.0
+texture = ExtResource("9_jplsy")
+
+[sub_resource type="StyleBoxTexture" id="Win_wccvr"]
+content_margin_left = 62.0
+content_margin_right = 14.0
+texture = ExtResource("10_8d6hx")
+
+[sub_resource type="StyleBoxTexture" id="Win_v1xl7"]
+content_margin_left = 62.0
+content_margin_right = 14.0
+texture = ExtResource("11_ufep0")
+
 [node name="PauseMenu" type="CanvasLayer" unique_id=715388355]
 process_mode = 3
 script = ExtResource("1_gewvb")
@@ -78,28 +133,49 @@ color = Color(0, 0, 0, 0.39215687)
 
 [node name="Background" type="TextureRect" parent="Overlay" unique_id=1484065247]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -342.0
+offset_top = -294.0
+offset_right = 342.0
+offset_bottom = 306.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(1.2, 1.2)
-pivot_offset_ratio = Vector2(0.5, 0.7)
 mouse_filter = 2
-texture = ExtResource("2_5qyby")
+texture = SubResource("Brett_zuschnitt")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Nudelholz" type="TextureRect" parent="Overlay" unique_id=1450011401]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -324.0
+offset_right = 300.0
+offset_bottom = -190.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("Nudelholz_zuschnitt")
 expand_mode = 1
 stretch_mode = 5
 
 [node name="Title" type="Label" parent="Overlay" unique_id=1115520823]
 layout_mode = 0
-offset_left = 393.0
-offset_top = 35.0
+offset_left = 376.0
+offset_top = 166.0
 offset_right = 776.0
-offset_bottom = 185.0
-theme_override_colors/font_color = Color(1, 0.9490196, 0.8392157, 1)
-theme_override_colors/font_outline_color = Color(0.23137255, 0.14117648, 0.09411765, 1)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 40
+offset_bottom = 216.0
+theme_override_colors/font_color = Color(0.231, 0.141, 0.094, 1)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 36
 text = "PAUSE"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -112,9 +188,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -220.0
-offset_top = -121.0
+offset_top = -78.0
 offset_right = 233.0
-offset_bottom = -1.0
+offset_bottom = 42.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/h_separation = 20
@@ -158,43 +234,25 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_v1xl7")
 text = "       zum Hauptmenü"
 
 [node name="InfoContainer" type="VBoxContainer" parent="Overlay" unique_id=334084493]
-custom_minimum_size = Vector2(420, 100)
+custom_minimum_size = Vector2(440, 60)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -206.0
-offset_top = 87.0
-offset_right = 214.0
-offset_bottom = 187.0
+offset_left = -214.0
+offset_top = 80.0
+offset_right = 226.0
+offset_bottom = 160.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PhaseLabel" type="Label" parent="Overlay/InfoContainer" unique_id=184407769]
-layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 18
-text = "Aktuelle Phase:"
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 3
-
-[node name="HintLabel" type="Label" parent="Overlay/InfoContainer" unique_id=15319586]
-layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 18
-text = "Algorithmus-Hinweis:"
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 3
-
 [node name="LegendLabel" type="Label" parent="Overlay/InfoContainer" unique_id=866652336]
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0.231, 0.141, 0.094, 1)
 theme_override_font_sizes/font_size = 18
-text = "Rot: Fehler - Bunt: Korrekt - Dunkel: Inaktiv"
+text = "Farben der Lichterketten am Baum:\nRot: Fehler – Bunt: Korrekt – Dunkel: Inaktiv"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
@@ -228,18 +286,37 @@ color = Color(0, 0, 0, 0.5019608)
 
 [node name="Background" type="TextureRect" parent="LimitPopup" unique_id=126639062]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -114.0
-offset_top = -89.0
-offset_right = -114.0
-offset_bottom = -89.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -342.0
+offset_top = -294.0
+offset_right = 342.0
+offset_bottom = 306.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(1.2, 1.2)
 mouse_filter = 2
-texture = ExtResource("17_57hc3")
+texture = SubResource("Brett_zuschnitt")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Nudelholz" type="TextureRect" parent="LimitPopup" unique_id=1450011402]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -324.0
+offset_right = 300.0
+offset_bottom = -190.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("Nudelholz_zuschnitt")
 expand_mode = 1
 stretch_mode = 5
 
@@ -251,35 +328,63 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -20.0
-offset_top = -56.5
 offset_right = 20.0
-offset_bottom = 56.5
 grow_horizontal = 2
-grow_vertical = 2
+theme_override_constants/separation = 10
+offset_top = -125.0
+offset_bottom = -95.0
+grow_vertical = 1
 
 [node name="Title" type="Label" parent="LimitPopup/VBoxContainer" unique_id=755877318]
 layout_mode = 2
 text = "Fehlerlimit überschritten!"
+theme_override_colors/font_color = Color(0.23137255, 0.14117648, 0.09411765, 1)
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
 
 [node name="MessageLabel" type="Label" parent="LimitPopup/VBoxContainer" unique_id=817278498]
 layout_mode = 2
-text = "Möchtest du es erbeut versuchen?"
+theme_override_colors/font_color = Color(0.23137255, 0.14117648, 0.09411765, 1)
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+text = "Möchtest du es erneut versuchen?"
 
 [node name="CounterLabel" type="Label" parent="LimitPopup/VBoxContainer" unique_id=1235462992]
 layout_mode = 2
 text = "4/3 Fehler"
+theme_override_colors/font_color = Color(0.23137255, 0.14117648, 0.09411765, 1)
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
 
 [node name="RetryButton" type="Button" parent="LimitPopup/VBoxContainer" unique_id=1410420487]
 layout_mode = 2
-text = "Erneut Versuchen"
+custom_minimum_size = Vector2(230, 55)
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxTexture_5qyby")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_2ltgk")
+theme_override_styles/hover = SubResource("StyleBoxTexture_x22qq")
+text = "    Erneut versuchen"
 
 [node name="RandomButton" type="Button" parent="LimitPopup/VBoxContainer" unique_id=1398755075]
 layout_mode = 2
-text = "Neue Verteilung"
+custom_minimum_size = Vector2(230, 55)
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxTexture_yydui")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_4uryn")
+theme_override_styles/hover = SubResource("StyleBoxTexture_57hc3")
+text = "    Neue Verteilung"
 
 [node name="MainMenuButton" type="Button" parent="LimitPopup/VBoxContainer" unique_id=732677373]
 layout_mode = 2
-text = "Zum Hauptmenü"
+custom_minimum_size = Vector2(230, 55)
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxTexture_b6w4c")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_wccvr")
+theme_override_styles/hover = SubResource("StyleBoxTexture_v1xl7")
+text = "    Zum Hauptmenü"
 
 [node name="WinPopup" type="Control" parent="." unique_id=1016811204]
 visible = false
@@ -297,21 +402,41 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.5882353)
+color = Color(0, 0, 0, 0.5019608)
 
 [node name="Background" type="TextureRect" parent="WinPopup" unique_id=2044688423]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -114.0
-offset_top = -89.0
-offset_right = -114.0
-offset_bottom = -89.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -342.0
+offset_top = -294.0
+offset_right = 342.0
+offset_bottom = 306.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(1.2, 1.2)
-texture = ExtResource("17_57hc3")
+mouse_filter = 2
+texture = SubResource("Brett_zuschnitt")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Nudelholz" type="TextureRect" parent="WinPopup" unique_id=1450011403]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -324.0
+offset_right = 300.0
+offset_bottom = -190.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("Nudelholz_zuschnitt")
 expand_mode = 1
 stretch_mode = 5
 
@@ -322,38 +447,62 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -4.0
-offset_top = -56.5
-offset_right = 4.0
-offset_bottom = 56.5
+offset_left = -20.0
+offset_top = -125.0
+offset_right = 20.0
+offset_bottom = -95.0
 grow_horizontal = 2
-grow_vertical = 2
-pivot_offset = Vector2(-200, 200)
-pivot_offset_ratio = Vector2(-200, 200)
-theme_override_constants/separation = 15
-alignment = 1
+grow_vertical = 1
+theme_override_constants/separation = 10
 
 [node name="Title" type="Label" parent="WinPopup/VBoxContainer" unique_id=97852826]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.23137255, 0.14117648, 0.09411765, 1)
+theme_override_font_sizes/font_size = 26
 text = "Level abgeschlossen!"
+horizontal_alignment = 1
 
 [node name="MessageLabel" type="Label" parent="WinPopup/VBoxContainer" unique_id=1214340057]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.23137255, 0.14117648, 0.09411765, 1)
+theme_override_font_sizes/font_size = 18
 text = "Glückwunsch du hast das Level geschafft!"
+horizontal_alignment = 1
 
 [node name="CounterLabel" type="Label" parent="WinPopup/VBoxContainer" unique_id=1719075082]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.23137255, 0.14117648, 0.09411765, 1)
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
 
 [node name="NextButton" type="Button" parent="WinPopup/VBoxContainer" unique_id=555078209]
 layout_mode = 2
+custom_minimum_size = Vector2(275, 55)
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("Win_5qyby")
+theme_override_styles/pressed = SubResource("Win_2ltgk")
+theme_override_styles/hover = SubResource("Win_x22qq")
 text = "Nächstes Level"
 
 [node name="RetryButton" type="Button" parent="WinPopup/VBoxContainer" unique_id=1214422678]
 layout_mode = 2
+custom_minimum_size = Vector2(275, 55)
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("Win_yydui")
+theme_override_styles/pressed = SubResource("Win_4uryn")
+theme_override_styles/hover = SubResource("Win_57hc3")
 text = "Level erneut spielen"
 
 [node name="LevelSelectionButton" type="Button" parent="WinPopup/VBoxContainer" unique_id=318839555]
 layout_mode = 2
+custom_minimum_size = Vector2(275, 55)
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("Win_b6w4c")
+theme_override_styles/pressed = SubResource("Win_wccvr")
+theme_override_styles/hover = SubResource("Win_v1xl7")
 text = "Zur Levelauswahl"
 
 [connection signal="pressed" from="Overlay/GridContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
