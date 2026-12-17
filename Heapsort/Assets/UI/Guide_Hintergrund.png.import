@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d3laxpobf1nac"
-path="res://.godot/imported/seite_9_einstellungen.png-c97e804c72a4b22d25feddb7c6399b59.ctex"
+uid="uid://m7bx4h08ocse"
+path="res://.godot/imported/Guide_Hintergrund.png-2e5bcf7c9f00443e82b0c826b055b46c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Guide/seite_9_einstellungen.png"
-dest_files=["res://.godot/imported/seite_9_einstellungen.png-c97e804c72a4b22d25feddb7c6399b59.ctex"]
+source_file="res://Assets/UI/Guide_Hintergrund.png"
+dest_files=["res://.godot/imported/Guide_Hintergrund.png-2e5bcf7c9f00443e82b0c826b055b46c.ctex"]
 
 [params]
 
