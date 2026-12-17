@@ -6,34 +6,12 @@ signal fehlerlimit_geaendert(aus: bool)
 const PATH: String = "user://settings.cfg"
 
 var config: ConfigFile = ConfigFile.new()
-var letzte_fenstergroesse: Vector2i = Vector2i.ZERO
 
 func _ready() -> void:
 	var error: Error = config.load(PATH)
 	if error != OK and error != ERR_FILE_NOT_FOUND:
 		push_warning("Settings: could not read %s (error %d)" % [PATH, error])
 	apply_all_settings()
-	var fenster := get_window()
-	letzte_fenstergroesse = fenster.size
-	fenster.min_size = Vector2i(576, 324)
-	fenster.size_changed.connect(halte_seitenverhaeltnis)
-
-
-func halte_seitenverhaeltnis() -> void:
-	var fenster := get_window()
-	if fenster.mode != Window.MODE_WINDOWED:
-		letzte_fenstergroesse = fenster.size
-		return
-	var verhaeltnis: float = float(ProjectSettings.get_setting("display/window/size/viewport_width")) / float(ProjectSettings.get_setting("display/window/size/viewport_height"))
-	var groesse := fenster.size
-	var ziel := groesse
-	if absi(groesse.x - letzte_fenstergroesse.x) >= absi(groesse.y - letzte_fenstergroesse.y):
-		ziel.y = roundi(groesse.x / verhaeltnis)
-	else:
-		ziel.x = roundi(groesse.y * verhaeltnis)
-	letzte_fenstergroesse = ziel
-	if ziel != groesse:
-		fenster.set_deferred("size", ziel)
 
 func apply_all_settings() -> void:
 	apply_display()
