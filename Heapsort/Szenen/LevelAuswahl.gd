@@ -32,7 +32,6 @@ func _on_level_pressed(index: int) -> void:
 		print("Level ", index + 1, " ist noch nicht verknüpft")
 		return
 
-	SoundManager.play_level_open()
 	get_tree().change_scene_to_file(level_szenen[index])
 
 

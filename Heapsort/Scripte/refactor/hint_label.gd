@@ -22,6 +22,7 @@ extends Label
 @export_multiline var text_sift_done_build: String = "Richtig! Die {klein} hat ihren Platz gefunden. Als Nächstes ist die {dran} dran."
 @export_multiline var text_extract_correct: String = "Super! Die {gross} ist fertig sortiert. Jetzt muss die {klein} von der Spitze nach unten sinken, immer zum größeren Kind."
 @export_multiline var text_correct_swap: String = "Das war ein guter Tausch!"
+@export_multiline var text_other_order: String = "Gültiger Tausch! Heapsort geht zwar in anderer Reihenfolge vor, aber so klappt es auch. Als Nächstes ist die {dran} dran."
 @export_multiline var text_auto_prefix: String = "Automatischer Schritt: "
 
 @export_group("Texte: Falsche Züge")
@@ -161,6 +162,16 @@ func explain_correct(a: int, b: int, before: HeapSortState) -> String:
 		"gross": value(before, child),
 		"klein": value(before, parent),
 	}
+	var preferred := Vector2i(a, b) if heap_sort.level_mode else HeapSortState.NO_SWAP
+	var expected := before.copy().advance(preferred)
+	if Vector2i(mini(expected.x, expected.y), maxi(expected.x, expected.y)) != Vector2i(parent, child):
+		if all_nodes_valid(after):
+			return fill(text_phase_correct, after)
+		var naechster := after.copy().advance()
+		if naechster != HeapSortState.NO_SWAP:
+			values["dran"] = value(after, mini(naechster.x, naechster.y))
+			return fill(text_other_order, after, values)
+		return text_correct_swap
 	if after.current >= 0 and after.current < after.heap_size:
 		var target := after.sift_target(after.current)
 		if target != after.current:

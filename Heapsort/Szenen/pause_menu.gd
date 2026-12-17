@@ -98,6 +98,7 @@ func pausieren() -> void:
 
 	get_tree().paused = true
 	MenuManager.open_menu(overlay)
+	SoundManager.play_menu_open()
 
 
 func fortsetzen() -> void:

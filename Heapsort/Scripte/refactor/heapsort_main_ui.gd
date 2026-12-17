@@ -114,10 +114,13 @@ func on_limits_changed(moves: int, max_moves: int, errors: int, max_errors: int)
 	moves_label.visible = heapsort.challenge_mode or heapsort.level_mode
 	errors_label.visible = heapsort.challenge_mode or heapsort.level_mode
 
-	moves_label.text = "Züge: %d / %s" % [
-		moves,
-		"∞" if max_moves < 0 else str(max_moves)
-	]
+	if not heapsort.level_mode:
+		moves_label.text = "Züge: %d / %d" % [moves, heapsort.required_moves]
+	else:
+		moves_label.text = "Züge: %d / %s" % [
+			moves,
+			"∞" if max_moves < 0 else str(max_moves)
+		]
 
 	if max_errors >= 0 and errors > max_errors:
 		errors_label.text = "Fehler\nüberschritten"

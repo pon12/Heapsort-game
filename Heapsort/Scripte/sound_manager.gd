@@ -1,5 +1,8 @@
 extends Node
 
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
 var swap_sound: AudioStream = preload("res://Audio/Soundeffects/Kugel Swap.mp3")
 
 func play_swap() -> void:
@@ -13,14 +16,14 @@ func play_swap() -> void:
 	player.play()
 	player.finished.connect(player.queue_free)
 
-var level_open_sound: AudioStream = preload("res://Audio/Soundeffects/Menü Sound.mp3")
+var menu_sound: AudioStream = preload("res://Audio/Soundeffects/Menü Sound.mp3")
 
-func play_level_open() -> void:
-	if level_open_sound == null:
+func play_menu_open() -> void:
+	if menu_sound == null:
 		return
 
 	var player := AudioStreamPlayer.new()
-	player.stream = level_open_sound
+	player.stream = menu_sound
 	player.bus = "SFX"
 	add_child(player)
 	player.play()

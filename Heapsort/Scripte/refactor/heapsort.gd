@@ -306,6 +306,7 @@ func manual_swap(a: int, b: int) -> SwapResult:
 		or
 		(expected.x == b and expected.y == a)
 	)
+	var gueltig := matches or lokal_richtig(a, b)
 	# Manuelles Rueckgaengigmachen
 	if not history.is_empty():
 		var last_entry: Dictionary = history.back()
@@ -316,7 +317,7 @@ func manual_swap(a: int, b: int) -> SwapResult:
 			(last_pair.x == b and last_pair.y == a)
 		)
 		var last_was_wrong: bool = last_entry.get("wrong", false)
-		if same_pair and (last_was_wrong or not matches):
+		if same_pair and (last_was_wrong or not gueltig):
 			if step_backward():
 				return SwapResult.CORRECT
 	if a >= state.heap_size or b >= state.heap_size:
@@ -330,18 +331,30 @@ func manual_swap(a: int, b: int) -> SwapResult:
 		state.restart_heapify()
 	if challenge_mode:
 		moves_used += 1
-		if not matches:
+		if not gueltig:
 			errors_used += 1
 	history.append({
 		"state": before,
 		"pair": Vector2i(a, b),
-		"wrong": not matches
+		"wrong": not gueltig
 	})
 	swap_performed.emit(a, b, true)
 	after_change()
 	check_limits()
 
-	return SwapResult.CORRECT if matches else SwapResult.WRONG
+	return SwapResult.CORRECT if gueltig else SwapResult.WRONG
+
+
+func lokal_richtig(a: int, b: int) -> bool:
+	var eltern := mini(a, b)
+	var kind := maxi(a, b)
+	if kind >= state.heap_size or (kind - 1) >> 1 != eltern:
+		return false
+	var kind_wert := state.key_at(kind)
+	if kind_wert <= state.key_at(eltern):
+		return false
+	var geschwister := kind + 1 if kind % 2 == 1 else kind - 1
+	return geschwister >= state.heap_size or kind_wert >= state.key_at(geschwister)
 
 
 func start_auto() -> void:
@@ -475,14 +488,14 @@ func reset_limits() -> void:
 		move_limit = zuglimit(max_moves)
 	else:
 		error_limit = freies_fehlerlimit()
-		move_limit = zuglimit(required_moves)
+		move_limit = -1
 
 
 func zuglimit(grundwert: int) -> int:
 	if grundwert < 0:
 		return -1
 	if error_limit < 0:
-		return -1 if not level_mode else grundwert
+		return grundwert
 	return maxi(grundwert, required_moves + error_limit + 1)
 
 
@@ -496,7 +509,7 @@ func aktualisiere_fehlerlimit() -> void:
 	if level_mode:
 		return
 	error_limit = freies_fehlerlimit()
-	move_limit = zuglimit(required_moves)
+	move_limit = -1
 	limits_changed.emit(moves_used, move_limit, errors_used, error_limit)
 
 func check_limits() -> void:
