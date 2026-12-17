@@ -14,7 +14,11 @@ func _ready() -> void:
 	var config := ConfigFile.new()
 
 	if config.load(SAVE_PATH) == OK:
-		guide_seen = config.get_value("guide", "seen", false)
+		guide_seen = config.get_value("guide", speicher_schluessel(), false)
+
+
+func speicher_schluessel() -> String:
+	return "seen" if OS.has_feature("editor") else "seen_build"
 
 
 func show_first_time() -> void:
@@ -66,7 +70,8 @@ func close_guide() -> void:
 	guide_seen = true
 
 	var config := ConfigFile.new()
-	config.set_value("guide", "seen", true)
+	config.load(SAVE_PATH)
+	config.set_value("guide", speicher_schluessel(), true)
 
 	if config.save(SAVE_PATH) != OK:
 		push_warning("Guide-Fortschritt konnte nicht gespeichert werden.")
