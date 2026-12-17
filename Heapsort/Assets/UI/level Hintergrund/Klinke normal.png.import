@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bq0u7iqrgv62c"
-path="res://.godot/imported/Levelauswahl.png-47dd04fc8f9a4a5a5f3838738eb6b244.ctex"
+uid="uid://cbehflsqifr54"
+path="res://.godot/imported/Klinke normal.png-61927d1c8ab4621d1eecaeb7b64fbaea.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/UI/base/Levelauswahl.png"
-dest_files=["res://.godot/imported/Levelauswahl.png-47dd04fc8f9a4a5a5f3838738eb6b244.ctex"]
+source_file="res://Assets/UI/level Hintergrund/Klinke normal.png"
+dest_files=["res://.godot/imported/Klinke normal.png-61927d1c8ab4621d1eecaeb7b64fbaea.ctex"]
 
 [params]
 

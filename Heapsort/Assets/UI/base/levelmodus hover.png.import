@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d167pm3okvwqn"
-path="res://.godot/imported/Levelauswahl_clicked.png-81015c0669da04d82e8ba311202f4fa7.ctex"
+uid="uid://dn2wriym3wq0h"
+path="res://.godot/imported/levelmodus hover.png-bd9fbb300ac17eb0f5ae0188496a9eb3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/UI/clicked/Levelauswahl_clicked.png"
-dest_files=["res://.godot/imported/Levelauswahl_clicked.png-81015c0669da04d82e8ba311202f4fa7.ctex"]
+source_file="res://Assets/UI/base/levelmodus hover.png"
+dest_files=["res://.godot/imported/levelmodus hover.png-bd9fbb300ac17eb0f5ae0188496a9eb3.ctex"]
 
 [params]
 

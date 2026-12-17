@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d1ogsnivdvqqa"
-path="res://.godot/imported/Levelauswahl_hover.png-8470a008c3056e590fd04ee78c21dc24.ctex"
+uid="uid://bhibnaflanoh5"
+path="res://.godot/imported/Tür ohne Klinke.png-1d8d8f90b5cf3eb0d7abb86404075c31.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/UI/hover/Levelauswahl_hover.png"
-dest_files=["res://.godot/imported/Levelauswahl_hover.png-8470a008c3056e590fd04ee78c21dc24.ctex"]
+source_file="res://Assets/UI/level Hintergrund/Tür ohne Klinke.png"
+dest_files=["res://.godot/imported/Tür ohne Klinke.png-1d8d8f90b5cf3eb0d7abb86404075c31.ctex"]
 
 [params]
 
