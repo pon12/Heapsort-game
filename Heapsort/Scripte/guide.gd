@@ -16,13 +16,13 @@ const BILD_ORDNER: String = "res://Assets/Guide/"
 const SEITEN: Array[Dictionary] = [
 	{
 		"titel": "WILLKOMMEN IM HEAPSORT-WEIHNACHTSZIMMER!",
-		"bild": "seite_1_2_zimmer.png",
+		"bild": "Last_Situ.png",
 		"v": "mitte",
 		"text": "Hier lernst du den Heapsort-Algorithmus auf eine spielerische Art und Weise kennen."
 	},
 	{
 		"titel": "WILLKOMMEN IM HEAPSORT-WEIHNACHTSZIMMER!",
-		"bild": "seite_1_2_zimmer.png",
+		"bild": "seite_2_zimmer.png",
 		"text": "Der Weihnachtsbaum auf der linken Seite zeigt dir die Zahlen als Kugeln an, welche zu sortieren sind. Rechts am Kamin hängen die Socken, die das Array abbilden. Sie dienen nur der Anschauung und sind kein Bedienelement. Gewerkelt wird einzig und allein am Baum."
 	},
 	{
