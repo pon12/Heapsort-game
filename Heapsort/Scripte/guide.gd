@@ -151,7 +151,7 @@ Am Ende steht alles von klein nach groß in den Socken."""
 	},
 	{
 		"titel": "DIE SPIELMODI",
-		"bild": "",
+		"bild": "seite_18_simulation.png",
 		"v": "mitte",
 		"text": """[b]Simulation (im freien Modus)[/b]
 • Mit dem Start-Button lässt du Heapsort automatisch ablaufen. Der Algorithmus löst deine Zahlen Schritt für Schritt von selbst.
