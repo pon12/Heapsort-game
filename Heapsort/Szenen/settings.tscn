@@ -3,6 +3,11 @@
 [ext_resource type="Script" uid="uid://0do7d8omt8lh" path="res://Scripte/settings.gd" id="1_gb0th"]
 [ext_resource type="Texture2D" path="res://Assets/UI/Brett mit Teig neu.png" id="2_y5ll0"]
 [ext_resource type="Theme" path="res://Assets/UI/Menue/menue_theme.tres" id="menue_theme"]
+[ext_resource type="Texture2D" uid="uid://df8gs5uk1ybn5" path="res://Assets/Nudelholz.png" id="nudelholz"]
+
+[sub_resource type="AtlasTexture" id="Nudelholz_zuschnitt"]
+atlas = ExtResource("nudelholz")
+region = Rect2(88, 258, 1200, 269)
 
 [sub_resource type="LabelSettings" id="LabelSettings_0h2ro"]
 font_size = 30
@@ -90,7 +95,7 @@ transparent_bg = true
 oversampling_override = 1.0
 title = "Einstellungen"
 initial_position = 4
-size = Vector2i(1000, 600)
+size = Vector2i(1000, 648)
 transient = true
 unresizable = true
 borderless = true
@@ -113,6 +118,8 @@ theme = ExtResource("menue_theme")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 30.0
+offset_bottom = -18.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
@@ -316,6 +323,15 @@ theme_override_styles/hover = SubResource("Speichern_hover")
 theme_override_styles/pressed = SubResource("Speichern_pressed")
 theme_override_styles/hover_pressed = SubResource("Speichern_pressed")
 text = "Speichern und Verlassen"
+
+[node name="Nudelholz" type="TextureRect" parent="." unique_id=1450011401]
+offset_left = 200.0
+offset_right = 800.0
+offset_bottom = 134.0
+mouse_filter = 2
+texture = SubResource("Nudelholz_zuschnitt")
+expand_mode = 1
+stretch_mode = 5
 
 [connection signal="close_requested" from="." to="." method="_on_close_requested"]
 [connection signal="item_selected" from="Control/CenterContainer/VBoxContainer/ScrollContainer/VBoxContainer/ScreenMode/OptionButton" to="." method="on_window_screen_setting"]

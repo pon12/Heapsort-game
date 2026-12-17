@@ -19,6 +19,61 @@
 [ext_resource type="Texture2D" path="res://Assets/hintergrund_zimmer_blur.png" id="fokus_blur"]
 [ext_resource type="Script" path="res://Scripte/refactor/baum_fokus.gd" id="fokus_skript"]
 [ext_resource type="Material" uid="uid://coctvc06pkogw" path="res://Shader/sock_material.tres" id="14_u5ajo"]
+[ext_resource type="Texture2D" uid="uid://b4tjfavm4h7ro" path="res://Assets/Lupe.png" id="lupe"]
+
+[sub_resource type="AtlasTexture" id="Lupe_zuschnitt"]
+atlas = ExtResource("lupe")
+region = Rect2(96, 81, 314, 310)
+
+[sub_resource type="StyleBoxFlat" id="Lupe_kreis"]
+content_margin_left = 15.0
+content_margin_top = 15.0
+content_margin_right = 15.0
+content_margin_bottom = 15.0
+bg_color = Color(0.678, 0.333, 0.294, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.11, 0.07, 0.05, 1)
+corner_radius_top_left = 46
+corner_radius_top_right = 46
+corner_radius_bottom_right = 46
+corner_radius_bottom_left = 46
+
+[sub_resource type="StyleBoxFlat" id="Lupe_kreis_hover"]
+content_margin_left = 15.0
+content_margin_top = 15.0
+content_margin_right = 15.0
+content_margin_bottom = 15.0
+bg_color = Color(0.749, 0.404, 0.361, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.11, 0.07, 0.05, 1)
+corner_radius_top_left = 46
+corner_radius_top_right = 46
+corner_radius_bottom_right = 46
+corner_radius_bottom_left = 46
+
+[sub_resource type="StyleBoxFlat" id="Lupe_kreis_pressed"]
+content_margin_left = 15.0
+content_margin_top = 15.0
+content_margin_right = 15.0
+content_margin_bottom = 15.0
+bg_color = Color(0.588, 0.278, 0.243, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.11, 0.07, 0.05, 1)
+corner_radius_top_left = 46
+corner_radius_top_right = 46
+corner_radius_bottom_right = 46
+corner_radius_bottom_left = 46
+
+[sub_resource type="StyleBoxEmpty" id="Lupe_fokus"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_nuh55"]
 animations = [{
@@ -66,15 +121,22 @@ position = Vector2(-327, 54.999992)
 scale = Vector2(0.69, 0.69)
 texture = ExtResource("2_dbq7l")
 
-[node name="FokusKnopf" type="TextureButton" parent="Sprite2D" unique_id=1784403952]
-offset_left = -45.0
-offset_top = 286.0
-offset_right = 31.0
-offset_bottom = 362.0
+[node name="FokusKnopf" type="Button" parent="Sprite2D" unique_id=1784403952]
+offset_left = -53.0
+offset_top = 274.0
+offset_right = 39.0
+offset_bottom = 366.0
 tooltip_text = "Baum hervorheben (F)"
+focus_mode = 0
 mouse_default_cursor_shape = 2
-ignore_texture_size = true
-stretch_mode = 5
+theme_override_styles/focus = SubResource("Lupe_fokus")
+theme_override_styles/normal = SubResource("Lupe_kreis")
+theme_override_styles/hover = SubResource("Lupe_kreis_hover")
+theme_override_styles/pressed = SubResource("Lupe_kreis_pressed")
+theme_override_styles/hover_pressed = SubResource("Lupe_kreis_pressed")
+icon = SubResource("Lupe_zuschnitt")
+icon_alignment = 1
+expand_icon = true
 
 [node name="HeapSort" type="Node" parent="." unique_id=2133388298]
 script = ExtResource("2_m66yo")

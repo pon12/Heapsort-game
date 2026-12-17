@@ -1,16 +1,9 @@
 class_name BaumFokus
 extends Node
 
-const KNOPF_AN: Texture2D = preload("res://Assets/UI/HUD/fokus_an.png")
-const KNOPF_AN_HOVER: Texture2D = preload("res://Assets/UI/HUD/fokus_an_hover.png")
-const KNOPF_AN_PRESSED: Texture2D = preload("res://Assets/UI/HUD/fokus_an_pressed.png")
-const KNOPF_AUS: Texture2D = preload("res://Assets/UI/HUD/fokus_aus.png")
-const KNOPF_AUS_HOVER: Texture2D = preload("res://Assets/UI/HUD/fokus_aus_hover.png")
-const KNOPF_AUS_PRESSED: Texture2D = preload("res://Assets/UI/HUD/fokus_aus_pressed.png")
-
 @export var baum: Node2D
 @export var heap_tree: HeapTree
-@export var knopf: TextureButton
+@export var knopf: BaseButton
 ## Unscharfer Hintergrund, wird im Fokus eingeblendet.
 @export var unscharf: CanvasItem
 @export var hint_label: Control
@@ -162,7 +155,4 @@ func setze_abstand(wert: float) -> void:
 func setze_knopf_grafik() -> void:
 	if knopf == null:
 		return
-	knopf.texture_normal = KNOPF_AUS if aktiv else KNOPF_AN
-	knopf.texture_hover = KNOPF_AUS_HOVER if aktiv else KNOPF_AN_HOVER
-	knopf.texture_pressed = KNOPF_AUS_PRESSED if aktiv else KNOPF_AN_PRESSED
 	knopf.tooltip_text = "Zurück zur normalen Ansicht (F)" if aktiv else "Baum hervorheben (F)"

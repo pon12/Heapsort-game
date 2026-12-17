@@ -1,6 +1,9 @@
 extends Control
 
 @export var heapsort: HeapSort
+@export var theme_play: Theme
+@export var theme_pause: Theme
+@export var theme_fertig: Theme
 
 @onready var auto_algo: Button = $Leiste/HBoxContainer/AutoAlgo
 @onready var moves_label: Label = $Leiste/Zaehler/MovesLabel
@@ -24,6 +27,8 @@ func _ready() -> void:
 
 	heapsort.limits_changed.connect(on_limits_changed)
 	heapsort.auto_play_changed.connect(on_auto_play_changed)
+	heapsort.phase_changed.connect(func(_phase: int) -> void: aktualisiere_auto_knopf())
+	aktualisiere_auto_knopf()
 
 	on_limits_changed(
 		heapsort.moves_used,
@@ -69,7 +74,21 @@ func on_auto_algo_toggled(toggled_on: bool) -> void:
 
 func on_auto_play_changed(running: bool) -> void:
 	auto_algo.set_pressed_no_signal(running)
-	auto_algo.tooltip_text = "Anhalten (Leertaste)" if running else "Automatisch sortieren (Leertaste)"
+	aktualisiere_auto_knopf()
+
+
+func aktualisiere_auto_knopf() -> void:
+	if heapsort == null or auto_algo == null:
+		return
+	if heapsort.is_finished():
+		auto_algo.theme = theme_fertig
+		auto_algo.tooltip_text = "Fertig sortiert"
+	elif heapsort.is_auto_running():
+		auto_algo.theme = theme_pause
+		auto_algo.tooltip_text = "Anhalten (Leertaste)"
+	else:
+		auto_algo.theme = theme_play
+		auto_algo.tooltip_text = "Automatisch sortieren (Leertaste)"
 
 
 func on_auto_algo_speed_value_changed(value: float) -> void:

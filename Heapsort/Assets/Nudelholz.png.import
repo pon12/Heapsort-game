@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://lh1hm63f4mwd"
-path="res://.godot/imported/fokus_an_pressed.png-af478fd88b021efeda8345f07b8c19b2.ctex"
+uid="uid://df8gs5uk1ybn5"
+path="res://.godot/imported/Nudelholz.png-65b31c66545bb273c862589e1ba7b735.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/UI/HUD/fokus_an_pressed.png"
-dest_files=["res://.godot/imported/fokus_an_pressed.png-af478fd88b021efeda8345f07b8c19b2.ctex"]
+source_file="res://Assets/Nudelholz.png"
+dest_files=["res://.godot/imported/Nudelholz.png-65b31c66545bb273c862589e1ba7b735.ctex"]
 
 [params]
 

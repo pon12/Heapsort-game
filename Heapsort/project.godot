@@ -34,6 +34,10 @@ CursorManager="*res://Scripte/cursor_manager.gd"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[gui]
+
+theme/custom_font="res://Assets/Fonts/Baloo2-SemiBold.ttf"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
@@ -41,7 +45,3 @@ window/stretch/aspect="expand"
 [rendering]
 
 rendering_device/driver.windows="d3d12"
-
-[gui]
-
-theme/custom_font="res://Assets/Fonts/Baloo2-SemiBold.ttf"

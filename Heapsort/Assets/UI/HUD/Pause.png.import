@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bivrlq1n3bhs"
-path="res://.godot/imported/fokus_aus.png-08e728282d84577e0b476342d4471b81.ctex"
+uid="uid://do8hg4lsik24q"
+path="res://.godot/imported/Pause.png-a04aebdbcd6ebbb7762aeabf7cd19ac4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/UI/HUD/fokus_aus.png"
-dest_files=["res://.godot/imported/fokus_aus.png-08e728282d84577e0b476342d4471b81.ctex"]
+source_file="res://Assets/UI/HUD/Pause.png"
+dest_files=["res://.godot/imported/Pause.png-a04aebdbcd6ebbb7762aeabf7cd19ac4.ctex"]
 
 [params]
 

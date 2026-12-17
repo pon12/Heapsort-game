@@ -12,6 +12,8 @@
 [ext_resource type="Texture2D" uid="uid://bbrua7wgk0n10" path="res://Assets/UI/hover/algo play hover.png" id="8_guoe2"]
 [ext_resource type="Texture2D" uid="uid://doc60easyx8ps" path="res://Assets/UI/base/algo play.png" id="9_ro8fv"]
 [ext_resource type="Texture2D" uid="uid://biyjua7sm0xp0" path="res://Assets/UI/clicked/algo play clicked.png" id="10_ru1yw"]
+[ext_resource type="Texture2D" uid="uid://do8hg4lsik24q" path="res://Assets/UI/HUD/Pause.png" id="algo_pause"]
+[ext_resource type="Texture2D" uid="uid://huo0t4ni6ixa" path="res://Assets/UI/HUD/Fertig.png" id="algo_fertig"]
 [ext_resource type="Texture2D" uid="uid://ck1b61xd5eq8u" path="res://Assets/Mistel-Box.png" id="mistel_box"]
 [ext_resource type="Texture2D" path="res://Assets/UI/HUD/mistel_box_schatten.png" id="mistel_schatten"]
 
@@ -57,6 +59,40 @@ Button/styles/hover = SubResource("StyleBoxTexture_dn0hv")
 Button/styles/normal = SubResource("StyleBoxTexture_2f5hp")
 Button/styles/pressed = SubResource("StyleBoxTexture_guoe2")
 
+[sub_resource type="StyleBoxTexture" id="Pause_normal"]
+texture = ExtResource("algo_pause")
+
+[sub_resource type="StyleBoxTexture" id="Pause_hover"]
+texture = ExtResource("algo_pause")
+modulate_color = Color(1.131, 1.226, 1.361, 1)
+
+[sub_resource type="StyleBoxTexture" id="Pause_pressed"]
+texture = ExtResource("algo_pause")
+modulate_color = Color(0.874, 0.86, 0.85, 1)
+
+[sub_resource type="StyleBoxTexture" id="Fertig_normal"]
+texture = ExtResource("algo_fertig")
+
+[sub_resource type="StyleBoxTexture" id="Fertig_hover"]
+texture = ExtResource("algo_fertig")
+modulate_color = Color(1.131, 1.226, 1.361, 1)
+
+[sub_resource type="StyleBoxTexture" id="Fertig_pressed"]
+texture = ExtResource("algo_fertig")
+modulate_color = Color(0.874, 0.86, 0.85, 1)
+
+[sub_resource type="Theme" id="Theme_pause"]
+Button/styles/hover = SubResource("Pause_hover")
+Button/styles/hover_pressed = SubResource("Pause_hover")
+Button/styles/normal = SubResource("Pause_normal")
+Button/styles/pressed = SubResource("Pause_normal")
+
+[sub_resource type="Theme" id="Theme_fertig"]
+Button/styles/hover = SubResource("Fertig_hover")
+Button/styles/hover_pressed = SubResource("Fertig_hover")
+Button/styles/normal = SubResource("Fertig_normal")
+Button/styles/pressed = SubResource("Fertig_pressed")
+
 [node name="HeapsortMainUI" type="Control" unique_id=1254715391]
 layout_mode = 3
 anchors_preset = 15
@@ -65,6 +101,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_iyoqn")
+theme_play = SubResource("Theme_ut7yl")
+theme_pause = SubResource("Theme_pause")
+theme_fertig = SubResource("Theme_fertig")
 theme = ExtResource("hud_theme")
 
 [node name="Leiste" type="HBoxContainer" parent="." unique_id=1450011201]
