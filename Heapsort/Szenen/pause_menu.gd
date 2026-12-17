@@ -1,18 +1,18 @@
 extends CanvasLayer
 
 @export_file("*.tscn") var level_selection_path: String
+@export var abdeckung_normal: Texture2D
+@export var abdeckung_hover: Texture2D
+@export var abdeckung_pressed: Texture2D
 @onready var settings: Window = $Settings
 @onready var overlay: Control = $Overlay
 @onready var guide: Control = $HeapsortGuide
 @onready var heap_sort: HeapSort = $"../HeapSort"
 
-@onready var phase_label: Label = $Overlay/InfoContainer/PhaseLabel
-@onready var hint_label: Label = $Overlay/InfoContainer/HintLabel
-
 # Knoten des Limit-Popups
 @onready var limit_popup: Control = $LimitPopup
 
-@onready var limit_title: Label = $LimitPopup/VBoxContainer/Title
+@onready var limit_title: Label = $LimitPopup/Title
 @onready var limit_message: Label = $LimitPopup/VBoxContainer/MessageLabel
 @onready var limit_counter: Label = $LimitPopup/VBoxContainer/CounterLabel
 
@@ -37,13 +37,12 @@ func _ready() -> void:
 	guide.hide()
 	settings.hide()
 	limit_popup.hide()
+	win_popup.hide()
 
 	# Bisherige Signalverbindungen
 	settings.visibility_changed.connect(_on_settings_visibility_changed)
 	guide.get_node("VBoxContainer/BackButton").pressed.connect(_on_guide_back_button_pressed)
-
-	heap_sort.phase_changed.connect(_on_phase_changed)
-	heap_sort.hint_changed.connect(_on_hint_changed)
+	guide.get_node("VBoxContainer/ReplayGuideButton").pressed.connect(_on_replay_guide_pressed)
 
 	# Signal fuer das Limit-Popup
 	heap_sort.limit_reached.connect(_on_limit_reached)
@@ -61,7 +60,6 @@ func _ready() -> void:
 
 		limit_main_menu_button.text = "   Levelauswahl"
 
-		win_popup.hide()
 
 	heap_sort.finished.connect(_on_level_finished)
 
@@ -69,13 +67,18 @@ func _ready() -> void:
 	win_retry_button.pressed.connect(_on_retry_pressed)
 	win_selection_button.pressed.connect(_on_main_menu_button_pressed)
 
+	for knopf in [$Overlay/GridContainer/MainMenuButton, limit_main_menu_button, win_selection_button]:
+		richte_haus_knopf_ein(knopf)
+
 func _input(event: InputEvent) -> void:
+	if GuideManager.is_open():
+		return
+
 	if event.is_action_pressed("ui_cancel"):
 		if win_popup.visible:
 			get_viewport().set_input_as_handled()
 			return
 
-		# ESC darf das Limit-Popup nicht schliessen.
 		if limit_popup.visible or heap_sort.limit_locked:
 			get_viewport().set_input_as_handled()
 			return
@@ -89,16 +92,13 @@ func _input(event: InputEvent) -> void:
 
 		get_viewport().set_input_as_handled()
 
-
 func pausieren() -> void:
 	if heap_sort.limit_locked:
 		return
 
-	_on_phase_changed(heap_sort.state.phase)
-	_on_hint_changed(heap_sort.get_current_hint())
-
 	get_tree().paused = true
 	MenuManager.open_menu(overlay)
+	SoundManager.play_menu_open()
 
 
 func fortsetzen() -> void:
@@ -148,22 +148,6 @@ func _on_guide_back_button_pressed() -> void:
 	MenuManager.go_back()
 
 
-func _on_phase_changed(phase: int) -> void:
-	match phase:
-		HeapSortState.Phase.BUILD:
-			phase_label.text = "Aktuelle Phase: Max-Heap aufbauen"
-
-		HeapSortState.Phase.SORT:
-			phase_label.text = "Aktuelle Phase: Sortieren und Absenken"
-
-		HeapSortState.Phase.DONE:
-			phase_label.text = "Aktuelle Phase: Abgeschlossen"
-
-
-func _on_hint_changed(hint: String) -> void:
-	hint_label.text = "Algorithmus-Hinweis:\n" + hint
-
-
 # Limit-Popup oeffnen
 func _on_limit_reached(reason: String) -> void:
 	match reason:
@@ -189,6 +173,7 @@ func _on_limit_reached(reason: String) -> void:
 
 		_:
 			return
+	limit_counter.visible = reason != "errors"
 	random_button.visible = not heap_sort.level_mode
 	heap_sort.pause_auto()
 	get_tree().paused = true
@@ -276,4 +261,23 @@ func _on_next_level_pressed() -> void:
 	MenuManager.clear_menus()
 	get_tree().paused = false
 
+	SoundManager.play_level()
 	get_tree().change_scene_to_file(next_path)
+
+func _on_replay_guide_pressed() -> void:
+	GuideManager.open_guide()
+
+
+func richte_haus_knopf_ein(knopf: Button) -> void:
+	var abdeckung := knopf.get_node_or_null("Abdeckung") as TextureRect
+	if abdeckung == null:
+		return
+	knopf.draw.connect(func() -> void:
+		match knopf.get_draw_mode():
+			BaseButton.DRAW_HOVER:
+				abdeckung.texture = abdeckung_hover
+			BaseButton.DRAW_PRESSED, BaseButton.DRAW_HOVER_PRESSED:
+				abdeckung.texture = abdeckung_pressed
+			_:
+				abdeckung.texture = abdeckung_normal
+	)

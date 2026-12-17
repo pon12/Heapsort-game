@@ -13,6 +13,6 @@ custom_sizes = "8,1,15,8,1,15,1,15,8,15,8,1"
 custom_colors = "1,7,12,1,7,12,1,7,12,1,7,12"
 level_mode = true
 level_number = 11
-level_name = "Triple Trouble"
+level_name = "Alles zählt"
 max_moves = 33
 max_errors = 3

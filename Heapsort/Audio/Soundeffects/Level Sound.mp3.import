@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c47geuamia0hn"
+path="res://.godot/imported/Level Sound.mp3-c8b516ddbd698bb2a66372368de78ffa.mp3str"
+
+[deps]
+
+source_file="res://Audio/Soundeffects/Level Sound.mp3"
+dest_files=["res://.godot/imported/Level Sound.mp3-c8b516ddbd698bb2a66372368de78ffa.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

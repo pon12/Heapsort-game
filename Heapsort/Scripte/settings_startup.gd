@@ -1,5 +1,8 @@
 extends Node
 
+signal hinweise_geaendert(aus: bool)
+signal fehlerlimit_geaendert(aus: bool)
+
 const PATH: String = "user://settings.cfg"
 
 var config: ConfigFile = ConfigFile.new()
@@ -20,7 +23,9 @@ func apply_audio() -> void:
 		var muted: bool = get_setting("audio", "muted", false)
 		var volume: float = float(get_setting("audio", "volume", 50.0))
 
-		AudioServer.set_bus_mute(0, muted)
+		var music_bus: int = AudioServer.get_bus_index("Music")
+		if music_bus != -1:
+			AudioServer.set_bus_mute(music_bus, muted)
 
 		if is_instance_valid(MusicManager):
 			MusicManager.volume_linear = volume / 100.0
@@ -38,6 +43,24 @@ func get_setting(section: String, key: String, default_value: Variant) -> Varian
 
 func set_setting(section: String, key: String, value: Variant) -> void:
 	config.set_value(section, key, value)
+
+func hinweise_aus() -> bool:
+	return bool(get_setting("gameplay", "hinweise_aus", false))
+
+func setze_hinweise_aus(aus: bool) -> void:
+	set_setting("gameplay", "hinweise_aus", aus)
+	hinweise_geaendert.emit(aus)
+
+func fehlerlimit_aus() -> bool:
+	return bool(get_setting("gameplay", "fehlerlimit_aus", false))
+
+func setze_fehlerlimit_aus(aus: bool) -> void:
+	set_setting("gameplay", "fehlerlimit_aus", aus)
+	fehlerlimit_geaendert.emit(aus)
+
+func setze_fehlerlimit(wert: int) -> void:
+	set_setting("gameplay", "error_limit", wert)
+	fehlerlimit_geaendert.emit(fehlerlimit_aus())
 
 func save_settings() -> void:
 	var error: Error = config.save(PATH)

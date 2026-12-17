@@ -15,7 +15,7 @@ func _ready() -> void:
 
 	settings.visibility_changed.connect(_on_settings_visibility_changed)
 	credits.visibility_changed.connect(_on_credits_visibility_changed)
-
+	GuideManager.show_first_time.call_deferred()
 
 func on_button_play_yourself_pressed() -> void:
 	MenuManager.clear_menus()

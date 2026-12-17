@@ -27,11 +27,17 @@ SoundManager="*uid://cyyvkk63nc7ni"
 MenuManager="*uid://bnlyei1ovj8lc"
 Screenshot="*uid://chivjutaoj7os"
 LevelProgress="*uid://dt2yoxafh2jqv"
+GuideManager="*uid://tn63mqpd0iph"
+CursorManager="*res://Scripte/cursor_manager.gd"
 
 [display]
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[gui]
+
+theme/custom_font="res://Assets/Fontstyles/Baloo2-SemiBold.ttf"
 
 [physics]
 

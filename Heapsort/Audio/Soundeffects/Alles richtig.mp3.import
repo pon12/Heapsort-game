@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b8luceluhw6r4"
+path="res://.godot/imported/Alles richtig.mp3-66b3263477d5cc8b5ac505b36ed31ab0.mp3str"
+
+[deps]
+
+source_file="res://Audio/Soundeffects/Alles richtig.mp3"
+dest_files=["res://.godot/imported/Alles richtig.mp3-66b3263477d5cc8b5ac505b36ed31ab0.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

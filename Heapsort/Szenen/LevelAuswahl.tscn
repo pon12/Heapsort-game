@@ -1,15 +1,53 @@
 [gd_scene format=3 uid="uid://dv5rajqbrad12"]
 
 [ext_resource type="Script" uid="uid://cpd3ynb3vp8hq" path="res://Szenen/LevelAuswahl.gd" id="1_jhes1"]
-[ext_resource type="Texture2D" uid="uid://cwwqf4hdn71h6" path="res://Assets/hintergrund_LevelAuswahl.png" id="2_xd06x"]
-[ext_resource type="Texture2D" uid="uid://chiyxmtdrocql" path="res://Assets/UI/base/Pfeil_zurück.png" id="3_4q7gv"]
-[ext_resource type="Texture2D" uid="uid://btxqym0yj7g8f" path="res://Assets/sack zu.png" id="3_g1p8o"]
-[ext_resource type="Texture2D" uid="uid://bvu1nnpveuyrj" path="res://Assets/sack_offen_hover.png" id="3_hgunq"]
-[ext_resource type="Texture2D" uid="uid://bdcmkxhc48jsa" path="res://Assets/level gesperrt.png" id="4_4q7gv"]
-[ext_resource type="Texture2D" uid="uid://dehnxytnscfu1" path="res://Assets/sack_offen_angeklickt.png" id="4_54180"]
-[ext_resource type="Texture2D" uid="uid://npxsmpilbx44" path="res://Assets/sack offen.png" id="5_g1p8o"]
-[ext_resource type="Texture2D" uid="uid://dcjotu2ykomal" path="res://Assets/sack_zu_angeclickt.png" id="7_4gjuq"]
-[ext_resource type="Texture2D" uid="uid://dm4h078r8u3b5" path="res://Assets/sack_zu_hover.png" id="8_v3kgx"]
+[ext_resource type="Texture2D" uid="uid://btxqym0yj7g8f" path="res://Assets/Levelauswahl/sack zu.png" id="3_g1p8o"]
+[ext_resource type="Texture2D" uid="uid://bvu1nnpveuyrj" path="res://Assets/Levelauswahl/sack_offen_hover.png" id="3_hgunq"]
+[ext_resource type="Texture2D" uid="uid://bdcmkxhc48jsa" path="res://Assets/Levelauswahl/level gesperrt.png" id="4_4q7gv"]
+[ext_resource type="Texture2D" uid="uid://dehnxytnscfu1" path="res://Assets/Levelauswahl/sack_offen_angeklickt.png" id="4_54180"]
+[ext_resource type="Texture2D" uid="uid://npxsmpilbx44" path="res://Assets/Levelauswahl/sack offen.png" id="5_g1p8o"]
+[ext_resource type="Texture2D" uid="uid://dcjotu2ykomal" path="res://Assets/Levelauswahl/sack_zu_angeclickt.png" id="7_4gjuq"]
+[ext_resource type="Texture2D" uid="uid://dm4h078r8u3b5" path="res://Assets/Levelauswahl/sack_zu_hover.png" id="8_v3kgx"]
+[ext_resource type="Texture2D" path="res://Assets/Levelauswahl/level_gesperrt_nummer.png" id="gesperrt_nummer"]
+[ext_resource type="Texture2D" uid="uid://bhibnaflanoh5" path="res://Assets/UI/level Hintergrund/Tür ohne Klinke.png" id="tuer"]
+[ext_resource type="Texture2D" uid="uid://de4bg150fppk" path="res://Assets/UI/level Hintergrund/Klinke_normal neu.png" id="klinke_normal"]
+[ext_resource type="Texture2D" uid="uid://c1n4trj6r645x" path="res://Assets/UI/level Hintergrund/Klinke_hover neu.png" id="klinke_hover"]
+[ext_resource type="Texture2D" uid="uid://bqwa7iaigw5wm" path="res://Assets/UI/level Hintergrund/Klinke_pressed neu.png" id="klinke_pressed"]
+
+[sub_resource type="Shader" id="Klinke_haus_farbe"]
+code = "shader_type canvas_item;
+
+uniform vec4 farbe : source_color = vec4(0.72, 0.42, 0.0, 1.0);
+uniform vec4 bereich = vec4(1485.0, 785.0, 1521.0, 823.0);
+uniform float spitze_x = 1502.5;
+
+void fragment() {
+	vec4 c = texture(TEXTURE, UV);
+	vec2 px = UV / TEXTURE_PIXEL_SIZE;
+	bool im_haus = px.x >= bereich.x && px.x <= bereich.z && px.y <= bereich.w && px.y >= bereich.y + abs(px.x - spitze_x) * 0.45;
+	if (im_haus) {
+		float dunkel = 1.0 - smoothstep(0.15, 0.4, max(c.r, max(c.g, c.b)));
+		c.rgb = mix(c.rgb, farbe.rgb, dunkel);
+	}
+	COLOR = c;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="Klinke_haus"]
+shader = SubResource("Klinke_haus_farbe")
+shader_parameter/farbe = Color(0.72, 0.42, 0.0, 1)
+
+[sub_resource type="AtlasTexture" id="Klinke_normal"]
+atlas = ExtResource("klinke_normal")
+region = Rect2(1416, 735, 134, 164)
+
+[sub_resource type="AtlasTexture" id="Klinke_hover"]
+atlas = ExtResource("klinke_hover")
+region = Rect2(1416, 735, 134, 164)
+
+[sub_resource type="AtlasTexture" id="Klinke_pressed"]
+atlas = ExtResource("klinke_pressed")
+region = Rect2(1416, 735, 134, 164)
 
 [node name="LevelAuswahl" type="Control" unique_id=23638606]
 layout_mode = 3
@@ -31,7 +69,7 @@ offset_left = 2.0
 offset_top = -51.0
 offset_right = 1351.0
 offset_bottom = 708.0
-texture = ExtResource("2_xd06x")
+texture = ExtResource("tuer")
 expand_mode = 1
 stretch_mode = 5
 
@@ -44,178 +82,183 @@ offset_bottom = 364.0
 
 [node name="Level 1" type="TextureButton" parent="LevelButtons" unique_id=527692427]
 layout_mode = 0
-offset_left = -536.00006
-offset_top = 56.0
-offset_right = -436.00006
-offset_bottom = 156.0
+offset_left = -508.9
+offset_top = 46.7
+offset_right = -408.9
+offset_bottom = 146.7
 scale = Vector2(1.3, 1.3)
 texture_normal = ExtResource("3_g1p8o")
 texture_pressed = ExtResource("7_4gjuq")
 texture_hover = ExtResource("8_v3kgx")
-texture_disabled = ExtResource("4_4q7gv")
+texture_disabled = ExtResource("gesperrt_nummer")
 ignore_texture_size = true
 stretch_mode = 5
 
 [node name="Level 2" type="TextureButton" parent="LevelButtons" unique_id=1668689175]
 layout_mode = 0
-offset_left = -427.0
-offset_top = 114.000015
-offset_right = -327.0
-offset_bottom = 214.00002
+offset_left = -397.9
+offset_top = 96.6
+offset_right = -297.9
+offset_bottom = 196.6
 scale = Vector2(1.3, 1.3)
 texture_normal = ExtResource("3_g1p8o")
 texture_pressed = ExtResource("7_4gjuq")
 texture_hover = ExtResource("8_v3kgx")
-texture_disabled = ExtResource("4_4q7gv")
+texture_disabled = ExtResource("gesperrt_nummer")
 ignore_texture_size = true
 stretch_mode = 5
 
 [node name="Level 3" type="TextureButton" parent="LevelButtons" unique_id=1932223924]
 layout_mode = 0
-offset_left = -327.0
-offset_top = 146.00002
-offset_right = -227.0
-offset_bottom = 246.00002
+offset_left = -286.9
+offset_top = 121.1
+offset_right = -186.9
+offset_bottom = 221.1
 scale = Vector2(1.3, 1.3)
 texture_normal = ExtResource("3_g1p8o")
 texture_pressed = ExtResource("7_4gjuq")
 texture_hover = ExtResource("8_v3kgx")
-texture_disabled = ExtResource("4_4q7gv")
+texture_disabled = ExtResource("gesperrt_nummer")
 ignore_texture_size = true
 stretch_mode = 5
 
 [node name="Level 4" type="TextureButton" parent="LevelButtons" unique_id=1863980433]
 layout_mode = 0
-offset_left = -216.0
-offset_top = 148.0
-offset_right = -116.0
-offset_bottom = 247.99998
+offset_left = -175.9
+offset_top = 120.5
+offset_right = -75.9
+offset_bottom = 220.5
 scale = Vector2(1.3, 1.3)
 texture_normal = ExtResource("3_g1p8o")
 texture_pressed = ExtResource("7_4gjuq")
 texture_hover = ExtResource("8_v3kgx")
-texture_disabled = ExtResource("4_4q7gv")
+texture_disabled = ExtResource("gesperrt_nummer")
 ignore_texture_size = true
 stretch_mode = 5
 
 [node name="Level 5" type="TextureButton" parent="LevelButtons" unique_id=148771932]
 layout_mode = 0
-offset_left = -73.0
-offset_top = 122.0
-offset_right = 27.0
-offset_bottom = 222.0
+offset_left = -64.9
+offset_top = 94.5
+offset_right = 35.1
+offset_bottom = 194.5
 scale = Vector2(1.3, 1.3)
 texture_normal = ExtResource("3_g1p8o")
 texture_pressed = ExtResource("7_4gjuq")
 texture_hover = ExtResource("8_v3kgx")
-texture_disabled = ExtResource("4_4q7gv")
+texture_disabled = ExtResource("gesperrt_nummer")
 ignore_texture_size = true
 stretch_mode = 5
 
 [node name="Level 6" type="TextureButton" parent="LevelButtons" unique_id=1678635517]
 layout_mode = 0
-offset_left = 52.0
-offset_top = 61.000008
-offset_right = 152.0
-offset_bottom = 161.0
+offset_left = 46.2
+offset_top = 43.3
+offset_right = 146.2
+offset_bottom = 143.3
 scale = Vector2(1.3, 1.3)
 texture_normal = ExtResource("3_g1p8o")
 texture_pressed = ExtResource("7_4gjuq")
 texture_hover = ExtResource("8_v3kgx")
-texture_disabled = ExtResource("4_4q7gv")
+texture_disabled = ExtResource("gesperrt_nummer")
 ignore_texture_size = true
 stretch_mode = 5
 
 [node name="Level 7" type="TextureButton" parent="LevelButtons" unique_id=1948733934]
 layout_mode = 0
-offset_left = -546.0
-offset_top = 371.00003
-offset_right = -446.0
-offset_bottom = 471.0
+offset_left = -508.9
+offset_top = 362.1
+offset_right = -408.9
+offset_bottom = 462.1
 scale = Vector2(1.3, 1.3)
 texture_normal = ExtResource("3_g1p8o")
 texture_pressed = ExtResource("7_4gjuq")
 texture_hover = ExtResource("8_v3kgx")
-texture_disabled = ExtResource("4_4q7gv")
+texture_disabled = ExtResource("gesperrt_nummer")
 ignore_texture_size = true
 stretch_mode = 5
 
 [node name="Level 8" type="TextureButton" parent="LevelButtons" unique_id=945812416]
 layout_mode = 0
-offset_left = -434.0
-offset_top = 429.00003
-offset_right = -334.0
-offset_bottom = 529.0
+offset_left = -397.9
+offset_top = 411.3
+offset_right = -297.9
+offset_bottom = 511.3
 scale = Vector2(1.3, 1.3)
 texture_normal = ExtResource("3_g1p8o")
 texture_pressed = ExtResource("7_4gjuq")
 texture_hover = ExtResource("8_v3kgx")
-texture_disabled = ExtResource("4_4q7gv")
+texture_disabled = ExtResource("gesperrt_nummer")
 ignore_texture_size = true
 stretch_mode = 5
 
 [node name="Level 9" type="TextureButton" parent="LevelButtons" unique_id=1718500231]
 layout_mode = 0
-offset_left = -334.0
-offset_top = 457.00003
-offset_right = -234.0
-offset_bottom = 557.0
+offset_left = -286.9
+offset_top = 435.7
+offset_right = -186.9
+offset_bottom = 535.7
 scale = Vector2(1.3, 1.3)
 texture_normal = ExtResource("3_g1p8o")
 texture_pressed = ExtResource("7_4gjuq")
 texture_hover = ExtResource("8_v3kgx")
-texture_disabled = ExtResource("4_4q7gv")
+texture_disabled = ExtResource("gesperrt_nummer")
 ignore_texture_size = true
 stretch_mode = 5
 
 [node name="Level 10" type="TextureButton" parent="LevelButtons" unique_id=1914883635]
 layout_mode = 0
-offset_left = -213.0
-offset_top = 461.00006
-offset_right = -113.0
-offset_bottom = 561.00006
+offset_left = -175.9
+offset_top = 435.1
+offset_right = -75.9
+offset_bottom = 535.1
 scale = Vector2(1.3, 1.3)
 texture_normal = ExtResource("3_g1p8o")
 texture_pressed = ExtResource("7_4gjuq")
 texture_hover = ExtResource("8_v3kgx")
-texture_disabled = ExtResource("4_4q7gv")
+texture_disabled = ExtResource("gesperrt_nummer")
 ignore_texture_size = true
 stretch_mode = 5
 
 [node name="Level 11" type="TextureButton" parent="LevelButtons" unique_id=484195887]
 layout_mode = 0
-offset_left = -96.0
-offset_top = 445.00003
-offset_right = 4.0
-offset_bottom = 545.0
+offset_left = -64.9
+offset_top = 409.6
+offset_right = 35.1
+offset_bottom = 509.6
 scale = Vector2(1.3, 1.3)
 texture_normal = ExtResource("3_g1p8o")
 texture_pressed = ExtResource("7_4gjuq")
 texture_hover = ExtResource("8_v3kgx")
-texture_disabled = ExtResource("4_4q7gv")
+texture_disabled = ExtResource("gesperrt_nummer")
 ignore_texture_size = true
 stretch_mode = 5
 
 [node name="Level 12" type="TextureButton" parent="LevelButtons" unique_id=1702523691]
 layout_mode = 0
-offset_left = 28.0
-offset_top = 395.0
-offset_right = 128.0
-offset_bottom = 494.99997
+offset_left = 46.2
+offset_top = 359.3
+offset_right = 146.2
+offset_bottom = 459.3
 scale = Vector2(1.3, 1.3)
 texture_normal = ExtResource("3_g1p8o")
 texture_pressed = ExtResource("7_4gjuq")
 texture_hover = ExtResource("8_v3kgx")
-texture_disabled = ExtResource("4_4q7gv")
+texture_disabled = ExtResource("gesperrt_nummer")
 ignore_texture_size = true
 stretch_mode = 5
 
 [node name="ZurueckButton" type="TextureButton" parent="." unique_id=974432422]
+material = SubResource("Klinke_haus")
 layout_mode = 0
-offset_left = 119.0
-offset_top = 7.0
-offset_right = 244.0
-offset_bottom = 93.0
-texture_normal = ExtResource("3_4q7gv")
+offset_left = 996.9
+offset_top = 473.4
+offset_right = 1091.0
+offset_bottom = 588.6
+tooltip_text = "Zurück zum Hauptmenü"
+mouse_default_cursor_shape = 2
+texture_normal = SubResource("Klinke_normal")
+texture_pressed = SubResource("Klinke_pressed")
+texture_hover = SubResource("Klinke_hover")
 ignore_texture_size = true
-stretch_mode = 5
+stretch_mode = 0

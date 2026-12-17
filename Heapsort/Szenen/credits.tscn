@@ -1,31 +1,53 @@
 [gd_scene format=3 uid="uid://8okqc77v67a0"]
 
 [ext_resource type="Script" uid="uid://d0fllr4wl0fu6" path="res://Scripte/credits.gd" id="1_gcfnt"]
+[ext_resource type="Theme" path="res://Assets/UI/Menue/menue_theme.tres" id="menue_theme"]
+[ext_resource type="Texture2D" uid="uid://c20m5bieyrjhr" path="res://Assets/UI/base/Gingerbread Haus.png" id="haus"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_0h2ro"]
 font_size = 30
+font_color = Color(0.98, 0.949, 0.91, 1)
+outline_size = 8
+outline_color = Color(0.11, 0.078, 0.047, 1)
+
+[sub_resource type="Shader" id="Haus_farbe"]
+code = "shader_type canvas_item;
+
+uniform vec4 farbe : source_color = vec4(1.0);
+
+void fragment() {
+	COLOR = vec4(farbe.rgb, texture(TEXTURE, UV).a * farbe.a);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="Haus_creme"]
+shader = SubResource("Haus_farbe")
+shader_parameter/farbe = Color(0.98, 0.949, 0.91, 1)
 
 [node name="Credits" type="Window" unique_id=253413779]
+transparent_bg = true
 oversampling_override = 1.0
-title = "Einstellungen"
+title = "Credits"
 initial_position = 4
 size = Vector2i(1000, 600)
 transient = true
 unresizable = true
 borderless = true
+transparent = true
 content_scale_mode = 1
 content_scale_aspect = 4
-accessibility_name = "Einstellungen"
+accessibility_name = "Credits"
 script = ExtResource("1_gcfnt")
+theme = ExtResource("menue_theme")
 
 [node name="Control" type="Panel" parent="." unique_id=909851582]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 298.0
-offset_top = 78.0
-offset_right = -248.0
-offset_bottom = -140.0
+offset_left = 248.0
+offset_top = 40.0
+offset_right = -198.0
+offset_bottom = -80.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
@@ -42,6 +64,7 @@ grow_vertical = 2
 [node name="Panel" type="Panel" parent="Control/VBoxContainer" unique_id=1467519091]
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
+theme_type_variation = &"Kopfleiste"
 
 [node name="Label" type="Label" parent="Control/VBoxContainer/Panel" unique_id=1528509172]
 layout_mode = 1
@@ -76,9 +99,42 @@ Noah Schubart"
 fit_content = true
 horizontal_alignment = 1
 
+[node name="Abstand" type="Control" parent="Control/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1107509348]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+
+[node name="Hinweis" type="Label" parent="Control/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1107509349]
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/line_spacing = -4
+theme_override_font_sizes/font_size = 13
+text = "Hinweis: KI-Tools kamen ausschließlich bei menschlichem Versagen und Merge-Konflikten zum Einsatz. Der Songtext von „Last Situ“ ist selbst geschrieben, der Soundtrack und die übrigen Songs wurden mangels musikalischer Fähigkeiten mit KI generiert."
+horizontal_alignment = 1
+autowrap_mode = 3
+
 [node name="button_save_exit" type="Button" parent="Control/VBoxContainer" unique_id=726158560]
 layout_mode = 2
 text = "Zurück zum Hauptmenü"
+theme_type_variation = &"RoterButton"
+
+[node name="Haus" type="TextureRect" parent="Control/VBoxContainer/button_save_exit" unique_id=1450011501]
+material = SubResource("Haus_creme")
+layout_mode = 1
+anchor_left = 0.0
+anchor_top = 0.5
+anchor_right = 0.0
+anchor_bottom = 0.5
+offset_left = 12.0
+offset_top = -13.0
+offset_right = 38.0
+offset_bottom = 13.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("haus")
+expand_mode = 1
+stretch_mode = 5
 
 [connection signal="close_requested" from="." to="." method="_on_close_requested"]
 [connection signal="pressed" from="Control/VBoxContainer/button_save_exit" to="." method="on_button_save_exit_pressed"]
