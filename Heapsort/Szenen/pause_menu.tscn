@@ -200,12 +200,13 @@ stretch_mode = 5
 [node name="Title" type="Label" parent="Overlay" unique_id=1115520823]
 layout_mode = 0
 offset_left = 376.0
-offset_top = 166.0
+offset_top = 45.0
 offset_right = 776.0
-offset_bottom = 216.0
-theme_override_colors/font_color = Color(0.231, 0.141, 0.094, 1)
-theme_override_constants/outline_size = 0
-theme_override_font_sizes/font_size = 36
+offset_bottom = 89.0
+theme_override_colors/font_color = Color(1, 0.949, 0.839, 1)
+theme_override_colors/font_outline_color = Color(0.231, 0.141, 0.094, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 26
 text = "PAUSE"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -218,9 +219,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -245.0
-offset_top = -72.0
+offset_top = -112.0
 offset_right = 245.0
-offset_bottom = 32.0
+offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/h_separation = 20
@@ -299,9 +300,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -214.0
-offset_top = 80.0
+offset_top = 40.0
 offset_right = 226.0
-offset_bottom = 160.0
+offset_bottom = 120.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -377,6 +378,27 @@ texture = SubResource("Nudelholz_zuschnitt")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="Title" type="Label" parent="LimitPopup" unique_id=755877318]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -279.0
+offset_right = 250.0
+offset_bottom = -235.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.949, 0.839, 1)
+theme_override_colors/font_outline_color = Color(0.231, 0.141, 0.094, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 26
+text = "Fehlerlimit überschritten!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="VBoxContainer" type="VBoxContainer" parent="LimitPopup" unique_id=1616141968]
 layout_mode = 1
 anchors_preset = 8
@@ -388,16 +410,9 @@ offset_left = -20.0
 offset_right = 20.0
 grow_horizontal = 2
 theme_override_constants/separation = 10
-offset_top = -125.0
+offset_top = -135.0
 offset_bottom = -95.0
 grow_vertical = 1
-
-[node name="Title" type="Label" parent="LimitPopup/VBoxContainer" unique_id=755877318]
-layout_mode = 2
-text = "Fehlerlimit überschritten!"
-theme_override_colors/font_color = Color(0.23137255, 0.14117648, 0.09411765, 1)
-theme_override_font_sizes/font_size = 26
-horizontal_alignment = 1
 
 [node name="MessageLabel" type="Label" parent="LimitPopup/VBoxContainer" unique_id=817278498]
 layout_mode = 2
@@ -524,6 +539,27 @@ texture = SubResource("Nudelholz_zuschnitt")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="Title" type="Label" parent="WinPopup" unique_id=97852826]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -279.0
+offset_right = 250.0
+offset_bottom = -235.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.949, 0.839, 1)
+theme_override_colors/font_outline_color = Color(0.231, 0.141, 0.094, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 26
+text = "Level abgeschlossen!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="VBoxContainer" type="VBoxContainer" parent="WinPopup" unique_id=40832494]
 layout_mode = 1
 anchors_preset = 8
@@ -532,19 +568,12 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -20.0
-offset_top = -172.0
+offset_top = -160.0
 offset_right = 20.0
 offset_bottom = -95.0
 grow_horizontal = 2
 grow_vertical = 1
 theme_override_constants/separation = 10
-
-[node name="Title" type="Label" parent="WinPopup/VBoxContainer" unique_id=97852826]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.23137255, 0.14117648, 0.09411765, 1)
-theme_override_font_sizes/font_size = 26
-text = "Level abgeschlossen!"
-horizontal_alignment = 1
 
 [node name="MessageLabel" type="Label" parent="WinPopup/VBoxContainer" unique_id=1214340057]
 layout_mode = 2

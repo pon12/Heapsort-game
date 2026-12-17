@@ -23,7 +23,9 @@ func apply_audio() -> void:
 		var muted: bool = get_setting("audio", "muted", false)
 		var volume: float = float(get_setting("audio", "volume", 50.0))
 
-		AudioServer.set_bus_mute(0, muted)
+		var music_bus: int = AudioServer.get_bus_index("Music")
+		if music_bus != -1:
+			AudioServer.set_bus_mute(music_bus, muted)
 
 		if is_instance_valid(MusicManager):
 			MusicManager.volume_linear = volume / 100.0

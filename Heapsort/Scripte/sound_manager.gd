@@ -1,6 +1,6 @@
 extends Node
 
-var swap_sound: AudioStream = preload("res://Audio/dragon-studio-christmas-bells-02-439604.mp3")
+var swap_sound: AudioStream = preload("res://Audio/Soundeffects/Kugel Swap.mp3")
 
 func play_swap() -> void:
 	if swap_sound == null:
@@ -8,6 +8,32 @@ func play_swap() -> void:
 
 	var player := AudioStreamPlayer.new()
 	player.stream = swap_sound
+	player.bus = "SFX"
+	add_child(player)
+	player.play()
+	player.finished.connect(player.queue_free)
+
+var level_open_sound: AudioStream = preload("res://Audio/Soundeffects/Menü Sound.mp3")
+
+func play_level_open() -> void:
+	if level_open_sound == null:
+		return
+
+	var player := AudioStreamPlayer.new()
+	player.stream = level_open_sound
+	player.bus = "SFX"
+	add_child(player)
+	player.play()
+	player.finished.connect(player.queue_free)
+
+var error_sound: AudioStream = preload("res://Audio/FehlerSound/Fehlersound.mp3")
+
+func play_error() -> void:
+	if error_sound == null:
+		return
+
+	var player := AudioStreamPlayer.new()
+	player.stream = error_sound
 	player.bus = "SFX"
 	add_child(player)
 	player.play()

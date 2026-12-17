@@ -471,11 +471,19 @@ func reset_limits() -> void:
 	required_moves = calculate_required_moves()
 
 	if level_mode:
-		move_limit = max_moves
 		error_limit = max_errors
+		move_limit = zuglimit(max_moves)
 	else:
-		move_limit = required_moves
 		error_limit = freies_fehlerlimit()
+		move_limit = zuglimit(required_moves)
+
+
+func zuglimit(grundwert: int) -> int:
+	if grundwert < 0:
+		return -1
+	if error_limit < 0:
+		return -1 if not level_mode else grundwert
+	return maxi(grundwert, required_moves + error_limit + 1)
 
 
 func freies_fehlerlimit() -> int:
@@ -488,6 +496,7 @@ func aktualisiere_fehlerlimit() -> void:
 	if level_mode:
 		return
 	error_limit = freies_fehlerlimit()
+	move_limit = zuglimit(required_moves)
 	limits_changed.emit(moves_used, move_limit, errors_used, error_limit)
 
 func check_limits() -> void:

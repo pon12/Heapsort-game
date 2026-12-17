@@ -119,10 +119,13 @@ func on_limits_changed(moves: int, max_moves: int, errors: int, max_errors: int)
 		"∞" if max_moves < 0 else str(max_moves)
 	]
 
-	errors_label.text = "Fehler: %d / %s" % [
-		errors,
-		"∞" if max_errors < 0 else str(max_errors)
-	]
+	if max_errors >= 0 and errors > max_errors:
+		errors_label.text = "Fehler\nüberschritten"
+	else:
+		errors_label.text = "Fehler: %d / %s" % [
+			errors,
+			"∞" if max_errors < 0 else str(max_errors)
+		]
 
 func on_restart_pressed() -> void:
 	heapsort.reset()

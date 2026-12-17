@@ -12,7 +12,7 @@ extends CanvasLayer
 # Knoten des Limit-Popups
 @onready var limit_popup: Control = $LimitPopup
 
-@onready var limit_title: Label = $LimitPopup/VBoxContainer/Title
+@onready var limit_title: Label = $LimitPopup/Title
 @onready var limit_message: Label = $LimitPopup/VBoxContainer/MessageLabel
 @onready var limit_counter: Label = $LimitPopup/VBoxContainer/CounterLabel
 

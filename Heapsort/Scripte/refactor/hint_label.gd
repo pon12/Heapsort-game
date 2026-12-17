@@ -14,39 +14,38 @@ extends Label
 
 @export_group("Texte: Start und Ende")
 @export_multiline var text_start: String = "Baue zuerst einen Max-Heap: Jeder Elternknoten muss größer sein als seine Kinder. Fang beim letzten Elternknoten unten an und arbeite dich nach oben bis zur Spitze."
-@export_multiline var text_phase_correct: String = "Alle Knoten sind erfüllt, der Max-Heap steht! An der Spitze liegt jetzt das größte Element: die {spitze}. Tausche sie gegen das letzte unsortierte Element ganz rechts unten, das ist die {letzte}."
-@export_multiline var text_sorted: String = "Du hast den Baum erfolgreich sortiert! Alle Kugeln liegen jetzt nach ihrem Wert sortiert in den Socken."
+@export_multiline var text_phase_correct: String = "Der Max-Heap steht! Tausche jetzt die {spitze} an der Spitze gegen die {letzte}, das letzte unsortierte Element."
+@export_multiline var text_sorted: String = "Geschafft! Alle Kugeln liegen jetzt sortiert in den Socken."
 
 @export_group("Texte: Richtige Züge")
-@export_multiline var text_sift_continue: String = "Richtig! Die {gross} ist nach oben gerückt, die {klein} ist eine Ebene nach unten gesunken. Ihr größeres Kind ist aber die {kind}, deshalb muss sie weiter nach unten."
-@export_multiline var text_sift_done_build: String = "Richtig! Die {gross} ist nach oben gerückt, die {klein} hat ihren Platz gefunden. Dieser Teil des Baums ist jetzt in Ordnung. Als Nächstes ist die {dran} dran."
-@export_multiline var text_extract_correct: String = "Super! Die {gross} war das größte Element und ist jetzt fertig sortiert. Die {klein} steht nun an der Spitze und ist zu klein dafür. Lass sie nach unten sinken: Tausche sie immer mit ihrem größeren Kind."
+@export_multiline var text_sift_continue: String = "Richtig! Die {gross} ist nach oben gerückt. Die {klein} muss weiter nach unten, ihr größeres Kind ist die {kind}."
+@export_multiline var text_sift_done_build: String = "Richtig! Die {klein} hat ihren Platz gefunden. Als Nächstes ist die {dran} dran."
+@export_multiline var text_extract_correct: String = "Super! Die {gross} ist fertig sortiert. Jetzt muss die {klein} von der Spitze nach unten sinken, immer zum größeren Kind."
 @export_multiline var text_correct_swap: String = "Das war ein guter Tausch!"
 @export_multiline var text_auto_prefix: String = "Automatischer Schritt: "
 
 @export_group("Texte: Falsche Züge")
 @export_multiline var text_wrong_swap: String = "Der letzte Tausch war vielleicht nicht optimal."
-@export_multiline var text_not_connected: String = "Die {gross} und die {klein} hängen nicht direkt aneinander. Tausche immer nur einen Elternknoten mit einem seiner direkten Kinder."
-@export_multiline var text_unnecessary_swap: String = "Dieser Tausch war unnötig: Die {eltern} war schon größer als die {kind}. Jetzt steht oben das kleinere Element, und die Heap-Bedingung ist hier verletzt."
-@export_multiline var text_smaller_child: String = "Fast! Tausche immer mit dem größeren der beiden Kinder. Hier wäre die {kind} richtig gewesen, sonst steht oben wieder ein Element, das kleiner ist als sein Geschwister."
-@export_multiline var text_sinking_first: String = "Richtige Idee, aber noch nicht dran: Erst muss die {dran} fertig nach unten sinken. Tausche sie mit ihrem größeren Kind."
-@export_multiline var text_wrong_order: String = "Richtige Idee, aber noch nicht dran: Der Heap wird von unten nach oben aufgebaut. Als Nächstes ist die {dran} dran."
-@export_multiline var text_phase_incorrect: String = "Es gibt noch Knoten, welche nicht ganz erfüllt sind. Die Spitze darf erst ans Ende getauscht werden, wenn der ganze Max-Heap steht."
-@export_multiline var text_phase_wrong_swap: String = "Der Max-Heap stand schon! Jetzt wäre dieser Tausch dran: die {spitze} an der Spitze gegen die {letzte}, das letzte unsortierte Element."
-@export_multiline var text_undo_tip: String = "Tipp: Zieh dieselben zwei Kugeln nochmal aufeinander, um den Zug rückgängig zu machen."
-@export_multiline var text_last_error: String = "Achtung: Noch ein Fehler und die Runde ist vorbei!"
+@export_multiline var text_not_connected: String = "Die {gross} und die {klein} hängen nicht direkt aneinander. Tausche nur einen Elternknoten mit seinem Kind."
+@export_multiline var text_unnecessary_swap: String = "Unnötiger Tausch: Die {eltern} war schon größer als die {kind}. Jetzt ist hier die Heap-Bedingung verletzt."
+@export_multiline var text_smaller_child: String = "Fast! Tausche immer mit dem größeren Kind. Hier wäre die {kind} richtig gewesen."
+@export_multiline var text_sinking_first: String = "Noch nicht dran: Erst muss die {dran} fertig nach unten sinken, immer zum größeren Kind."
+@export_multiline var text_wrong_order: String = "Noch nicht dran: Der Heap wird von unten nach oben gebaut. Als Nächstes ist die {dran} dran."
+@export_multiline var text_phase_incorrect: String = "Noch zu früh: Die Spitze darf erst ans Ende, wenn der ganze Max-Heap steht."
+@export_multiline var text_phase_wrong_swap: String = "Der Max-Heap stand schon! Jetzt wäre die {spitze} an der Spitze gegen die {letzte} dran."
+@export_multiline var text_undo_tip: String = "Tipp: Dieselben Kugeln nochmal tauschen macht den Zug rückgängig."
 
 @export_group("Texte: Rückgängig und abgelehnt")
-@export_multiline var text_undo: String = "Zug zurückgenommen: Die {gross} und die {klein} stehen wieder an ihrem alten Platz."
-@export_multiline var text_undo_wrong: String = "Fehler zurückgenommen: Die {gross} und die {klein} stehen wieder an ihrem alten Platz. Der Zug wird dir gutgeschrieben, der Fehler bleibt aber gezählt."
-@export_multiline var text_rejected_sorted: String = "Die {wert} ist schon fertig sortiert. Sortierte Kugeln bleiben an ihrem Platz und werden nicht mehr getauscht."
+@export_multiline var text_undo: String = "Zug zurückgenommen: Die {gross} und die {klein} stehen wieder am alten Platz."
+@export_multiline var text_undo_wrong: String = "Fehler zurückgenommen: Die {gross} und die {klein} stehen wieder am alten Platz. Der Fehler bleibt gezählt."
+@export_multiline var text_rejected_sorted: String = "Die {wert} ist schon fertig sortiert und wird nicht mehr getauscht."
 @export_multiline var text_rejected_locked: String = "Diese Runde ist vorbei. Starte sie neu, um weiterzuspielen."
 
 @export_group("Texte: Maus über Kugel")
-@export_multiline var text_node_valid: String = "Dieser Knoten erfüllt die Heap-Bedingung bereits, das kann sich allerdings noch ändern, wenn du weitere Knoten erfüllst. Schau also immer, ob sich Knoten verändern und was es bedeutet."
-@export_multiline var text_node_invalid: String = "In diesem Knoten ist die Heap-Bedingung nicht erfüllt: Die {kind} darunter ist größer als die {eltern}. Oben muss immer das größte Element stehen."
-@export_multiline var text_node_sinking: String = "Die {wert} sinkt gerade nach unten. Ihr größeres Kind ist die {kind}, mit dieser Kugel muss sie als Nächstes tauschen."
-@export_multiline var text_node_root_ready: String = "Die {wert} ist das größte Element im Heap. Tausche sie gegen die {letzte}, das letzte unsortierte Element, dann ist sie fertig sortiert."
+@export_multiline var text_node_valid: String = "Dieser Knoten erfüllt die Heap-Bedingung. Das kann sich durch weitere Tausche noch ändern."
+@export_multiline var text_node_invalid: String = "Heap-Bedingung verletzt: Die {kind} darunter ist größer als die {eltern}. Oben muss das größte Element stehen."
+@export_multiline var text_node_sinking: String = "Die {wert} sinkt gerade nach unten. Als Nächstes tauscht sie mit ihrem größeren Kind, der {kind}."
+@export_multiline var text_node_root_ready: String = "Die {wert} ist das größte Element. Tausche sie gegen die {letzte}, dann ist sie fertig sortiert."
 @export_multiline var text_node_leaf: String = "Diese Kugel hat keine Kinder. Ein Blatt erfüllt die Heap-Bedingung immer."
 @export_multiline var text_node_sorted: String = "Diese Kugel ist schon fertig sortiert und wird nicht mehr bewegt."
 @export_group("")
@@ -94,8 +93,6 @@ func on_swap_performed(a: int, b: int, by_user: bool) -> void:
 	var message := explain_wrong(a, b, before)
 	if heap_sort.challenge_mode and not round_over():
 		message = join_lines(message, text_undo_tip)
-		if heap_sort.error_limit > 0 and heap_sort.errors_used == heap_sort.error_limit:
-			message = join_lines(message, text_last_error)
 	show_event(message)
 
 

@@ -208,6 +208,7 @@ heap_sort = NodePath("../../HeapSort")
 heap_tree = NodePath("../../HeapTree")
 theme_type_variation = &"HinweisLabel"
 custom_minimum_size = Vector2(244, 0)
+theme_override_constants/line_spacing = -4
 
 [node name="BaumFokus" type="Node" parent="." unique_id=903318876 node_paths=PackedStringArray("baum", "heap_tree", "knopf", "unscharf", "hint_label", "array_anzeige", "ausblenden")]
 script = ExtResource("fokus_skript")

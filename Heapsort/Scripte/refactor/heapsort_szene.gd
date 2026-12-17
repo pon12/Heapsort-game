@@ -8,6 +8,8 @@ extends Node2D
 func _ready() -> void:
 	heap_sort.array_changed.connect(on_array_changed)
 	heap_tree.swap_requested.connect(on_swap_requested)
+	heap_sort.swap_performed.connect(on_swap_performed)
+	heap_sort.swap_undone.connect(on_swap_undone)
 
 
 func on_array_changed(items: Array[HeapItem], sorted_count: int) -> void:
@@ -25,6 +27,17 @@ func on_swap_requested(a: int, b: int) -> void:
 			heap_tree.flash(a, b, Color(1.0, 0.4, 0.4))
 		HeapSort.SwapResult.REJECTED:
 			heap_tree.flash(a, b, Color(1.0, 0.8, 0.3))
+
+
+func on_swap_performed(_a: int, _b: int, _by_user: bool) -> void:
+	if heap_sort.history.back().get("wrong", false):
+		SoundManager.play_error()
+	else:
+		SoundManager.play_swap()
+
+
+func on_swap_undone(_a: int, _b: int) -> void:
+	SoundManager.play_swap()
 
 
 func toggle_attribute(attribute: int) -> void:

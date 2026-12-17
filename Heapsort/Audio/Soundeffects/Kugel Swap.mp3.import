@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://batwo63s2iybb"
+path="res://.godot/imported/Kugel Swap.mp3-cae289f6af0ad901ba9d3b56f04f05d5.mp3str"
+
+[deps]
+
+source_file="res://Audio/Soundeffects/Kugel Swap.mp3"
+dest_files=["res://.godot/imported/Kugel Swap.mp3-cae289f6af0ad901ba9d3b56f04f05d5.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
