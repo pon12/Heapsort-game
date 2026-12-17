@@ -61,6 +61,13 @@ Button/styles/hover_pressed = SubResource("Fertig_hover")
 Button/styles/normal = SubResource("Fertig_normal")
 Button/styles/pressed = SubResource("Fertig_pressed")
 
+[sub_resource type="StyleBoxFlat" id="Info_strich"]
+bg_color = Color(0.231, 0.141, 0.094, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
 [sub_resource type="StyleBoxFlat" id="Info_normal"]
 content_margin_top = 0.0
 content_margin_bottom = 0.0
@@ -188,7 +195,34 @@ theme_override_styles/normal = SubResource("Info_normal")
 theme_override_styles/hover = SubResource("Info_hover")
 theme_override_styles/pressed = SubResource("Info_pressed")
 theme_override_styles/focus = SubResource("Info_normal")
-text = "i"
+
+[node name="Punkt" type="Panel" parent="Leiste/RestartButton/InfoButton" unique_id=1521941916]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2.0
+offset_top = -9.0
+offset_right = 2.0
+offset_bottom = -5.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Info_strich")
+
+[node name="Strich" type="Panel" parent="Leiste/RestartButton/InfoButton" unique_id=1521941917]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 2.0
+offset_bottom = 9.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Info_strich")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Leiste" unique_id=439012218]
 layout_mode = 2

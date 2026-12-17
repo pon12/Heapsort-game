@@ -1,4 +1,5 @@
 extends Control
+@export var brett_ueberstand: float = 62.0
 @onready var bilder_box: Control = %BilderBox
 @onready var bild_vor: TextureRect = %BildVor
 @onready var pfeil: Control = %Pfeil
@@ -189,6 +190,10 @@ var seite: int = 0
 
 func _ready() -> void:
 	$Hintergrund.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	$Hintergrund.offset_left = -brett_ueberstand
+	$Hintergrund.offset_top = -brett_ueberstand
+	$Hintergrund.offset_right = brett_ueberstand
+	$Hintergrund.offset_bottom = brett_ueberstand
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	zurueck_button.pressed.connect(zurueck)
 	weiter_button.pressed.connect(weiter)
