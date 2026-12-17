@@ -105,6 +105,7 @@ theme_play = SubResource("Theme_ut7yl")
 theme_pause = SubResource("Theme_pause")
 theme_fertig = SubResource("Theme_fertig")
 theme = ExtResource("hud_theme")
+script = ExtResource("1_iyoqn")
 
 [node name="Leiste" type="HBoxContainer" parent="." unique_id=1450011201]
 layout_mode = 0
@@ -170,6 +171,8 @@ text = "Geschwindigkeit (Auto-Zug)"
 
 [node name="AutoAlgoSpeed" type="HSlider" parent="Leiste/SpeedGruppe" unique_id=1111575505]
 layout_mode = 2
+size_flags_horizontal = 0
+tooltip_text = "Geschwindigkeit"
 min_value = 1.0
 max_value = 5.0
 value = 1.0
@@ -195,6 +198,7 @@ layout_mode = 2
 placeholder_text = "Beispiel: 1,2,3"
 custom_minimum_size = Vector2(175, 0)
 size_flags_horizontal = 0
+placeholder_text = "Beispiel: 1,2,3"
 
 [node name="Abstand" type="Control" parent="Leiste" unique_id=1450011204]
 layout_mode = 2

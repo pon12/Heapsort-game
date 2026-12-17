@@ -1,6 +1,16 @@
 [gd_scene format=3 uid="uid://bmm8n3qmuekj7"]
 
 [ext_resource type="Script" uid="uid://dx4tqtruamch" path="res://Scripte/guide.gd" id="1_nrffq"]
+[ext_resource type="Texture2D" uid="uid://m7bx4h08ocse" path="res://Assets/UI/Guide_Hintergrund.png" id="2_1gvjs"]
+[ext_resource type="Texture2D" uid="uid://chiyxmtdrocql" path="res://Assets/UI/base/Pfeil_zurück.png" id="2_s4fbg"]
+[ext_resource type="Texture2D" uid="uid://b4l5o7o4rseny" path="res://Assets/UI/clicked/button zurück clicked.png" id="3_bl0cf"]
+[ext_resource type="FontFile" uid="uid://br5k3oj4emeje" path="res://Assets/Fontstyles/Baloo2-Bold.ttf" id="3_lumrd"]
+[ext_resource type="FontFile" uid="uid://b0x7yfcdgwiye" path="res://Assets/Fontstyles/Baloo2-Regular.ttf" id="4_6yx10"]
+[ext_resource type="Texture2D" uid="uid://dffbwng6qpyfh" path="res://Assets/UI/hover/button zurück hover.png" id="4_pmkqy"]
+[ext_resource type="Texture2D" uid="uid://cxhmlfhw0ag2b" path="res://Assets/UI/base/button vor.png" id="5_pso3d"]
+[ext_resource type="Texture2D" uid="uid://ccskyf4b21i37" path="res://Assets/UI/clicked/button vor clicked.png" id="6_1gvjs"]
+[ext_resource type="Texture2D" uid="uid://cx3pq234216fx" path="res://Assets/UI/hover/button vor hover.png" id="7_m6g17"]
+[ext_resource type="Texture2D" uid="uid://doc60easyx8ps" path="res://Assets/UI/base/algo play.png" id="11_6yx10"]
 
 [node name="Guide" type="Control" unique_id=2070286209]
 layout_mode = 3
@@ -13,15 +23,18 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_nrffq")
 
-[node name="Hintergrund" type="TextureRect" parent="." unique_id=410490764]
+[node name="Hintergrund" type="NinePatchRect" parent="." unique_id=541607254]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-expand_mode = 1
-stretch_mode = 6
+texture = ExtResource("2_1gvjs")
+patch_margin_left = 49
+patch_margin_top = 59
+patch_margin_right = 49
+patch_margin_bottom = 49
 
 [node name="Rahmen" type="PanelContainer" parent="." unique_id=948557084]
 layout_mode = 1
@@ -33,31 +46,50 @@ grow_vertical = 2
 
 [node name="Inhalt" type="MarginContainer" parent="Rahmen" unique_id=889687303]
 layout_mode = 2
-theme_override_constants/margin_left = 40
-theme_override_constants/margin_top = 40
-theme_override_constants/margin_right = 40
-theme_override_constants/margin_bottom = 40
+theme_override_constants/margin_left = 57
+theme_override_constants/margin_top = 65
+theme_override_constants/margin_right = 57
+theme_override_constants/margin_bottom = 58
 
 [node name="VBox" type="VBoxContainer" parent="Rahmen/Inhalt" unique_id=489815]
 layout_mode = 2
+theme_override_constants/separation = 12
 
 [node name="Titel" type="Label" parent="Rahmen/Inhalt/VBox" unique_id=1856196258]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_lumrd")
+theme_override_font_sizes/font_size = 34
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="VBoxBild" type="VBoxContainer" parent="Rahmen/Inhalt/VBox" unique_id=1903639466]
+[node name="BilderBox" type="HBoxContainer" parent="Rahmen/Inhalt/VBox" unique_id=459950320]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-size_flags_stretch_ratio = 2.0
+size_flags_stretch_ratio = 100.0
 
-[node name="Bild" type="TextureRect" parent="Rahmen/Inhalt/VBox/VBoxBild" unique_id=1606606152]
+[node name="BildVor" type="TextureRect" parent="Rahmen/Inhalt/VBox/BilderBox" unique_id=1606606152]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_vertical = 3
+size_flags_horizontal = 3
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Pfeil" type="Label" parent="Rahmen/Inhalt/VBox/BilderBox" unique_id=567778669]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 80
+text = "→"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BildNach" type="TextureRect" parent="Rahmen/Inhalt/VBox/BilderBox" unique_id=2098815114]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
 expand_mode = 1
 stretch_mode = 5
 
@@ -65,26 +97,73 @@ stretch_mode = 5
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("4_6yx10")
+theme_override_fonts/bold_font = ExtResource("3_lumrd")
+theme_override_font_sizes/normal_font_size = 19
+theme_override_font_sizes/bold_font_size = 19
 bbcode_enabled = true
+fit_content = true
 
 [node name="Leiste" type="HBoxContainer" parent="Rahmen/Inhalt/VBox" unique_id=417570916]
 layout_mode = 2
 
-[node name="ZurueckButton" type="Button" parent="Rahmen/Inhalt/VBox/Leiste" unique_id=336549328]
+[node name="ZurueckButton" type="TextureButton" parent="Rahmen/Inhalt/VBox/Leiste" unique_id=2082050754]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
-text = "Zurück"
+size_flags_horizontal = 0
+texture_normal = ExtResource("2_s4fbg")
+texture_pressed = ExtResource("3_bl0cf")
+texture_hover = ExtResource("4_pmkqy")
+ignore_texture_size = true
+stretch_mode = 5
 
-[node name="SeitenLabel" type="Label" parent="Rahmen/Inhalt/VBox/Leiste" unique_id=1967048772]
-unique_name_in_owner = true
+[node name="Control" type="Control" parent="Rahmen/Inhalt/VBox/Leiste" unique_id=1477451567]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="WeiterButton" type="Button" parent="Rahmen/Inhalt/VBox/Leiste" unique_id=2140732734]
+[node name="WeiterButton" type="TextureButton" parent="Rahmen/Inhalt/VBox/Leiste" unique_id=343705625]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
+size_flags_horizontal = 8
+texture_normal = ExtResource("5_pso3d")
+texture_pressed = ExtResource("6_1gvjs")
+texture_hover = ExtResource("7_m6g17")
+ignore_texture_size = true
+stretch_mode = 5
 
-[node name="UeberspringenButton" type="Button" parent="Rahmen/Inhalt/VBox/Leiste" unique_id=760294528]
+[node name="SeitenLabel" type="Label" parent="." unique_id=1967048772]
 unique_name_in_owner = true
-layout_mode = 2
-text = "Überspringen"
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -0.5
+offset_top = -23.0
+offset_right = 0.5
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 3
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -65)
+horizontal_alignment = 1
+
+[node name="UeberspringenButton" type="TextureButton" parent="." unique_id=1748672056]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 50)
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -512.0
+offset_bottom = 512.0
+grow_horizontal = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-55, 70)
+texture_normal = ExtResource("11_6yx10")
+ignore_texture_size = true
+stretch_mode = 5

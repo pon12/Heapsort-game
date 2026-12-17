@@ -227,4 +227,3 @@ ausblenden = [NodePath("../HeapsortMainUI/MistelBox"), NodePath("../HeapsortMain
 level_selection_path = "uid://dv5rajqbrad12"
 
 [editable path="HeapsortMainUI"]
-
