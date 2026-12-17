@@ -10,10 +10,13 @@ config_version=5
 
 [application]
 
-config/name="Heapsort"
+config/name="Last Situ"
+config/version="1.0"
 run/main_scene="uid://cbkmiyvkcnnib"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
+boot_splash/show_image=false
+config/icon="uid://btsnkg80qu4hj"
+config/windows_native_icon="res://Icon.ico"
 
 [audio]
 
